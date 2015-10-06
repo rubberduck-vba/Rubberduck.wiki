@@ -214,7 +214,7 @@ And then we can start writing a failing test:
         Assert.Fail "Test raised an error: #" & Err.Number & " - " & Err.Description
     End Sub
     
-That's a bit of a sloppy test, because we're making 10 assertions and we're calling the *system under test* 10 times. But it's a start - let's make that test pass:
+Let's make that test pass:
 
     Option Explicit
 
