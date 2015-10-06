@@ -170,3 +170,111 @@ Test methods must be `Public`, parameterless procedures (`Sub`). Public paramete
 
  - Method name starting with `Test`, like `TestMethod1`
  - Signature is immediately preceded by a `'@TestMethod` marker comment; this allows for more flexibility in naming.
+
+---
+
+##Example
+
+Say we needed to implement some `NumKeyValidator` object whose responsibility would be to validate the ASCII code for a pressed key, given the content of a textbox - we could specify it as follows:
+
+ - Numeric values 0-9 are accepted
+ - A dot is only valid when `value` doesn't already contain a dot
+
+With Rubberduck we can implement that object in a *test-driven* manner - tests first! Of course we can't run the tests if the project won't compile, so we'll create a `NumKeyValidator` class and a method signature:
+
+    Option Explicit
+
+    Public Function IsValidKey(ByVal keyAscii As Integer, ByVal value As String) As Boolean
+    End Function
+
+And then we can start writing a failing test:
+
+> *Numeric values 0-9 are accepted*
+
+    '@TestMethod
+    Public Sub AcceptsNumericKeys()
+        On Error GoTo TestFail
+        
+        'Arrange:
+        Dim value As String
+        value = vbNullString
+        
+        Dim sut As New NumKeyValidator
+        Dim actual As Boolean
+        
+        'Act:
+        
+    
+        'Assert:
+        Assert.IsTrue sut.IsValidKey(Asc("0"), value)
+        Assert.IsTrue sut.IsValidKey(Asc("1"), value)
+        Assert.IsTrue sut.IsValidKey(Asc("2"), value)
+        Assert.IsTrue sut.IsValidKey(Asc("3"), value)
+        Assert.IsTrue sut.IsValidKey(Asc("4"), value)
+        Assert.IsTrue sut.IsValidKey(Asc("5"), value)
+        Assert.IsTrue sut.IsValidKey(Asc("6"), value)
+        Assert.IsTrue sut.IsValidKey(Asc("7"), value)
+        Assert.IsTrue sut.IsValidKey(Asc("8"), value)
+        Assert.IsTrue sut.IsValidKey(Asc("9"), value)
+        
+    TestExit:
+        Exit Sub
+    TestFail:
+        Assert.Fail "Test raised an error: #" & Err.Number & " - " & Err.Description
+    End Sub
+    
+That's a bit of a sloppy test, because we're making 10 assertions and we're calling the *system under test* 10 times. But it's a start - let's make that test pass:
+
+    Option Explicit
+
+    Public Function IsValidKey(ByVal keyAscii As Integer, ByVal value As String) As Boolean
+        IsValidKey = keyAscii >= KeyCodeConstants.vbKey0 And keyAscii <= KeyCodeConstants.vbKey9
+    End Function
+
+Good. Now let's move on to the next requirement:
+
+> *A dot is only valid when `value` doesn't already contain a dot*
+
+    '@TestMethod
+    Public Sub AcceptsDotWhenValueHasNoDot()
+        On Error GoTo TestFail
+        
+        'Arrange:
+        Dim value As String
+        value = "123"
+        
+        Dim sut As New NumKeyValidator
+        Dim actual As Boolean
+        
+        'Act:
+        actual = sut.IsValidKey(Asc("."), value)
+    
+        'Assert:
+        Assert.IsTrue actual
+        
+    
+    TestExit:
+        Exit Sub
+    TestFail:
+        Assert.Fail "Test raised an error: #" & Err.Number & " - " & Err.Description
+    End Sub
+
+That's still a very simple example, but it's a better example of what an *Arrange-Act-Assert* test should look like. The code that makes this test pass could look like this:
+
+    Private Const vbKeyDot As Long = 46
+    Option Explicit
+
+    Public Function IsValidKey(ByVal keyAscii As Integer, ByVal value As String) As Boolean
+        IsValidKey = (keyAscii >= KeyCodeConstants.vbKey0 And keyAscii <= KeyCodeConstants.vbKey9) _
+                  Or (InStr(1, value, Chr$(vbKeyDot)) = 0 And keyAscii = vbKeyDot)
+    End Function
+
+And now we fulfill the current requirements. If the requirements ever need to change, we can add more tests to document them, and we can modify the implementation knowing that if we introduce a bug, a test will fail.
+
+---
+
+Of course that's a simplified example that doesn't fully illustrate everything the `Assert` class can do. But starting with `Assert.IsTrue` and `Assert.IsFalse` is a good start; more complex logic might call for comparing `expected` and `actual` values - that's where `Assert.AreEqual` comes into play. Or you may need to test that a method returns a specific instance of an object - `Assert.AreSame` will pass if two objects have the same reference.
+
+Sometimes you may need to raise an error when arguments are invalid - Rubberduck has a special test template for that, that will fail the test when a specific error number isn't raised by the method you're testing.
+
+Keep your tests focused and to the point, make few assertions (or if you make a bunch, make sure they're closely related), **and make sure your tests fail when they're supposed to fail**, and you'll have a powerful maintenance tool in your hands.
