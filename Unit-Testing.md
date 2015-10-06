@@ -200,11 +200,8 @@ And then we can start writing a failing test:
         value = vbNullString
         
         Dim sut As New NumKeyValidator
-        Dim actual As Boolean
         
         'Act:
-        
-    
         'Assert:
         Assert.IsTrue sut.IsValidKey(Asc("0"), value)
         Assert.IsTrue sut.IsValidKey(Asc("1"), value)
