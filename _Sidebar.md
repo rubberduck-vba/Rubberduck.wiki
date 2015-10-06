@@ -7,6 +7,7 @@
  * [Unit Testing](https://github.com/rubberduck-vba/Rubberduck/wiki/Unit-Testing)
     - [Quick Start](https://github.com/rubberduck-vba/Rubberduck/wiki/Unit-Testing#quickstart)
     - [AssertClass](https://github.com/rubberduck-vba/Rubberduck/wiki/Unit-Testing#the-assert-class)
+    - [Example](https://github.com/rubberduck-vba/Rubberduck/wiki/Unit-Testing#example)
  * [Source Control API](https://github.com/rubberduck-vba/Rubberduck/wiki/Source-Control-API)
     - [Change Log](https://github.com/rubberduck-vba/Rubberduck/wiki/Source-Control-API-Change-Log)
 
