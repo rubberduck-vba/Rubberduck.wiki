@@ -203,16 +203,10 @@ And then we can start writing a failing test:
         
         'Act:
         'Assert:
-        Assert.IsTrue sut.IsValidKey(Asc("0"), value)
-        Assert.IsTrue sut.IsValidKey(Asc("1"), value)
-        Assert.IsTrue sut.IsValidKey(Asc("2"), value)
-        Assert.IsTrue sut.IsValidKey(Asc("3"), value)
-        Assert.IsTrue sut.IsValidKey(Asc("4"), value)
-        Assert.IsTrue sut.IsValidKey(Asc("5"), value)
-        Assert.IsTrue sut.IsValidKey(Asc("6"), value)
-        Assert.IsTrue sut.IsValidKey(Asc("7"), value)
-        Assert.IsTrue sut.IsValidKey(Asc("8"), value)
-        Assert.IsTrue sut.IsValidKey(Asc("9"), value)
+        Dim i As Integer
+        For i = 0 To 9
+            Assert.IsTrue sut.IsValidKey(Asc(CStr(i)), value), "Value '" & i & "' was not accepted."
+        Next
         
     TestExit:
         Exit Sub
