@@ -1,4 +1,5 @@
 - [**Home**](https://github.com/rubberduck-vba/Rubberduck/wiki#toc)
+- [**Installing**](https://github.com/rubberduck-vba/Rubberduck/wiki/Installing)
 
 - [**Features**](https://github.com/rubberduck-vba/Rubberduck/wiki/Features)
  * [Code Explorer](https://github.com/rubberduck-vba/Rubberduck/wiki/Code-Explorer)
@@ -13,7 +14,6 @@
 
 - **Meta meta meta**
  * [Initial Setup](https://github.com/rubberduck-vba/Rubberduck/wiki/Contributing)
- * [Building & Installation](https://github.com/rubberduck-vba/Rubberduck/wiki/Building-&-Installation)
  * [Road Map](https://github.com/rubberduck-vba/Rubberduck/wiki/Roadmap)
  * [Tag Wiki](https://github.com/rubberduck-vba/Rubberduck/wiki/Tag-Wiki)
 
