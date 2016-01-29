@@ -14,7 +14,7 @@
 
 - **Meta meta meta**
  * [Contributing](https://github.com/rubberduck-vba/Rubberduck/wiki/Contributing)
-  - [Adding other Host Applications](https://github.com/rubberduck-vba/Rubberduck/wiki/Adding-a-new-Host-Application-to-Rubberduck)
+    - [Adding other Host Applications](https://github.com/rubberduck-vba/Rubberduck/wiki/Adding-a-new-Host-Application-to-Rubberduck)
  * [Road Map](https://github.com/rubberduck-vba/Rubberduck/wiki/Roadmap)
  * [Tag Wiki](https://github.com/rubberduck-vba/Rubberduck/wiki/Tag-Wiki)
 
