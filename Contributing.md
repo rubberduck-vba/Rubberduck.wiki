@@ -1,10 +1,6 @@
-#Contributing
+#Initial Setup
 
 Thank you for forking our project! Before you can submit a pull request, there are a number of steps that need to be completed.
-
-##Initial Setup
-
-
 
 ###Building
 
