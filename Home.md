@@ -16,7 +16,9 @@ Where is this going to take us? No idea. But it's a fun ride. [Fork us!](https:/
 
 **Using Rubberduck**
 
-- [**Contributing /Building the project**](https://github.com/rubberduck-vba/Rubberduck/wiki/Contributing): How to set up your build, and how to install the latest Rubberduck.
+- [**Installing**](https://github.com/rubberduck-vba/Rubberduck/wiki/Installing)
+How to install the latest release build, and information about system requirements.
+- [**Contributing /Building the project**](https://github.com/rubberduck-vba/Rubberduck/wiki/Contributing): How to set up your build and manually register the components.
 - [**Unit Testing**](https://github.com/rubberduck-vba/Rubberduck/wiki/Unit-Testing), or *understanding the Test Explorer inside out*.
  - [Quick Start](https://github.com/rubberduck-vba/Rubberduck/wiki/Unit-Testing#quickstart)
  - [AssertClass wiki](https://github.com/rubberduck-vba/Rubberduck/wiki/Unit-Testing#the-assert-class)
