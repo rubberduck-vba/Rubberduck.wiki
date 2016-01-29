@@ -12,6 +12,7 @@
     - [Change Log](https://github.com/rubberduck-vba/Rubberduck/wiki/Source-Control-API-Change-Log)
 
 - **Meta meta meta**
+ * [Initial Setup](https://github.com/rubberduck-vba/Rubberduck/wiki/Contributing)
  * [Building & Installation](https://github.com/rubberduck-vba/Rubberduck/wiki/Building-&-Installation)
  * [Road Map](https://github.com/rubberduck-vba/Rubberduck/wiki/Roadmap)
  * [Tag Wiki](https://github.com/rubberduck-vba/Rubberduck/wiki/Tag-Wiki)
