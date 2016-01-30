@@ -197,3 +197,57 @@ Every parent menu must receive an `IEnumerable<IMenuItem>` constructor parameter
 
 These methods determine what goes where. The order of the items in this code does not impact the actual order of menu items in the rendered menus - that's controlled by the `DisplayOrder` value of each item.
 
+---
+
+#Inspections
+
+All code inspections derive from the `InspectionBase` class. By convention, their names end with `Inspection`, and their `GetInspectionResults` implementation return objects whose name is the same as the inspection class, ending with `InspectionResult`.
+
+Here's the `VariableNotUsedInspection` implementation:
+
+    public sealed class VariableNotUsedInspection : InspectionBase
+    {
+        public VariableNotUsedInspection(RubberduckParserState state)
+            : base(state)
+        {
+            Severity = CodeInspectionSeverity.Warning;
+        }
+
+        public override string Description { get { return RubberduckUI.VariableNotUsed_; } }
+        public override CodeInspectionType InspectionType { get { return CodeInspectionType.CodeQualityIssues; } }
+
+        public override IEnumerable<CodeInspectionResultBase> GetInspectionResults()
+        {
+            var declarations = UserDeclarations.Where(declaration =>
+                !declaration.IsWithEvents
+                && declaration.DeclarationType == DeclarationType.Variable
+                && declaration.References.All(reference => reference.IsAssignment));
+
+            return declarations.Select(issue => 
+                new IdentifierNotUsedInspectionResult(this, issue, ((dynamic)issue.Context).ambiguousIdentifier(), issue.QualifiedName.QualifiedModuleName));
+        }
+    }
+
+All inspections should be `sealed` classes derived from `InspectionBase`, passing the `RubberduckParserState` into the base constructor.
+
+The `Description` property returns a **format string** that is used for all inspection results as a description - for example, the description for `VariableNotUsedInspection` returns a localized string similar to `"Variable '{0}' is not used."`.
+
+The `InspectionType` property determines the type of inspection - this can be any of the `CodeInspectionType` enum values:
+
+    public enum CodeInspectionType
+    {
+        LanguageOpportunities,
+        MaintainabilityAndReadabilityIssues,
+        CodeQualityIssues
+    }
+
+The constructor must assign the default `Severity` level. Most inspections should default to `Warning`.
+
+> ###Guidelines for default severity level
+
+>  - **Don't** use `DoNotShow`. That level effectively *disables* an inspection, and that should be done by the user.
+ - **Don't** use `Hint` level either. Leave that level for the user to use for inspections deemed of lower priority, but that they don't want to disable.
+ - **Do** use `Warning` if you're unsure.
+ - **Only** default an inspection to `Error` severity for inspections that can detect bugs and runtime errors. For example, an object variable is assigned without the `Set` keyword.
+ - **Consider** defaulting to `Warning` severity an inspection that could potentially detect a bug, but not a runtime error. For example, a function that doesn't return a value - it's definitely a smell worth looking into, but not necessarily a bug.
+ - **Consider** defaulting to `Suggestion` severity an inspection when the quick-fix involves a refactoring.
