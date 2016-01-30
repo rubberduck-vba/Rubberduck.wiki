@@ -1,4 +1,4 @@
-The easiest way to use Rubberduck is to [download the latest installer from our releases page](releases).
+The easiest way to use Rubberduck is to [download the latest installer from our releases page](https://github.com/rubberduck-vba/Rubberduck/releases).
 If you want to contribute to the project, please see the [Contributing](https://github.com/rubberduck-vba/Rubberduck/wiki/Contributing) page.
 
 ##System Requirements
