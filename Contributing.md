@@ -95,3 +95,4 @@ Define the following values under the `Rubberduck.Extension` key:
 
 ---
 
+Not sure where or how to start? See [Architecture Overview](https://github.com/rubberduck-vba/Rubberduck/wiki/Architecture-Overview).
