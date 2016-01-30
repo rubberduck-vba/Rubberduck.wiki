@@ -21,6 +21,7 @@
  * [Parser State](https://github.com/rubberduck-vba/Rubberduck/wiki/RubberduckParserState)
   - [Declarations](https://github.com/rubberduck-vba/Rubberduck/wiki/RubberduckParserState#declarations)
   - [Refreshing the parser state](https://github.com/rubberduck-vba/Rubberduck/wiki/RubberduckParserState#refreshing-the-parser-state)
+ * [UI Design Guidelines](https://github.com/rubberduck-vba/Rubberduck/wiki/UI-Design-Guidelines)
 
 - **Meta**
  * [Road Map](https://github.com/rubberduck-vba/Rubberduck/wiki/Roadmap)
