@@ -14,13 +14,13 @@
 
 - **Documentation**
  * [Contributing](https://github.com/rubberduck-vba/Rubberduck/wiki/Contributing)
-    - [Adding other Host Applications](https://github.com/rubberduck-vba/Rubberduck/wiki/Adding-a-new-Host-Application-to-Rubberduck)
-    - [Architecture Overview](https://github.com/rubberduck-vba/Rubberduck/wiki/Architecture-Overview)
-       - [Commands & Menus](https://github.com/rubberduck-vba/Rubberduck/wiki/Architecture-Overview#commands-and-menus)
-       - [Code Inspections](https://github.com/rubberduck-vba/Rubberduck/wiki/Architecture-Overview#inspections)
-    - [Parser State](https://github.com/rubberduck-vba/Rubberduck/wiki/RubberduckParserState)
-       - [Declarations](https://github.com/rubberduck-vba/Rubberduck/wiki/RubberduckParserState#declarations)
-       - [Refreshing the parser state](https://github.com/rubberduck-vba/Rubberduck/wiki/RubberduckParserState#refreshing-the-parser-state)
+ * [Adding other Host Applications](https://github.com/rubberduck-vba/Rubberduck/wiki/Adding-a-new-Host-Application-to-Rubberduck)
+ * [Architecture Overview](https://github.com/rubberduck-vba/Rubberduck/wiki/Architecture-Overview)
+  - [Commands & Menus](https://github.com/rubberduck-vba/Rubberduck/wiki/Architecture-Overview#commands-and-menus)
+  - [Code Inspections](https://github.com/rubberduck-vba/Rubberduck/wiki/Architecture-Overview#inspections)
+ * [Parser State](https://github.com/rubberduck-vba/Rubberduck/wiki/RubberduckParserState)
+  - [Declarations](https://github.com/rubberduck-vba/Rubberduck/wiki/RubberduckParserState#declarations)
+  - [Refreshing the parser state](https://github.com/rubberduck-vba/Rubberduck/wiki/RubberduckParserState#refreshing-the-parser-state)
 
 - **Meta**
  * [Road Map](https://github.com/rubberduck-vba/Rubberduck/wiki/Roadmap)
