@@ -33,3 +33,41 @@ To register the add-in for a non-admin user, you need to run the following Power
     New-ItemProperty -Path 'HKCU:\Software\Microsoft\VBA\VBE\6.0\AddIns\Rubberduck.Extension' -Name FriendlyName -PropertyType String -Value 'Rubberduck'
     New-ItemProperty -Path 'HKCU:\Software\Microsoft\VBA\VBE\6.0\AddIns\Rubberduck.Extension' -Name LoadBehavior -PropertyType DWord -Value 3
 
+---
+
+###Troubleshooting: Rubberduck Add-In could not be loaded
+
+There's the odd chance that, despite following all of the above steps, you bring up the VBE and see this after installing:
+
+![HRESULT E_FAIL error at startup](https://cloud.githubusercontent.com/assets/17600327/13480876/e7db76e0-e0ae-11e5-9955-9835fee336ca.png)
+
+It seems *sometimes*, the installer fails to correctly register Rubberduck's COM types, for a reason that remains to be found.
+
+There's an easy fix though:
+
+**Note: the bitness of your OS is irrelevant**.
+
+Bring up an administrative command prompt (`cmd.exe`), and execute one of the following commands:
+
+> 32-bit host:
+>
+>     c:\windows\microsoft.net\framework\v4.0.30319\regasm.exe "(path to install folder)\rubberduck.dll" /codebase /tlb
+
+<!-- -->
+
+> 64-bit host:
+>
+>     c:\windows\microsoft.net\framework64\v4.0.30319\regasm.exe "(path to install folder)\rubberduck.dll" /codebase /tlb
+
+You should see these output messages:
+
+> Microsoft .NET Framework Assembly Registration Utility version 4.6.1038.0
+> for Microsoft .NET Framework version 4.6.1038.0  Copyright (C) Microsoft Corporation. All rights reserved. 
+> 
+> RegAsm : warning RA0000 : Registering an unsigned assembly with
+> /codebase can cause your assembly to interfere with other applications
+> that may be installed on the same computer. The /codebase switch is
+> intended to be used only with signed assemblies. Please give your
+> assembly a strong name and re-register it.
+>
+> **Types registered successfully**
