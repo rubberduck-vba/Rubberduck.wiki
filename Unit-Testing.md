@@ -214,6 +214,8 @@ And then we can start writing a failing test:
         Assert.Fail "Test raised an error: #" & Err.Number & " - " & Err.Description
     End Sub
     
+To run the test, refresh the Test Explorer UI then select the test and press 'Run'. (Note: executing the TestMethod Sub won't actually run the test).
+
 Let's make that test pass:
 
     Option Explicit
