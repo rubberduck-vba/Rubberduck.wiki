@@ -34,6 +34,16 @@ When you click [Ok], Rubberduck will clone the remote repository and checkout th
 
 Now write some code, import modules, do your thing. Save you macro-enabled document.
 
+**Name the project after the repository**. Rubberduck will create an entry for each repository, in a dedicated XML configuration file:
+
+    <Repository>
+      <Name>TestRepo2</Name>
+      <LocalLocation>C:\Dev\VBA\Rubberduck-Repos\TestRepo2</LocalLocation>
+      <RemoteLocation>https://github.com/retailcoder/TestRepo2</RemoteLocation>
+    </Repository>
+
+It will be easier to resume working from that same project later, if you've named the project after the repository.
+
 ---
 
 ###Committing changes
