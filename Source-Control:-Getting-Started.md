@@ -1,3 +1,5 @@
+> This content is applicable to Rubberduck 2.x, which hasn't released yet.
+
 ##Initial Setup
 
 First step is to configure the default settings, in the [Settings] tab:
