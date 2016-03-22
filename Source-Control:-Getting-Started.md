@@ -64,7 +64,7 @@ If Rubberduck doesn't have your remote credentials (e.g. your GitHub account) in
 
 ![image](https://cloud.githubusercontent.com/assets/5751684/13903177/02266690-ee47-11e5-99df-cb5691cbbca9.png)
 
-Click [Ok] to proceed. You can now see your commits on GitHub:
+Click [Ok] to proceed, and then go to the *unsynced commits* tab - refresh and you'll see your commits in the "Outgoing commits" box; click [Sync]. You can now see your commits on GitHub:
 
 ![image](https://cloud.githubusercontent.com/assets/5751684/13903198/c4038ef0-ee47-11e5-960d-90ec6f1f9c6e.png)
 
