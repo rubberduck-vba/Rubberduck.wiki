@@ -107,6 +107,7 @@ Determining what variables become byref, byval or are moved in to the method the
     ByRef = usedIn + assignedIn + usedAfter : 14 or 15
 
 Giving 
+
     ByVal : MoveIn : ByRef
           <   12   <
 
