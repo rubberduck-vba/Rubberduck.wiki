@@ -109,7 +109,7 @@ Determining what variables become byref, byval or are moved in to the method the
 
 Giving 
 
-    ByVal : MoveIn : ByRef
-          <   12   <
+    Ignore : ByVal : MoveIn : ByRef
+           < 4- 11 <   12   <
 
 .... work in progress
