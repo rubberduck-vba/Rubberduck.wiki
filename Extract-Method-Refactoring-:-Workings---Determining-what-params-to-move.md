@@ -65,7 +65,7 @@ So applying the technique to the following code snippets
 
     ' Selection is line `y = x` and `x = 2`  the 2 lines 7 & 8 
 
-'Example 5
+    'Example 5
     Dim x as long
     Dim y as long
     Dim z as long
