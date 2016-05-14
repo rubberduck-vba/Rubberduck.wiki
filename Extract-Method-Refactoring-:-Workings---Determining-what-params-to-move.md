@@ -4,12 +4,13 @@ The method applied here was inspired from a paper title "Improving Method Extrac
 To start I have used a table. Variables on the x axis, and properties on the y axis.
 
 The properties are expressed in terms of currently selected text, and are defined as
-  declared Before (db)
-  declared After  (da)
-  used Before     (ub)
-  used After      (ua)
-  assignedTo      (at)
-  usedIn          (ui)
+
+* declared Before (db)
+* declared After  (da)
+* used Before     (ub)
+* used After      (ua)
+* assignedTo      (at)
+* usedIn          (ui)
 
 Given some code
 
