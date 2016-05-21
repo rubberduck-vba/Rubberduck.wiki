@@ -7,6 +7,7 @@ The properties are expressed in terms of currently selected text, and are define
 
 * declared Before (db)
 * declared After  (da)
+* declared In     (di)
 * used Before     (ub)
 * used After      (ua)
 * assignedTo      (at)
@@ -26,6 +27,7 @@ and refactoring the line `y = 2` , the table becomes
 
     db|1|1|1 
     da|0|0|0 
+    di|0|0|0
     ub|1|0|0 
     ua|0|0|1 
     at|0|1|0 
@@ -78,19 +80,32 @@ So applying the technique to the following code snippets
 
     ' Selection is line `y = x` and `x = 2`  the 2 lines 6 & 7 
 
+    'Example 6
+    Dim x as long
+    Dim z as long
+
+    z = 1
+    Dim y as long  'selected
+    y = x          'selected
+    x = 2          'selected
+    z = y
+
+    ' Selection is line `y = x` and `x = 2`  the 2 lines 6 & 7 
+
 
 The tables appear as follows
 
-    Ex1        Ex2        Ex3        Ex4        Ex5     
-    db|1|1|1   db|1|1|1   db|1|1|1   db|1|1|1   db|1|1|1   
-    da|0|0|0   da|0|0|0   da|0|0|0   da|0|0|0   da|0|0|0       These ultimately get ignored   
-    ----------------------------------------------------
-    ub|1|0|0   ub|1|0|0   ub|1|0|0   ub|1|0|1   ub|0|0|1   
-    ua|0|0|1   ua|0|0|1   ua|1|0|1   ua|1|0|1   ua|1|0|1   
-    at|0|1|0   at|0|1|0   at|0|1|0   at|1|1|0   at|1|1|0   
-    ui|0|1|0   ui|1|1|0   ui|1|1|0   ui|1|1|0   ui|1|1|0   
-    --------   --------   --------   --------   --------   
-      |x|y|z     |x|y|z     |x|y|z     |x|y|z     |x|y|z    
+    Ex1        Ex2        Ex3        Ex4        Ex5        Ex6
+    db|1|1|1   db|1|1|1   db|1|1|1   db|1|1|1   db|1|1|1   db|1|0|1  
+    da|0|0|0   da|0|0|0   da|0|0|0   da|0|0|0   da|0|0|0   da|0|0|0       These ultimately get ignored   
+    ---------------------------------------------------------------
+    ub|1|0|0   ub|1|0|0   ub|1|0|0   ub|1|0|1   ub|0|0|1   ub|0|0|1      1
+    ua|0|0|1   ua|0|0|1   ua|1|0|1   ua|1|0|1   ua|1|0|1   ua|1|1|1      2
+    at|0|1|0   at|0|1|0   at|0|1|0   at|1|1|0   at|1|1|0   at|1|1|0      4
+    ui|0|1|0   ui|1|1|0   ui|1|1|0   ui|1|1|0   ui|1|1|0   ui|1|1|0      8
+    di|0|0|0   di|0|0|0   di|0|0|0   di|0|0|0   di|0|0|0   di|0|1|0      16
+    --------   --------   --------   --------   --------   --------   
+      |x|y|z     |x|y|z     |x|y|z     |x|y|z     |x|y|z     |x|y|z    
 
 from reviewing the required out comes of each example the abridged method signature of the refactored method would need to look as follows. In each case the variable `y` and its declaration are always moved into the new method.
 
@@ -99,17 +114,26 @@ from reviewing the required out comes of each example the abridged method signat
     Ex3: Sub NewMethod(byval x)
     Ex4: Sub NewMethod(byref x)
     Ex5: Sub NewMethod(byref x)
+    Ex6: Sub NewMethod(byref x, byref y)  - extract dim of y
 
 It turns out we don't need to worry about whether the variable is declared before or after the selection to be moved.
 Determining what variables become byref, byval or are moved in to the method then becomes, with the corresponding flags as binary converted to decimal 
 
-    moveIn = usedIn + assignedIn + !usedAfter  + !usedBefore : 12
-    ByVal = usedIn + !assignedIn + usedBefore : 8 or 9
+    MoveIn = usedIn + assignedIn + !usedAfter  + !usedBefore : 12
+    ByVal = usedIn + !assignedIn + usedBefore : 9 or 10
     ByRef = usedIn + assignedIn + usedAfter : 14 or 15
+
+
+Deciding if a variable needs to be declared externally becomes
+    ExtractDim = declIn + usedAfter + (!usedIn | usedAfter) + (!assignedTo | assignedTo ) : 18+    
 
 Giving 
 
-    Ignore : ByVal : MoveIn : ByRef
-           < 4- 11 <   12   <
+    Ignore : ByVal : MoveIn : ByRef 
+           < 4- 11 <   12   <       
+and
+    ExtractDim
+    18 +
 
 .... work in progress
+#844 #1225
