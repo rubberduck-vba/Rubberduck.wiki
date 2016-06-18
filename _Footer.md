@@ -1,1 +1,2 @@
-[![Twitter](http://i.stack.imgur.com/8McaC.png) @rubberduckvba](https://twitter.com/rubberduckvba)
+[rubberduckvba.com](http://www.rubberduckvba.com) | [![Twitter](http://i.stack.imgur.com/8McaC.png) @rubberduckvba](https://twitter.com/rubberduckvba) | ![image](https://cloud.githubusercontent.com/assets/5751684/16168855/a7ed52ca-34e5-11e6-9194-37da32cbdcb4.png)
+ contact@rubberduckvba.com
