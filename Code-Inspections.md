@@ -27,25 +27,34 @@ Quickfixes are not intended to be used blindly, and some of them *may* end up le
 
 Code Inspections are configurable and stored in the `Rubberduck.config` file that is installed along with the add-in to the `C:\Users\Username\AppData\Roaming\Rubberduck\` directory.
 
-Severity levels can be set through the Settings Dialog by going to Rubberduck >> Options.
+Severity levels can be set through the Settings dialog by going to Rubberduck >> Settings:
 
-![menu bar](http://i.stack.imgur.com/6lAvo.png)
+![menu bar](http://i.stack.imgur.com/nEPLP.png)
 
-All Code Inspections' severity level can be configured to any of the following severity levels.
+The *Code Inspection Settings* section lists severity levels for each individual inspection:
 
- - **Do Not Show** issues will not show up in code inspection results.
- - **Hint** issues indicate either that Rubberduck cannot address the issue automatically (in this version), or that a trivial programming error is about to be avoided.
- - **Suggestion** issues are a friend's recommendation.
- - **Warning** issues are a yellow flag. Address with care.
- - **Error** issues can prevent your code from compiling, e.g. using an undeclared variable without `Option Explicit` specified would still.
+![inspection settings](http://i.stack.imgur.com/Prrsm.png)
 
-Advanced users may also directly modify the `rubberduck.config` file.
+Severity levels can be configured to any of the following:
 
-      <CodeInspections>
-        <CodeInspection Name="Parameter is passed ByRef implicitly" Severity="Warning" InspectionType="CodeQualityIssues" />
-        <CodeInspection Name="Function returns an implicit Variant" Severity="DoNotShow" InspectionType="CodeQualityIssues" />
-        <CodeInspection Name="Instruction contains multiple declarations" Severity="Hint" InspectionType="CodeQualityIssues" />
-        <CodeInspection Name="Use of obsolete Rem comment syntax" Severity="Suggestion" InspectionType="MaintainabilityAndReadabilityIssues" />
-        <CodeInspection Name="Option Explicit is not specified" Severity="Error" InspectionType="CodeQualityIssues" />
-        <CodeInspection Name="Variable type is implicitly Variant" Severity="Warning" InspectionType="CodeQualityIssues" />
-      </CodeInspections>
+ - **Do Not Show** turns off an inspection.
+ - **Hint** level would be for inspections that raise a flag, something to keep in mind while maintaining the code.
+ - **Suggestion** level is for inspections that can enhance the code base.
+ - **Warning** level is for potentially serious issues.
+ - **Error** level is for definitely serious issues that can result in compilation or runtime errors, or unexpected bugs.
+
+By default, the **Ctrl+Shift+I** hotkey brings up the *Inspection Results* toolwindow:
+
+![inspection results](http://i.stack.imgur.com/TDxwi.png)
+
+The **Refresh** command requests a re-parse of everything in the IDE, which updates inspection results and everything else that needs the parse trees.
+
+The **Fix** button is actually a dynamic drop-down menu that lists all quick-fixes supported by the selected inspection result. Most inspections support an *ignore once* quick-fix that inserts a special annotation instructing Rubberduck to ignore a specific place in the code for a specific inspection.
+
+The **Grouping** button is also a drop-down, that lets you regroup inspection results either by location (module) or by inspection type.
+
+The **Copy** button copies inspection results to various formats in the clipboard, so you can paste them as a formatted table in Excel, as HTML in Word, or as plain text in a Code Review Stack Exchange post.
+
+The **Settings** button brings up the settings dialog on the *inspection settings* page, to let you configure inspection severities.
+
+The bottom pane (which can be dragged/resized vertically) contains information about the selected inspection result, as well as quick links to apply the default fix (the one that's listed first in the *Fix* drop-down) to the entire module or project, and a link to automatically disable an inspection (i.e. automatically set its severity level to `DoNotShow`).
