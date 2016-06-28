@@ -1,5 +1,3 @@
-# User Interface
-
 ##Menus
 
 Rubberduck integrates (seamlessly?) with the VBE and exposes its functionality mainly through menus.
