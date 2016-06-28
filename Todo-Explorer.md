@@ -1,30 +1,17 @@
-The Todo Explorer will search your code looking for special comments and display them for you. Double-clicking on any item in the list will jump you to that line of code.
+The ToDo Explorer will search your code for specific markers in comments, and display them for you to browse and navigate. Double-clicking on any item in the list will jump you to that line of code.
 
-Out of the box, Rubber duck looks for the following three comments:
+![ToDo Explorer](http://i.stack.imgur.com/OCxpN.png)
 
-    TODO:
-    BUG:
-    NOTE:
+The default settings define the following markers (not case-sensitive):
 
-The search is not case sensitive, but spelling will obviously matter.
+    TODO
+    BUG
+    NOTE
 
-The comment markers are configurable and stored in the `Rubberduck.config` file that is installed along with the add-in to the `C:\Users\Username\AppData\Roaming\Rubberduck\` directory.
+ToDo markers can be added, modified, or removed through the Settings dialog by going to `Rubberduck >> Settings`:
 
-Todo Markers can be added, changed, or removed through the Settings Dialog by going to `Rubberduck >> Options`.
+![Settings menu](https://camo.githubusercontent.com/d4b93309c2ed9ecbbf896d39644d9dc9deea14ac/687474703a2f2f692e737461636b2e696d6775722e636f6d2f6e45504c502e706e67)
 
-![menu bar](http://i.stack.imgur.com/6lAvo.png)
+<!-- ![OOOOOOLLLLD Todo List Settings Dialog](http://i.stack.imgur.com/wyHbk.png) -->
+![ToDo Settings](http://i.stack.imgur.com/PUmQs.png)
 
-![Todo List Settings Dialog](http://i.stack.imgur.com/wyHbk.png)
-
-Advanced users may also directly modify the `rubberduck.config` file. 
-
-    <ToDoListSettings>
-      <ToDoMarkers>
-        <ToDoMarker Text="NOTE:" Priority="Low" />
-        <ToDoMarker Text="TODO:" Priority="Normal" />
-        <ToDoMarker Text="BUG:" Priority="High" />
-        <ToDoMarker Text="HACK:" Priority="Normal" />
-      </ToDoMarkers>
-    </ToDoListSettings>
-
-**Note:** While the case of the *Text* is unimportant, the case of the XML attributes matters. Anything other than `Text` and `Priority` will cause issues with parsing the comments. The only valid values for priority are `"Low"`, `"Normal"`, and "`High`". 
