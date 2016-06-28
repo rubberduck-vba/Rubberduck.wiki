@@ -1,5 +1,6 @@
 - [**Home**](https://github.com/rubberduck-vba/Rubberduck/wiki#toc)
 - [**Installing**](https://github.com/rubberduck-vba/Rubberduck/wiki/Installing)
+- [**User Interface**](https://github.com/rubberduck-vba/Rubberduck/wiki/User-Interface)
 
 - [**Features**](https://github.com/rubberduck-vba/Rubberduck/wiki/Features)
  * [Code Explorer](https://github.com/rubberduck-vba/Rubberduck/wiki/Code-Explorer)
@@ -12,7 +13,7 @@
  * [Source Control API](https://github.com/rubberduck-vba/Rubberduck/wiki/Source-Control-API)
     - [Change Log](https://github.com/rubberduck-vba/Rubberduck/wiki/Source-Control-API-Change-Log)
 
-- **Documentation**
+- **Developer Documentation**
  * [Contributing](https://github.com/rubberduck-vba/Rubberduck/wiki/Contributing)
  * [Adding other Host Applications](https://github.com/rubberduck-vba/Rubberduck/wiki/Adding-a-new-Host-Application-to-Rubberduck)
  * [Architecture Overview](https://github.com/rubberduck-vba/Rubberduck/wiki/Architecture-Overview)
