@@ -28,6 +28,11 @@
 - **Research**
  * Refactoring
     - [ExtractMethod](https://github.com/rubberduck-vba/Rubberduck/wiki/Extract-Method-Refactoring-%3A-Workings---Determining-what-params-to-move)
+
+- **Tutorials**
+ * [Standards & Guidelines](https://github.com/rubberduck-vba/Rubberduck/wiki/Tutorial-Standards-and-or-Guidelines)
+ * [Introduction](https://github.com/rubberduck-vba/Rubberduck/wiki/Tutorial-Structure---Currently-a-test.)
+
 - **Meta**
  * [Road Map](https://github.com/rubberduck-vba/Rubberduck/wiki/Roadmap)
  * [Tag Wiki](https://github.com/rubberduck-vba/Rubberduck/wiki/Tag-Wiki)
