@@ -30,9 +30,33 @@
     - [ExtractMethod](https://github.com/rubberduck-vba/Rubberduck/wiki/Extract-Method-Refactoring-%3A-Workings---Determining-what-params-to-move)
 
 - **Tutorials**
- * [Standards & Guidelines](https://github.com/rubberduck-vba/Rubberduck/wiki/Tutorial-Standards-and-or-Guidelines)
- * [Introduction](https://github.com/rubberduck-vba/Rubberduck/wiki/Tutorial-Structure---Currently-a-test.)
-
+ * [Guidelines]
+ * [Introduction]
+ * [General-VBA]
+  - [VBA/IDE]
+  - [Macros]
+  - [Using Objects/Debugging in IDE]
+  - [Creating VBA Code]
+ * [Programming VBA]
+  - [Declarations / Data types]
+  - [Sequence / Selection / Loops]
+  - [Object Oriented Programming]
+  - [Classes / Methods]
+  - [Interfaces and SOLID Principles]
+ * [Rubberduck]
+  - [Installation]
+  - [Shortcut keys / Settings]
+  - [Code Navigation / Code Inspections]
+  - [Source Control / Unit Testing]
+  - [Test Driven Approach / Test Explorer]
+  - [Refactoring your code]
+ * [VBAGroceries]
+   - [Learn Business Model](https://github.com/PeterMTaylor/Rubberduck/blob/next/RubberduckTutorials/VBAGroceries/AboutVBAGroceries.md)
+   - [Suppliers / Customers]
+   - [Orders / Goods / Deliveries]
+   - [Finance / Human Resource]
+   - [Quality Assurance]
+ 
 - **Meta**
  * [Road Map](https://github.com/rubberduck-vba/Rubberduck/wiki/Roadmap)
  * [Tag Wiki](https://github.com/rubberduck-vba/Rubberduck/wiki/Tag-Wiki)
