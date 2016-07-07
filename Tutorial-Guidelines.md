@@ -18,7 +18,7 @@ All hyper links are quoted in the text or for images with square brackets that r
 
 To create inline spans of code, simply wrap the code in backticks (`). Markdown will turn `myVBA` into myVBA code.
 
-Suggest to the reader as an example using the [difference] between good code and bad code.
+Offer to the reader examples using the [difference] between good code and bad code, explaining which part of the code is good or bad with a reason why in a logical flow being mindful which of the five stages of skills acquistion discussed. 
 
 ##Consistency of examples
 
