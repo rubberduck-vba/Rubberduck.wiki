@@ -30,7 +30,7 @@
 
 - **Tutorials**
  * [Guidelines](https://github.com/rubberduck-vba/Rubberduck/wiki/Tutorial-Guidelines)
- * [Introduction](https://github.com/rubberduck-vba/Rubberduck/wiki/Tutorial-Introduction)
+ * [Introduction](https://github.com/rubberduck-vba/Rubberduck/wiki/Introduction)
  * [General-VBA]
   - [VBA/IDE]
   - [Macros]
