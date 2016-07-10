@@ -1,7 +1,3 @@
-# Rubberduck Tutorials
-
-## Introduction
-
 ### What the tutorial all about?
 Our community at RubberduckVBA is growing; We provide wiki documentation, website discussion and blogs, twitter announcements when features are ready. This tutorial's focus is how to connect many and more of these individual features together (within Github) to provide our developer a better user experience of using Rubberduck in a fictional development environment.
 
