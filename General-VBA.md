@@ -10,11 +10,11 @@ To be [_compentent_] we look closely at our macro and find they use objects; we 
 
 To be [_proficient_], having grasp how what objects, let us put together some modules and functions that VBA uses to pass information in some way.
 
-To be an [expert], we can be confident to write up some code within VBA editor using objects with modules and functions.
+To be an [_expert_], we can be confident to write up some code within VBA editor using objects with modules and functions.
 
 [model]: https://en.m.wikipedia.org/wiki/Dreyfus_model_of_skill_acquisition
 [basic]: 
-[advanced]:
-[compentent]: 
-[proficient]:
+[advanced]:  
+[compentent]:   
+[proficient]:  
 [expert]: 
