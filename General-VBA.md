@@ -1,4 +1,4 @@
-## what is covered for this category?
+## What is covered for this category?
 
 Under the Dryfus [model], the topic classifies our general understanding of Visual Basic for Applications and their components of an internal editor that resides within our Microsoft Product.
 
