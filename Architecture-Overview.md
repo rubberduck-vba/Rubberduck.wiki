@@ -230,6 +230,8 @@ Here's the `VariableNotUsedInspection` implementation:
 
 All inspections should be `sealed` classes derived from `InspectionBase`, passing the `RubberduckParserState` into the base constructor.
 
+A noteworthy exception are Inspections that have to work on the `IParseTree` produced by the ANTLR parser instead of the resulting `Declaration`s. They should derive from `IParseTreeInspection` instead, which enables passing the `ParseTreeResults` generated in the `Inspector` for further analysis. The actual inspection work for these inspections is performed in the `Inspector` where the `IParseTree` in the `ParserState` is rewalked **once** for all `IParseTreeInspections` (to improve performance).
+
 The `Description` property returns a **format string** that is used for all inspection results as a description - for example, the description for `VariableNotUsedInspection` returns a localized string similar to `"Variable '{0}' is not used."`.
 
 The `InspectionType` property determines the type of inspection - this can be any of the `CodeInspectionType` enum values:
