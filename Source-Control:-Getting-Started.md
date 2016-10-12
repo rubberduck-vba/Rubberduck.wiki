@@ -1,4 +1,4 @@
-> This content is applicable to Rubberduck 2.x, which hasn't released yet.
+> This content is applicable to Rubberduck 2.x
 
 ##Initial Setup
 
