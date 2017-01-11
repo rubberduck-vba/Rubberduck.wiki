@@ -9,7 +9,7 @@ When changes are made to the VBAParser.g4 grammar, the following steps should be
    - VBAParserListener.cs
    - VBAParserVisitor.cs
  - (toggle 'Show all files' on in VS Solution Explorer)
- - Delete the following generated files under Rubberduck.Parsing.obj if they exist:
+ - Delete the following generated files under Rubberduck.Parsing\obj if they exist:
    - VBAParser.cs
    - VBAParserBaseListener.cs
    - VBAParserBaseVisitor.cs
