@@ -24,3 +24,6 @@ When changes are made to the VBAParser.g4 grammar, the following steps should be
    - VBAParserListener.cs
    - VBAParserVisitor.cs
  - (turn ReSharper solution-wide analysis back on)
+ - Run all tests
+
+A lot of tests require a working parser to be conclusive. If something broke, the VS Test Explorer will have these tests as "Skipped Tests". Any broken parser unit tests will be under "Failed Tests". A successful modification will not break any tests.
