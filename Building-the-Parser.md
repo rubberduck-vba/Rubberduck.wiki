@@ -17,7 +17,7 @@ When changes are made to the VBAParser.g4 grammar, the following steps should be
    - VBAParserVisitor.cs
  - Set 'Build Action' of VBAParser.g4 grammar file to "Antlr4": this will generate all files that need to be generated
  - Set 'Build Action' of VBAParser.g4 grammar file back to "None"
- - Copy the following generated files from Rubberduck.Parsing.obj to Rubberduck.Parsing.Grammar:
+ - Copy the following generated files from Rubberduck.Parsing\obj to Rubberduck.Parsing.Grammar:
    - VBAParser.cs
    - VBAParserBaseListener.cs
    - VBAParserBaseVisitor.cs
