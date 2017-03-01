@@ -22,7 +22,7 @@ Building Rubberduck should automatically install the following Nuget packages:
  - NLog Schema for IntelliSense<sub><sup><sup>TM</sup></sup></sub>
  - NLog
 
-Once you've built the solution, make sure the `Rubberduck` project is configured to launch your favorite VBE host on startup, so that Visual Studio automatically attaches its debugger to the process when you hit F5 to launch the solution:
+Once you've built the solution, make sure the `Rubberduck` project is the solution's startup project, and that it's configured to launch your favorite VBE host on startup, so that Visual Studio automatically attaches its debugger to the process when you hit F5 to launch the solution:
 
 ![Project Properties / Debug / Start Action](http://i.stack.imgur.com/4fi6L.png)
 
