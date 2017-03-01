@@ -239,7 +239,9 @@ Good. Now let's move on to the next requirement:
         Dim value As String
         value = "123"
         
-        Dim sut As New NumKeyValidator
+        Dim sut As NumKeyValidator 'sut denotes SystemUnderTest
+        Set sut = new NumKeyValidator
+
         Dim actual As Boolean
         
         'Act:
