@@ -201,7 +201,8 @@ And then we can start writing a failing test:
         Dim value As String
         value = vbNullString
         
-        Dim sut As New NumKeyValidator
+        Dim sut As NumKeyValidator 'sut denotes SystemUnderTest
+        set sut = new NumKeyValidator
         
         'Act:
         'Assert:
