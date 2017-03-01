@@ -166,10 +166,12 @@ Note: equality checks are made per the equality rules of C#, which is more stric
 
 Rubberduck will only attempt to find test methods in **standard code modules** (.bas) that have a `'@TestModule` marker comment.
 
-Test methods must be `Public`, parameterless procedures (`Sub`). Public parameterless procedures in a test module will only be considered as test methods with either:
+Test methods must be `Public`, parameterless procedures (`Sub`). Public parameterless procedures in a test module will only be considered as test methods when their signature is immediately preceded by a `'@TestMethod` marker comment:
 
- - Method name starting with `Test`, like `TestMethod1`
- - Signature is immediately preceded by a `'@TestMethod` marker comment; this allows for more flexibility in naming.
+    '@TestMethod
+    Public Sub TestSomething()
+
+    End Sub
 
 ---
 
