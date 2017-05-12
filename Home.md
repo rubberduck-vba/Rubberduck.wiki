@@ -1,4 +1,4 @@
-###Why Rubberduck?
+### Why Rubberduck?
 
 Because we want a pet project, and this one is fun, and challenging. The idea is to do everything we can to make programming in VBA and refactoring legacy VBA code, as enjoyable as in the modern-day versions of Visual Studio. The VBE has had its VB6 feel for as long as I can remember, Rubberduck takes it... elsewhere.
 
@@ -12,7 +12,7 @@ Where is this going to take us? No idea. But it's a fun ride. [Fork us!](https:/
 
 ---
 
-###TOC
+### TOC
 
 **Using Rubberduck**
 
