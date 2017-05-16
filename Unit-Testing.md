@@ -4,7 +4,7 @@ The *Test Explorer* allows browsing/finding, running, and adding unit tests to t
 
 ![Test Explorer window](http://i.imgur.com/iNpuaJR.png)
 
-##QuickStart
+## QuickStart
 
 The **Refresh** command synchronizes the test methods with the code in the IDE, but if test methods are added from within the Text Explorer then the new tests will appear automatically.
 
@@ -162,7 +162,7 @@ Note: equality checks are made per the equality rules of C#, which is more stric
 </table>
 
 
-##Discovery
+## Discovery
 
 Rubberduck will only attempt to find test methods in **standard code modules** (.bas) that have a `'@TestModule` marker comment.
 
@@ -175,7 +175,7 @@ Test methods must be `Public`, parameterless procedures (`Sub`). Public paramete
 
 ---
 
-##Example
+## Example
 
 Say we needed to implement some `NumKeyValidator` object whose responsibility would be to validate the ASCII code for a pressed key, given the content of a textbox - we could specify it as follows:
 
