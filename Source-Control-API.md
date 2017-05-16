@@ -42,19 +42,19 @@
   * [FileStatus][filestatus]
     - [Values][filestatus-values]
 
-#Overview v1.0
+# Overview v1.0
 
 The source control library not only gives you the ability to interact with Git repositories by cloning, branching, committing, pushing, etc., but also takes care of the ugly business of getting your code modules into and out of your VBA Project for you. The concept of this library is not to provide full source control functionality, but an easy way to expose your VBA Projects to basic source control functionality.
 
 *It is recommended that you not pass the Active [VBProject][vbproject] to the [SourceControlProvider][provider].* It becomes a race condition of sorts where you're actively modifying the very code that is currently executing. 
 
-##Old Versions
+## Old Versions
 
 Documentation for older versions of the library can be found below.
 
  - [Beta (RD v1.22)](https://github.com/rubberduck-vba/Rubberduck/wiki/Source-Control-API/4e33e703c5f098012ad72bcdbc4191dad7e0aa4c)
 
-#Example Usage
+# Example Usage
 
     Dim factory As New Rubberduck_SourceControl.SourceControlClassFactory
     Dim repo As Rubberduck_SourceControl.IRepository
@@ -101,13 +101,13 @@ Documentation for older versions of the library can be found below.
     ' delete our test branch
     git.DeleteBranch "NewBranchName"
 
-#SourceControlClassFactory
+# SourceControlClassFactory
 
 Exposes the ability to create new instances of classes in the API.
 
-##Methods
+## Methods
 
-###CreateGitProvider
+### CreateGitProvider
 
 **Returns:**
 
@@ -134,7 +134,7 @@ A new GitProvider of type [`ISourceControlProvider`][provider].
 
 ---
 
-###CreateRepository
+### CreateRepository
 
 **Returns:**
 
@@ -158,25 +158,25 @@ A new [`IRepository`][repo].
 
 ---
 
-#ISourceControlProvider
+# ISourceControlProvider
 
 The bread and butter. This exposes all of the functionality of implemented providers to your VBA Project. Implementations of this interface take care of importing/exporting code to/from the VBA Project to/from the local repository. New instances of providers are created via the [`SourceControlClassFactory`][factory].
 
-##Members
+## Members
 
-###CurrentRepository
+### CurrentRepository
 
 The [`IRepository`][repo] object representing the repository currently being worked with.
 
 ---
 
-###CurrentBranch
+### CurrentBranch
 
 The name of the current branch. 
 
 ---
 
-###Branches
+### Branches
 
 Collection of all Local [Branch][branch]es.
 
@@ -189,9 +189,9 @@ Collection of all Local [Branch][branch]es.
 
 ---
 
-##Methods
+## Methods
 
-###Clone
+### Clone
 
 Clones a remote repository to the local file system.
 
@@ -217,7 +217,7 @@ The [`CurrentRepository`][provider-currentrepository] and [`VBProject`][vbprojec
 
 ---
 
-###Init
+### Init
 
 Creates and returns a new [`IRepository`][repo] in/from the given directory.
 
@@ -227,7 +227,7 @@ Creates and returns a new [`IRepository`][repo] in/from the given directory.
 
 ---
 
-###InitVBAProject
+### InitVBAProject
 
 Creates a new [`IRepository`[repo] and sets the [`CurrentRepository`][provider-currentrepository] property from the [`VBProject`][vbproject] passed to the `ISourceControlProvider` upon creation.
 
@@ -269,7 +269,7 @@ Creates a new [`IRepository`[repo] and sets the [`CurrentRepository`][provider-c
 
 ---
 
-###Push
+### Push
 
 Pushes local commits on the [`CurrentBranch`][provider-currentbranch] to the equivalent branch of the tracking remote.
 
@@ -281,7 +281,7 @@ Where `branchName` is the current branch.
 
 ---
 
-###Fetch
+### Fetch
 
 Fetches the specified remote for tracking. 
 
@@ -293,13 +293,13 @@ Fetches the specified remote for tracking.
 
 ---
 
-###Pull
+### Pull
 
 Performs a `$ git pull` operation, then refreshes the code files in the IDE from the local repository.
 
 ---
 
-###Commit
+### Commit
 
 Refreshes the local repository with the code files from the IDE, stages all modified files, and then commits to the local repository.
 
@@ -312,7 +312,7 @@ Semantically equivalent to calling `git status`, staging each modified file with
 
 ---
 
-###Merge
+### Merge
 
 Checks out the destination branch then attempts to merges the source branch *into* the destination branch. Finally, refreshes the IDE with the resulting files in the local repository.
 
@@ -325,7 +325,7 @@ Checks out the destination branch then attempts to merges the source branch *int
 
 ---
 
-###Checkout
+### Checkout
 
 Checks out the specified branch from the local repository and refreshes the IDE.
 
@@ -334,7 +334,7 @@ Checks out the specified branch from the local repository and refreshes the IDE.
 
 ---
 
-###CreateBranch
+### CreateBranch
 
 Creates a new branch as a copy of the current branch.
 
@@ -355,7 +355,7 @@ Assume a repository with two branches, `master` and `dev` where the current bran
 
 ---
 
-###DeleteBranch
+### DeleteBranch
 
 Deletes the specified local branch.
 
@@ -376,7 +376,7 @@ The API does not support deletion of remote branches.
         End If
     Next
 
-###Undo
+### Undo
 
 Undoes all uncommitted changes to the specified file and refreshes the IDE.
 
@@ -395,7 +395,7 @@ Undoes all uncommitted changes to the specified file and refreshes the IDE.
 
 ---
 
-###Revert
+### Revert
 
 Creates a new commit reverting the last commit.
 
@@ -404,7 +404,7 @@ Creates a new commit reverting the last commit.
 
 ---
 
-###AddFile
+### AddFile
 
 Adds unstaged/untracked file to tracking.
 
@@ -421,7 +421,7 @@ Adds unstaged/untracked file to tracking.
         End If
     Next
 
-###RemoveFile
+### RemoveFile
 
 Removes file from staging area, but leaves the file in the working directory.
 
@@ -439,7 +439,7 @@ Removes file from staging area, but leaves the file in the working directory.
 
 ---
 
-###Status
+### Status
 
 Returns a collection of [`FileStatusEntries`][filestat] representing the current state of the current repository.
 
@@ -457,19 +457,19 @@ Returns a collection of [`FileStatusEntries`][filestat] representing the current
 
 ---
 
-#IRepository
+# IRepository
 
 A structure representing some basic, but necessary, information about a repository.
 
-##Members
+## Members
 
-###Name
+### Name
 
 The name of the repository. **Default property**
 
 ---
 
-###LocalLocation
+### LocalLocation
 
 File path to the location of the local repository. i.e.
 
@@ -477,7 +477,7 @@ File path to the location of the local repository. i.e.
 
 ---
 
-###RemoteLocation
+### RemoteLocation
 
 File path or Url of the remote repository. 
 
@@ -489,50 +489,50 @@ File path or Url of the remote repository.
 
 ---
 
-#Branch
+# Branch
 
 Represents a git branch object.
 
-##Members
+## Members
 
-###Name
+### Name
 
 `String` name of the branch. **Default Property.**
 
-###IsRemote
+### IsRemote
 
 `Boolean`. Returns `False` if the branch is local, true if the branch belongs to a remote.
 
 ---
 
-#Credentials
+# Credentials
 
 Username and Password Credentials.
 
-##Members
+## Members
 
-###Username
+### Username
 
-###Password
+### Password
 
 ---
-#FileStatusEntry
+# FileStatusEntry
 
 Represents the status of a given file in a repository.
 
-##Members
+## Members
 
-###FilePath
+### FilePath
 
 Full file path of repository file. **Default Property**
 
-###FileStatus
+### FileStatus
 
 [FileStatus][filestatus] value representing the state of file.
 
 ---
 
-#FileStatus
+# FileStatus
 
 Enumeration of possible states for a file.
 
@@ -558,7 +558,7 @@ Enumeration of possible states for a file.
 
 This enumeration is from the [Lib2GitSharp][lib2gitsharp-filestatus] project and is being used under the [MIT License][lib2gitshaarp-mit].
 
-##Values
+## Values
 
 <table>
     <tr>
