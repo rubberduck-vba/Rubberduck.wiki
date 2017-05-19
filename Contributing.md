@@ -1,8 +1,8 @@
-#Initial Setup
+# Initial Setup
 
 Thank you for forking our project! Before you can submit a pull request, there are a number of steps that need to be completed.
 
-###Building
+### Building
 
 First step is to get a `rubberduck.dll` build. To do this, you must be running Visual Studio as administrator.
 
@@ -26,9 +26,15 @@ Once you've built the solution, make sure the `Rubberduck` project is the soluti
 
 ![Project Properties / Debug / Start Action](http://i.stack.imgur.com/4fi6L.png)
 
+Because `Rubberduck.dll` doesn't have a dependency on `Rubberduck.Inspections.dll`, and because of the post-build event in the inspections assembly which copies the .dll to the main assembly's build output folder, with the default debugger settings hitting F5-debug won't necessarily build & copy `Rubberduck.Inspections.dll`, which means if that assembly was modified, then your debug session is loading the previous build of that assembly.
+
+To prevent this, tweak the debugger settings:
+
+![Projects and Solutions > Build and Run](https://cloud.githubusercontent.com/assets/5751684/26233392/079d2bbc-3c2b-11e7-80bb-a4ceae90a0f9.png)
+
 ---
 
-###Registering the COM types
+### Registering the COM types
 
 Building Rubberduck generates a `Rubberduck.tlb` type library, which exposes COM types such as the `AssertClass` that client VBA code needs to reference and use to enable the unit testing feature; it also needs to register its dockable toolwindows and other COM types in the Windows Registry.
 
@@ -67,7 +73,7 @@ You should see these output messages:
 
 ---
 
-###Registering the add-in
+### Registering the add-in
 
 Registering the COM types isn't enough. Every VBE host application will be looking for installed addins under a specific registry key in the HKCU hive.
 
