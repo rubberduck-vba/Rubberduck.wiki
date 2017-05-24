@@ -1,7 +1,7 @@
 The easiest way to use Rubberduck is to [download the latest installer from our releases page](https://github.com/rubberduck-vba/Rubberduck/releases).
 If you want to contribute to the project, please see the [Contributing](https://github.com/rubberduck-vba/Rubberduck/wiki/Contributing) page.
 
-##System Requirements
+## System Requirements
 
  - Microsoft Windows Vista or higher
  - Microsoft .NET Framework 4.5
@@ -21,7 +21,7 @@ Future versions may extend support to other host applications.
 
 ---
 
-##Installing for non-admin users
+## Installing for non-admin users
 
 The Rubberduck installer **requires** administrative privileges, notably to register the COM types that enable the unit testing feature. Because VBE add-ins need to be registered under the HKCU registry hive, the installer will create the `Addins` key for the admin user that is running the installer.
 
@@ -40,7 +40,7 @@ To register the add-in for a non-admin user, you need to run the following Power
 
 ---
 
-###Troubleshooting: Rubberduck Add-In could not be loaded
+### Troubleshooting: Rubberduck Add-In could not be loaded
 
 There's the odd chance that, despite following all of the above steps, you bring up the VBE and see this after installing:
 
