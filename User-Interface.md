@@ -1,4 +1,4 @@
-##Menus
+## Menus ##
 
 Rubberduck integrates (seamlessly?) with the VBE and exposes its functionality mainly through menus.
 
@@ -20,7 +20,7 @@ In the UserForm designer's context menu:
 
 Which commands are available when, depends on the current state of the parser, and sometimes the current selection.
 
-## Rubberduck command bar
+## Rubberduck command bar ##
 
 The Rubberduck command bar displays the current parser state and various information about the current selection:
 
@@ -36,7 +36,7 @@ The Rubberduck command bar can be docked at the top or bottom of the IDE, and se
 
 If Rubberduck can't parse the code, parser state will be "Parse Error". When this happens, clicking the status label (which is actually a button) will bring up a *Search Results* toolwindow and add a *Parser Errors* tab.
 
-## Toolbars
+## Toolbars ##
 
 Most toolwindows have a toolbar.
 
