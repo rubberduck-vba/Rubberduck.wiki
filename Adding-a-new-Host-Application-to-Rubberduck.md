@@ -3,14 +3,14 @@ Rubberduck needs the **Primary Interop Assemblies** to run Unit-Tests. As such t
 To run the Unit-Tests Rubberduck accesses the `Application.Run` method, calling the tests by their name.  
 For other Hosts than Office the names of the method may differ. This means we need a way to call into these PIAs.
 
-###Generating the PIA
+### Generating the PIA ###
 
 For that we should first **have** a PIA. This means we'll [generate ourselves one][pia_generation].  
 The linked msdn article goes into detail, but in short you'll run the following command:
 
     tlbimp HostAppCOM.tlb /primary /out:HostApp.Interop.dll
 
-###Referencing the PIA
+### Referencing the PIA ###
 
 Before we can use the PIA now we need to reference it in Rubberduck. When you open the Rubberduck Solution in Visual Studio you will see something along the following: 
 
@@ -18,7 +18,7 @@ Before we can use the PIA now we need to reference it in Rubberduck. When you op
  
 You'll usually just have to right-click and use add after dropping the generated PIA in the [libs directory][libs]
 
-###Using the Referenced PIA
+### Using the Referenced PIA ###
 
 The next step is the last one (it's basically two steps in one, but eh). You need to implement
 a new `IHostApplication` by extending [`HostApplicationBase`][hostappbase]. The only remaining step to be done here is to give the HostApplication it's name and specify how Rubberduck can call things through the PIA.
