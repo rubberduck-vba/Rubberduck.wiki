@@ -64,7 +64,7 @@ Use the `AllUserDeclarations` property to retun all `Declaration` objects that o
         public IEnumerable<Declaration> AllUserDeclarations { get { return _declarations.Keys.Where(e => !e.IsBuiltIn).ToList(); } }
 
 
-> ###What's a *declaration* anyway?
+> ### What's a *declaration* anyway? ###
 
 > Shortly put: any identifier that can be referred to in VBA code. In other words, it's a project, it's a module, a class, a property getter, a function, a variable, a constant, an event, its parameters, line labels, ..literally *everything*.
 
