@@ -1,6 +1,3 @@
-
-# The Parsing Process #
-
 ## Executive Summary ##
 
 Rubberduck processes the code in all unprotected modules in a five-step process. First, in the parser state `Pending`, the projects and modules to parse are determined. Then, in the parser state `LoadingReferences`, the references currently used by the projects, e.g. the Excel object model, and some built-in declarations are loaded into Rubberduck. Following this, the actual processing of the code begins. Between the parser states `Parsing` and `Parsed` the code gets parsed into parse trees with the help of [Antlr4](https://github.com/antlr/antlr4). Following this, between the states `ResolvingDeclarations` and `ResolvedDeclarations` the module, method and variable declarations are generated based on the parse tree. Finally, between the states `ResolvingReferences` and `Ready` the parse trees are walked a second time to determine the references to the declarations within the code.
