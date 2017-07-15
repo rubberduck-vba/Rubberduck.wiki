@@ -1,6 +1,6 @@
 > This content is applicable to Rubberduck 2.x
 
-##Initial Setup
+## Initial Setup ##
 
 First step is to configure the default settings, in the [Settings] tab:
 
@@ -48,7 +48,7 @@ It will be easier to resume working from that same project later, if you've name
 
 ---
 
-###Committing changes
+### Committing changes ###
 
 Refreshing the source control panel will export the VBA modules to your working directory. If the files aren't tracked, they will appear under *Untracked files*:
 
