@@ -1,4 +1,4 @@
-###Code Explorer
+### Code Explorer ###
 
 The VBE's *Project Explorer* was nice... in 1999. Get the same bird's eye view of your project and navigate anywhere, with the *Code Explorer* dockable toolwindow:
 
@@ -6,7 +6,7 @@ The VBE's *Project Explorer* was nice... in 1999. Get the same bird's eye view o
 
 This tree view drills down to *member* level, so not only you can see modules with their properties, functions and procedures, you also get to see a module's fields, constants, enums (and their members) and user-defined types (and their members) - without having to bring up the *object browser*.
 
-###To-do Items
+### To-do Items ###
 
 Ever wish you had a task list built into the VBA IDE? You don't have to wish anymore: it's here! Rubberduck searches your code for `TODO:` comments (or whatever you configure as "todo" markers) and displays them all in a convenient dockable toolwindow. Double-click on an item in the list to navigate to that location in the code.
 
@@ -14,7 +14,7 @@ Ever wish you had a task list built into the VBA IDE? You don't have to wish any
 
 Rubberduck comes with default markers and priority levels, but that's 100% configurable.
 
-###Test Explorer
+### Test Explorer ###
 
 Fully integrated unit testing, with zero boiler plate code (a little comment doesn't really count, right?). Use late-binding to create a `Rubberduk.AssertClass` object, or let Rubberduck automatically add a reference to its type library, and start writing unit tests for your VBA code:
 
@@ -38,7 +38,7 @@ The *Test Explorer* dockable toolwindow lists all tests found in all opened VBPr
 
 ![Test Explorer dockable toolwindow](http://i.stack.imgur.com/gOMfO.png)
 
-###[Code Inspections](https://github.com/rubberduck-vba/Rubberduck/wiki/Code-Inspections)
+### [Code Inspections](https://github.com/rubberduck-vba/Rubberduck/wiki/Code-Inspections) ###
 
 Find various code issues in your code - and fix them, with just a few clicks! 
 
@@ -48,13 +48,13 @@ In the event where you would have too many docked windows, Rubberduck offers you
 
 ![Code Inspections toolbar](http://i.stack.imgur.com/0MSot.png)
 
-###Refactorings
+### Refactorings ###
 
 Clean up VBA code by extracting methods, renaming identifiers, etc.
 
 ![extract method](http://i.stack.imgur.com/FhUwt.png)
 
 
-###GitHub/Source Control Integration
+### GitHub/Source Control Integration ###
 
 Push VBA code to your favorite GitHub repository in separate code files, and pull commits into the IDE, straight from the IDE.
