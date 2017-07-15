@@ -5,7 +5,7 @@ Rubberduck's UI can be broken down in two categories:
 
 Each have their own set of guidelines.
 
-##Dockable Toolwindows
+## Dockable Toolwindows ##
 
 All dockable toolwindows involve a WinForms control that hosts a WPF `UserControl`. The WinForms part must involve a class derived from `DockableToolwindowPresenter`. The role of that class is to merely pass down a specific user control to the base constructor - hence, these classes should not contain any application logic:
 
@@ -48,7 +48,7 @@ As an example, here's the `ToDoExplorerWindow` implementation:
         }
     }
 
-> ###Naming conventions
+> ### Naming conventions ###
 
 > - The dockable presenter implementation must be named `[FeatureName]DockablePresenter`.
 > - The WinForms host control must be named `[FeatureName]Window`. 
@@ -57,7 +57,7 @@ As an example, here's the `ToDoExplorerWindow` implementation:
 
 ---
 
-###Grid Views
+### Grid Views ###
 
 As of v2.0, toolwindows that involve a grid should use the XAML control `GroupingGrid`, under the `Rubberduck.UI.Controls.GroupingGrid` namespace.
 
@@ -65,13 +65,13 @@ Except for the *Code Explorer* (which uses a tree view), all dockable toolwindow
 
 ---
 
-###Toolbars
+### Toolbars ###
 
 All toolwindows that require parser state should include a toolbar that contains a "Refresh" button as the left-most control, followed by a separator.
 
 ---
 
-##Dialogs
+## Dialogs ##
 
 Modal dialogs are WinForms forms. As of v2.0, redesigning them in XAML isn't yet in scope. In order to maintain a similar look & feel across the entire application, here are design guidelines for dialogs:
 
