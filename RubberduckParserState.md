@@ -2,7 +2,7 @@ Parser state is accessed by various features, from inspections to refactorings a
 
 The parser state raises events to indicate a change in state; code that requires a specific parser state to work should register the `StateChanged` and/or `ModuleStateChanged` event, and determine what to do depending on current state.
 
-###ParserState enum
+### ParserState enum ###
 
 Any given module is always in one of the following states:
 
@@ -40,7 +40,7 @@ Features that require resolved identifier usages (inspections, refactorings, etc
 
 ---
 
-##Declarations
+## Declarations ##
 
 When the parser is in a `Parsed` state, all modules have successfully parsed, and all parse trees have been successfully walked and all *declarations* have been identified.
 
@@ -52,7 +52,7 @@ Use the `AllDeclarations` property to return all `Declaration` objects.
         public IEnumerable<Declaration> AllDeclarations { get { return _declarations.Keys.ToList(); } }
 
 
-###Built-in declarations
+### Built-in declarations ###
 
 Rubberduck creates a vast amount of `Declaration` objects to represent built-in modules and members of the VBA standard library, as well as some from host application object models, such as the Excel object model. A lot of features don't need to account for these built-in declarations.
 
@@ -74,7 +74,7 @@ By inspecting the declarations and their references, we can programmatically det
 
 ---
 
-##Refreshing the parser state
+## Refreshing the parser state ##
 
 As soon as we programmatically modify a code module, all declarations and usages point to the wrong locations and need to be refreshed. While we only need to re-parse the modified module, we cannot be sure that identifier references were added or removed, that belong to declarations that aren't in the module we modified - for example if we have a `DoSomething` method in `Class1` and we modified `Module1` to add a call to `Class1.DoSomething`, the declaration for `DoSomething` needs its references updated. Hence, even when we parse a single module, the resolver needs to re-process every single parse tree.
 
@@ -88,6 +88,6 @@ To trigger the re-parsing of a specific component, pass the modified `VBComponen
 
 The parser processes everything asynchronously, so the IDE/UI should not be affected by the intense processing going on in the background.
 
-> ###Careful!
+> ### Careful! ###
 
 > Requesting a re-parse will change the parser state, and all features that have code to execute when parser state changes, will run that code. For this reason, the code that runs on the UI thread upon a change in parser state should be kept to a minimum, to avoid blocking the UI. Consider implementing extensive work on a background thread.
