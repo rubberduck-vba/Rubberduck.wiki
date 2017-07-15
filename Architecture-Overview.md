@@ -29,11 +29,11 @@ The `RubberduckModule` defines a number of conventions that automate a number of
 
 ---
 
-## Commands and Menus
+## Commands and Menus ###
 
 Every feature eventually requires some way for the user to get them to run. Sometimes a feature can be launched from the main "Rubberduck" menu, two or more context menus, *and* an inspection quick-fix. Our architecture solves this problem by implementing *commands*.
 
-### Commands
+### Commands ###
 
 Implementing a command is easy: derive a new class from `CommandBase` and override the `Execute` method. In its simplest form, a command could look like this:
 
@@ -52,7 +52,7 @@ The base implementation for `CanExecute` simply returns `true`; override it to p
 
 A command that has dependencies, should receive them as abstractions in its constructor - Ninject automatically takes care of injecting the concrete implementations.
 
-### Refactoring commands
+### Refactoring commands ###
 
 The refactorings have common behavior and dependencies that have been abstracted into a `RefactorCommandBase` base class that refactoring commands should derive from:
 
@@ -98,7 +98,7 @@ Parser state is also a common dependency, since it exposes the processed VBA cod
 
 ---
 
-## Menus
+## Menus ##
 
 One way of executing commands, is to associate them with menu items. The easiest way to implement this, is to derive a new class from the `CommandMenuItemBase` abstract class, and pass an `ICommand` to the base constructor - here's the simple `AboutCommandMenuItem` implementation:
 
@@ -130,7 +130,7 @@ Classes derived from `CommandMenuItemBase` simply need to override base members 
  - `DisplayOrder` is also `virtual` and *should* be overridden to control the display order of menu items.
  - `Image` and `Mask` are `virtual` and return `null` by default; they should be overridden when a menu item should be rendered with an icon. The `Mask` is a black & white version of the `Image` bitmap, where everything that should be transparent is white, and everything that should be in color, is black.
 
-> ###Controlling display order
+> ### Controlling display order ###
 
 > Rather than hard-coding "magic" `int` values into each implementation, use an `enum` type: the order of the enum members will determine the order of the menu items. For example, the main `RubberduckMenu` uses this `RubberduckMenuItemDisplayOrder` enum:
 
@@ -147,7 +147,7 @@ Classes derived from `CommandMenuItemBase` simply need to override base members 
 
 > This makes the code much cleaner, and makes it much easier to change how menus look like.
 
-### Parent menus
+### Parent menus ###
 
 Menus can have sub-items, which can have sub-items themselves: the "parent" items have no command associated to them, so they're not derived from `CommandMenuItemBase`. Instead, they are subclasses of the `ParentMenuItemBase` abstract class.
 
@@ -199,7 +199,7 @@ These methods determine what goes where. The order of the items in this code doe
 
 ---
 
-# Inspections
+# Inspections #
 
 All code inspections derive from the `InspectionBase` class. By convention, their names end with `Inspection`, and their `GetInspectionResults` implementation return objects whose name is the same as the inspection class, ending with `InspectionResult`.
 
@@ -245,7 +245,7 @@ The `InspectionType` property determines the type of inspection - this can be an
 
 The constructor must assign the default `Severity` level. Most inspections should default to `Warning`.
 
-> ###Guidelines for default severity level
+> ### Guidelines for default severity level ###
 
 >  - **Don't** use `DoNotShow`. That level effectively *disables* an inspection, and that should be done by the user.
  - **Don't** use `Hint` level either. Leave that level for the user to use for inspections deemed of lower priority, but that they don't want to disable.
