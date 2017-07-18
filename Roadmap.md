@@ -1,4 +1,6 @@
-We try hard to keep our issues list nicely organized, since we use it not only to document bugs, but also to document our roadmap and feature requests. Some features are nice to have, but we're a small team and there's a lot of work on the core features alone, so we've marked a number of them as *up for grabs*; these issues are typically low-priority, or planned for future releases - we'll nonetheless happily review and merge pull requests that implement them. [Browse opened up-for-grabs issues](https://github.com/rubberduck-vba/Rubberduck/issues?q=is%3Aopen+is%3Aissue+label%3Aup-for-grabs).
+We try hard to keep our issues list nicely organized, since we use it not only to document bugs, but also to document our roadmap and feature requests. Some features are nice to have, but we're a small team and there's a lot of work on the core features alone, so we've marked a number of them as *up for grabs*; these issues are typically low-priority, or planned for future releases - we'll nonetheless happily review and merge pull requests that implement them. 
+
+[Browse opened up-for-grabs issues](https://github.com/rubberduck-vba/Rubberduck/issues?q=is%3Aopen+is%3Aissue+label%3Aup-for-grabs).
 
 
 ## Code Inspections ##
