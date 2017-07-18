@@ -5,7 +5,7 @@
 
 ---
 
-###Meta-Tags
+### Meta-Tags ###
 
  - [`[up-for-grabs]`](https://github.com/rubberduck-vba/Rubberduck/labels/up-for-grabs) - Things we'll end up implementing ourselves if no one submits a PR for.
  - [`[bug]`](https://github.com/rubberduck-vba/Rubberduck/labels/bug) - We have no bugs. Use this tag to indicate you've found an *undocumented feature with side-effects*.
@@ -21,7 +21,7 @@
  - [`[status-deferred]`](https://github.com/rubberduck-vba/Rubberduck/labels/status-deferred) - Issues with this tag will be shipped [*in 6 to 8 weeks*](http://meta.stackexchange.com/a/19514/197901).
  - [`[support]`](https://github.com/rubberduck-vba/Rubberduck/labels/support) - Use this tag for issues asking for support using the Rubberduck add-in, or working with the code.
 
-###Tags
+### Tags ###
 
  - [`[api]`](https://github.com/rubberduck-vba/Rubberduck/labels/api) - Use this tag for issues & features related to the COM-visible Rubberduck API.
  - [`[code-explorer]`]((https://github.com/rubberduck-vba/Rubberduck/labels/code-explorer)) - Use this tag for issues related to the *Code Explorer* feature.
