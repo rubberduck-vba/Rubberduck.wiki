@@ -115,7 +115,7 @@ One way of executing commands, is to associate them with menu items. The easiest
 
 The name of the type isn't a coincidence that it looks very much like the name of the corresponding command class.
 
-> ###Naming Convention for CommandMenuItemBase implementations
+> ### Naming Convention for CommandMenuItemBase implementations ###
 
 > The `ICommand` binding is automatically created using reflection, so as long as the naming convention is preserved, there is no additional Ninject configuration required to make it work.
 >
@@ -248,8 +248,8 @@ The constructor must assign the default `Severity` level. Most inspections shoul
 > ### Guidelines for default severity level ###
 
 >  - **Don't** use `DoNotShow`. That level effectively *disables* an inspection, and that should be done by the user.
- - **Don't** use `Hint` level either. Leave that level for the user to use for inspections deemed of lower priority, but that they don't want to disable.
- - **Do** use `Warning` if you're unsure.
- - **Only** default an inspection to `Error` severity for inspections that can detect bugs and runtime errors. For example, an object variable is assigned without the `Set` keyword.
- - **Consider** defaulting to `Warning` severity an inspection that could potentially detect a bug, but not a runtime error. For example, a function that doesn't return a value - it's definitely a smell worth looking into, but not necessarily a bug.
- - **Consider** defaulting to `Suggestion` severity an inspection when the quick-fix involves a refactoring.
+> - **Don't** use `Hint` level either. Leave that level for the user to use for inspections deemed of lower priority, but that they don't want to disable.
+> - **Do** use `Warning` if you're unsure.
+> - **Only** default an inspection to `Error` severity for inspections that can detect bugs and runtime errors. For example, an object variable is assigned without the `Set` keyword.
+> - **Consider** defaulting to `Warning` severity an inspection that could potentially detect a bug, but not a runtime error. For example, a function that doesn't return a value - it's definitely a smell worth looking into, but not necessarily a bug.
+> - **Consider** defaulting to `Suggestion` severity an inspection when the quick-fix involves a refactoring.
