@@ -13,9 +13,9 @@ Any given module is always in one of the following states:
         /// </summary>
         Pending,
         /// <summary>
-        /// Parser state is in sync with the actual code in the VBE.
+        /// Project references are being loaded into parser state.
         /// </summary>
-        Ready,
+        LoadingReference,
         /// <summary>
         /// Code from modified modules is being parsed.
         /// </summary>
@@ -25,13 +25,33 @@ Any given module is always in one of the following states:
         /// </summary>
         Parsed,
         /// <summary>
+        /// Resolving declarations.
+        /// </summary>
+        ResolvingDeclarations,
+        /// <summary>
+        /// Resolved declarations.
+        /// </summary>
+        ResolvedDeclarations,
+        /// <summary>
         /// Resolving identifier references.
         /// </summary>
-        Resolving,
+        ResolvingReferences,
+        /// <summary>
+        /// Parser state is in sync with the actual code in the VBE.
+        /// </summary>
+        Ready,
         /// <summary>
         /// Parsing could not be completed for one or more modules.
         /// </summary>
-        Error
+        Error,
+        /// <summary>
+        /// Parsing completed, but identifier references could not be resolved for one or more modules.
+        /// </summary>
+        ResolverError,
+        /// <summary>
+        /// This component doesn't need a state.  Use for built-in declarations.
+        /// </summary>
+        None,
     }
 
 The `RubberduckParserState` itself also uses this enum to indicate "global state": when all modules are in the same state, the parser state itself is in that state. When **any** module is in `Parsing`, `Resolving` or `Error` state, then the parser state itself is in that state.
