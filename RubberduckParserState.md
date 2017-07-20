@@ -1,10 +1,10 @@
-Parser state is accessed by various features, from inspections to refactorings and toolwindows: it's constructor-injected in singleton scope by Ninject, so any class that needs to work with parser state simply needs to have a `RubberduckParserState` constructor parameter.
+The `RubberduckParserState` is the central piece of Rubberduck. It stores all the information we extract about the modules currently present in the VBE, including parse trees and declarations of modules, procedures and variables. Moreover, it exposes the current state Rubberduck is in as well as a method to request a run of the [parsing process](https://github.com/rubberduck-vba/Rubberduck/wiki/The-Parsing-Process). 
 
-The parser state raises events to indicate a change in state; code that requires a specific parser state to work should register the `StateChanged` and/or `ModuleStateChanged` event, and determine what to do depending on current state.
+The `RubberduckParserState` is accessed by various features, from inspections to refactorings and toolwindows. It is constructor-injected in singleton scope by Ninject. So any class that needs to work with information about the parsed modules simply needs to have a `RubberduckParserState` constructor parameter.
 
-### ParserState enum ###
+### The Parser State ###
 
-Any given module is always in one of the following states:
+The possible states of individual modules and Rubberduck as a whole are the different values of the `ParserState` enum:
 
     public enum ParserState
     {
@@ -54,9 +54,13 @@ Any given module is always in one of the following states:
         None,
     }
 
-The `RubberduckParserState` itself also uses this enum to indicate "global state": when all modules are in the same state, the parser state itself is in that state. When **any** module is in `Parsing`, `Resolving` or `Error` state, then the parser state itself is in that state.
+The global state of Rubberduck can both be set directly or be derived from the individual module states. These options are exposed via the methods `SetStatusAndFireStateChanged` and `EvaluateParserState`, respectively. At which points which state gets set via which method can be found in the [page about the parsing process](https://github.com/rubberduck-vba/Rubberduck/wiki/The-Parsing-Process).
 
-Features that require resolved identifier usages (inspections, refactorings, etc.) should wait for a global `Ready` state; features that merely enable navigation and/or comments (e.g. code explorer), don't need to wait for the resolver to complete and can wait for a global `Parsed` state instead.
+When evaluating the global state of Rubberduck, the result generally is the lowest module state found. The exception are the two error states; these are always prioritized over all other states.
+
+The `RubberduckParserState` raises events to indicate a change in the state of Rubberduck; code that requires a specific state to work should register the `StateChanged` and/or `ModuleStateChanged` event, and determine what to do depending on the current state.
+
+Features that require resolved identifier usages (inspections, refactorings, etc.) should wait for a global `Ready` state; features that merely enable navigation and/or comments (e.g. code explorer), don't need to wait for the resolver to complete and can wait for a global `ResolvedDeclarations` state instead.
 
 ---
 
