@@ -2,7 +2,8 @@ The `RubberduckParserState` is the central piece of Rubberduck. It stores all th
 
 The `RubberduckParserState` is accessed by various features, from inspections to refactorings and toolwindows. It is constructor-injected in singleton scope by Ninject. So any class that needs to work with information about the parsed modules simply needs to have a `RubberduckParserState` constructor parameter.
 
-### The Parser State ###
+
+## The Parser State ##
 
 The possible states of individual modules and Rubberduck as a whole are the different values of the `ParserState` enum:
 
@@ -62,56 +63,55 @@ The `RubberduckParserState` raises events to indicate a change in the state of R
 
 Features that require resolved identifier usages (inspections, refactorings, etc.) should wait for a global `Ready` state; features that merely enable navigation and/or comments (e.g. code explorer), don't need to wait for the resolver to complete and can wait for a global `ResolvedDeclarations` state instead.
 
----
 
 ## Declarations ##
 
-When the parser is in a `Parsed` state, all modules have successfully parsed, and all parse trees have been successfully walked and all *declarations* have been identified.
+Declarations are the end product of running the parsing process in Rubberduck. They represent all identifiers inside the projects loaded into the VBE. This includes projects, modules, classes, property getters, property letters, property setters, functions, procedures, variables, constants, events, function and procedure parameters and line labels. We also derive declarations for everything within the type libraries of the project references of the projects currently loaded. (Those in the dialog Tools -> References... of the VBE.) 
 
-Use the `AllDeclarations` property to return all `Declaration` objects.
-
-        /// <summary>
-        /// Gets a copy of the collected declarations, including the built-in ones.
-        /// </summary>
-        public IEnumerable<Declaration> AllDeclarations { get { return _declarations.Keys.ToList(); } }
-
-
-### Built-in declarations ###
-
-Rubberduck creates a vast amount of `Declaration` objects to represent built-in modules and members of the VBA standard library, as well as some from host application object models, such as the Excel object model. A lot of features don't need to account for these built-in declarations.
-
-Use the `AllUserDeclarations` property to retun all `Declaration` objects that only involve user code.
-
-        /// <summary>
-        /// Gets a copy of the collected declarations, excluding the built-in ones.
-        /// </summary>
-        public IEnumerable<Declaration> AllUserDeclarations { get { return _declarations.Keys.Where(e => !e.IsBuiltIn).ToList(); } }
-
-
-> ### What's a *declaration* anyway? ###
-
-> Shortly put: any identifier that can be referred to in VBA code. In other words, it's a project, it's a module, a class, a property getter, a function, a variable, a constant, an event, its parameters, line labels, ..literally *everything*.
-
-> Declarations have a `References` collection that, once identifier resolution is completed, contains all `IdentifierReference` objects that point to it.
+Declarations carry information about their name, what kind of declarations they are, what type they are (for properties, functions, parameters, variables and constants) and where they are located, among others. Declarations also have a `References` collection that, once identifier resolution is completed, contains all `IdentifierReference`s pointing to it, i.e. one record for each usage within the code currently loaded.
 
 By inspecting the declarations and their references, we can programmatically determine whether a variable is used or not, what scope they're declared in and how visible they are, and where and how they're used.
 
----
+When the parser is in a `ResolvedDeclarations` state, all modules have successfully been parsed, and all parse trees have been successfully walked and all *declarations* have been identified. However, it is only in the `Ready` state that the `References` collection has been filled, the supertypes have been determined and the types have been resolved for non-base types.
 
-## Refreshing the parser state ##
 
-As soon as we programmatically modify a code module, all declarations and usages point to the wrong locations and need to be refreshed. While we only need to re-parse the modified module, we cannot be sure that identifier references were added or removed, that belong to declarations that aren't in the module we modified - for example if we have a `DoSomething` method in `Class1` and we modified `Module1` to add a call to `Class1.DoSomething`, the declaration for `DoSomething` needs its references updated. Hence, even when we parse a single module, the resolver needs to re-process every single parse tree.
+### Accessing Declarations ###
 
-Code that has a `RubberduckParserState` dependency can trigger a global re-parse by calling the `OnParseRequested` method on the parser state:
+To access the declarations, use the `DeclarationFinder` exposed as a property on the `RubberduckParserState`.
+
+        public DeclarationFinder DeclarationFinder
+
+The `DeclarationFinder` exposes a plethora of methods that can be used to find declarations in all kinds of ways, e.g. all user defined declarations of a specific type can be found via the `UserDeclarations` function.
+
+        public IEnumerable<Declaration> UserDeclarations(DeclarationType type)
+
+If you are looking for a declaration of a specific name, it is usually most efficient to use the `MatchName` function, which returns all declarations of this name.
+
+        public IEnumerable<Declaration> MatchName(string name)
+
+The different access methods are backed by several specialized dictionaries. This considerably improves the performance when accessing declarations based on citeria. 
+
+Should there be no specialized accessor broad enough for the desired application, one can get access all declarations  through the three properties `AllUserDeclarations`, `AllBuiltInDeclarations` and `AllDeclarations`.
+
+        public IEnumerable<Declaration> AllUserDeclarations
+        public IEnumerable<Declaration> AllBuiltInDeclarations
+        public IEnumerable<Declaration> AllDeclarations
+
+Rubberduck creates a vast amount of `Declaration` objects to represent built-in modules and members of the project references referenced by currently loaded projects. This always includes the VBA standard library, as well as the host applications object model, e.g. the Excel object model. A lot of features don't need to account for these built-in declarations. Because of this, the dictionaries backing the functions and properties of the `DeclarationFinder` focused on built-in declarations get populated lazily.
+
+
+## Refreshing the Parser State ##
+
+Whenever a module gets renamed or removed and whenever we programmatically modify a code module, all declarations and usages point to the wrong locations and need to be refreshed. So, we have to request a reparse.
+
+Code that has a `RubberduckParserState` dependency can trigger a reparse by calling the `OnParseRequested` method on the parser state:
 
     _state.OnParseRequested();
 
-To trigger the re-parsing of a specific component, pass the modified `VBComponent` as a parameter:
-
-    _state.OnParseRequested(modifiedModule);
+It is not possible to request a reparse for a specific module. Which modules have to be reparsed and which have to be reresolved gets determined by the `ParseCoordinator` as part of the [parsing process](https://github.com/rubberduck-vba/Rubberduck/wiki/The-Parsing-Process).
 
 The parser processes everything asynchronously, so the IDE/UI should not be affected by the intense processing going on in the background.
 
 > ### Careful! ###
 
-> Requesting a re-parse will change the parser state, and all features that have code to execute when parser state changes, will run that code. For this reason, the code that runs on the UI thread upon a change in parser state should be kept to a minimum, to avoid blocking the UI. Consider implementing extensive work on a background thread.
+> Requesting a reparse will change the parser state, and all features that have code to execute when parser state changes, will run that code. For this reason, the code that runs on the UI thread upon a change in parser state should be kept to a minimum, to avoid blocking the UI. Consider implementing extensive work on a background thread.
