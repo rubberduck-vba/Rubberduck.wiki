@@ -32,6 +32,14 @@ The first 9 chapters deal with the why and how of dependency injection. Here cha
 _The Art  of Unit Testing_  by _Roy Osherove_ is a very good introduction to unit testing. It shows how to write good tests, how to use stubs and mocks and also how to write your code so that it is testable. As an added benefit, its examples are in C#.
 
 
+## Books on VBA and the VBE ##
+
+### VBA Developer's Handbook, Second Edition ###
+
+_VBA Developer's Handbook_ by Ken Getz and Mike Gilbert is the definitive reference for learning about VBA. It's first and foremost about VBA, regardless of the host application, so it is broad in coverage without confining the reader to implementations of a specific host. It's also one of the few VBA texts that fully explore the OOP capabilities of VBA, including Classes and Interfaces, and the role of Enumerable and Default attributes.
+
+### Developing Visual Basic Add-ins: The VB IDE Extensibility Model ###
+_Developing Visual Basic Add-ins: The VB IDE Extensibility Model_ by Steve Roman details the process of building add-ins for the VB6 and VBA editors, and also covers the entire VBIDE extensibility model.
 
 ## Books on C# ##
 
@@ -43,7 +51,6 @@ _C# in Depth_ by _Jon Skeet_ is the best reference to learn about C# language fe
 ### C# in a Nutshell ###
 
 _C# *.0 in a Nutshell_ by _Joseph Albahari_ and _Ben Albahari_ (insert the current version) is a comprehensive reference about C# and the entire core .Net framework. The coverage includes things like LINQ, threading and networking, but excludes frameworks like WPF of ASP.Net MVC. So, if you want to know how something general works in .Net, this book will probably cover it. Just do not be disappointed that this books can be somewhat dry: it is a reference.
-
 
 
 ## Language Processing ##
@@ -60,9 +67,12 @@ _Language Implementation Paterns_ by _Terence Parr_ presents general patterns us
 Unfortunately, this book makes extensive usage of Antlr3 in its examples, which looks quite different than Antlr4, at least after parsing is done. Still, the general principles can be very educational.  
 
 
- 
- 
+## The Component Object Model (COM) and Type Libraries ##
 
+### The Component Object Model Specification ###
 
+Long since taken down by Microsoft, a cached copy of _The Component Object Model Specification_ can be found [here](http://www.daimi.au.dk/~datpete/COT/COM_SPEC/pdf/com_spec.pdf)
 
+### The Unofficial TypeLib Format Specification by Theircorp ###
 
+The _The Unofficial TypeLib Format Specification_ is available for download from [TheirCorp](http://theircorp.byethost11.com/index.php?vw=TypeLib)
