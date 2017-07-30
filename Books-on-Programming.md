@@ -38,6 +38,9 @@ _The Art  of Unit Testing_  by _Roy Osherove_ is a very good introduction to uni
 
 _VBA Developer's Handbook_ by Ken Getz and Mike Gilbert is the definitive reference for learning about VBA. It's first and foremost about VBA, regardless of the host application, so it is broad in coverage without confining the reader to implementations of a specific host. It's also one of the few VBA texts that fully explore the OOP capabilities of VBA, including Classes and Interfaces, and the role of Enumerable and Default attributes.
 
+### Practical Standards for Microsoft Visual Basic ###
+Guidance on coding standards for VB6/VBA, although some suggestions are now out-dated, and are in conflict with modern best practices and the inspections that Rubberduck provides.
+
 ### Developing Visual Basic Add-ins: The VB IDE Extensibility Model ###
 _Developing Visual Basic Add-ins: The VB IDE Extensibility Model_ by Steve Roman details the process of building add-ins for the VB6 and VBA editors, and also covers the entire VBIDE extensibility model.
 
