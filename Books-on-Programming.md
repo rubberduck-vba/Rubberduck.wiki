@@ -76,6 +76,11 @@ Unfortunately, this book makes extensive usage of Antlr3 in its examples, which 
 
 Long since taken down by Microsoft, a cached copy of _The Component Object Model Specification_ can be found [here](http://www.daimi.au.dk/~datpete/COT/COM_SPEC/pdf/com_spec.pdf)
 
+### Articles on COM and OLE Controls by Sean Baxter ###
+
+An [archive](http://www.brakmic.com/iunknown/tag/com/) of enlightening and entertaining articles about the innards of COM and OLE.
+
+
 ### The Unofficial TypeLib Format Specification by Theircorp ###
 
 The _The Unofficial TypeLib Format Specification_ is available for download from [TheirCorp](http://theircorp.byethost11.com/index.php?vw=TypeLib)
