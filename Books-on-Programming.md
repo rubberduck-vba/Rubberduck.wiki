@@ -1,4 +1,4 @@
-This page contains a list of books that might be useful when working on Rubberduck. This reaches from books on general programming over books on C# to books on language processing with Antlr.
+This page contains a list of books that might be useful when working on Rubberduck. This reaches from books on general programming over books on C# and VBA to books on language processing with Antlr. Further references regarding VBA and COM can be found under [VBA and VBE References](https://github.com/rubberduck-vba/Rubberduck/wiki/VBA-and-VBE-References).
 
 ## General Programming ## 
 
@@ -44,12 +44,6 @@ Guidance on coding standards for VB6/VBA, although some suggestions are now out-
 ### Developing Visual Basic Add-ins: The VB IDE Extensibility Model ###
 _Developing Visual Basic Add-ins: The VB IDE Extensibility Model_ by Steve Roman details the process of building add-ins for the VB6 and VBA editors, and also covers the entire VBIDE extensibility model.
 
-### VBA Language Specification ###
-The [VBA language Specification](http://interoperability.blob.core.windows.net/files/MS-VBAL/[MS-VBAL].pdf) (PDF) from Microsoft.
-
-### Office VBA File Format Structure ###
-The [Office VBA File Format Structure](http://interoperability.blob.core.windows.net/files/MS-OVBA/[MS-OVBA].pdf) (PDF) from Microsoft.
-
 
 ## Books on C# ##
 
@@ -77,20 +71,3 @@ _Language Implementation Paterns_ by _Terence Parr_ presents general patterns us
 Unfortunately, this book makes extensive usage of Antlr3 in its examples, which looks quite different than Antlr4, at least after parsing is done. Still, the general principles can be very educational.  
 
 
-## The Component Object Model (COM) and Type Libraries ##
-
-### The Component Object Model Specification ###
-
-Long since taken down by Microsoft, a cached copy of _The Component Object Model Specification_ can be found [here](http://www.daimi.au.dk/~datpete/COT/COM_SPEC/pdf/com_spec.pdf)
-
-### Visual Basic: Inspect COM Components Using the TypeLib Information Object Library ###
-An archived [MSDN article from December 2000](https://web.archive.org/web/20060203061843/http://msdn.microsoft.com:80/msdnmag/issues/1200/TypeLib/) on using TlbInf32.dll to inspect a Type Library.
-
-### Articles on COM and OLE Controls by Sean Baxter ###
-
-An [archive](http://www.brakmic.com/iunknown/tag/com/) of enlightening and entertaining articles about the innards of COM and OLE.
-
-
-### The Unofficial TypeLib Format Specification by Theircorp ###
-
-The _The Unofficial TypeLib Format Specification_ is available for download from [TheirCorp](http://theircorp.byethost11.com/index.php?vw=TypeLib)
