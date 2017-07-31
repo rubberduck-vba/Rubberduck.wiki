@@ -44,6 +44,13 @@ Guidance on coding standards for VB6/VBA, although some suggestions are now out-
 ### Developing Visual Basic Add-ins: The VB IDE Extensibility Model ###
 _Developing Visual Basic Add-ins: The VB IDE Extensibility Model_ by Steve Roman details the process of building add-ins for the VB6 and VBA editors, and also covers the entire VBIDE extensibility model.
 
+### VBA Language Specification ###
+The [VBA language Specification](http://interoperability.blob.core.windows.net/files/MS-VBAL/[MS-VBAL].pdf) (PDF) from Microsoft.
+
+### Office VBA File Format Structure ###
+The [Office VBA File Format Structure](http://interoperability.blob.core.windows.net/files/MS-OVBA/[MS-OVBA].pdf) (PDF) from Microsoft.
+
+
 ## Books on C# ##
 
 ### C# in Depth ###
