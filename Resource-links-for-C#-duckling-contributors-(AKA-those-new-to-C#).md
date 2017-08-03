@@ -6,3 +6,6 @@
 
 ### Intermediate
 * http://blog.somewhatabstract.com/2015/08/25/c6-auto-property-initializers-and-expression-bodied-properties/ Provides a good illustration how using Expression-bodied properties can keep code very concise and readable.
+
+### Videos
+* https://channel9.msdn.com/Series/Programming-in-C-Jump-Start is really good at introducing things to those that have some experience. Requires a decent level of C# to understand, best viewed once basics are understood well.
