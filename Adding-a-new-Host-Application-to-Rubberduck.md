@@ -8,7 +8,7 @@ For other Hosts than Office the names of the method may differ. This means we ne
 For that we should first **have** a PIA. This means we'll [generate ourselves one][pia_generation].  
 The linked msdn article goes into detail, but in short you'll run the following command:
 
-    tlbimp HostAppCOM.tlb /primary /out:HostApp.Interop.dll
+    tlbimp HostAppCOM.tlb /out:HostApp.Interop.dll
 
 ### Referencing the PIA ###
 
