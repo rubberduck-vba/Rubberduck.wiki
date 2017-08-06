@@ -203,15 +203,20 @@ And then we can start writing a failing test:
         
         Dim sut As NumKeyValidator 'sut denotes SystemUnderTest
         set sut = new NumKeyValidator
-        
+
+        Dim testResult As Boolean        
+
         'Act:
         'Assert:
         Dim i As Integer
+        Dim i As Integer
         For i = 0 To 9
-            Assert.IsTrue sut.IsValidKey(Asc(CStr(i)), value), "Value '" & i & "' was not accepted."
+            testResult = sut.IsValidKey(Asc(CStr(i)), value)
+            If Not testResult Then GoTo TestExit ' Exit if any test fails
         Next
         
     TestExit:
+        Assert.IsTrue testResult, "Value '" & i & "' was not accepted."
         Exit Sub
     TestFail:
         Assert.Fail "Test raised an error: #" & Err.Number & " - " & Err.Description
