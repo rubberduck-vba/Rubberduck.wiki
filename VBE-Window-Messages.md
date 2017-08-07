@@ -70,6 +70,8 @@ WM_USER+3140 wParam:00000054 = Help.. Index (VB6)
 WM_USER+3140 wParam:00000055 = Help.. Technical Support (VB6)
 WM_USER+3140 wParam:0000005D = Context Menu Hide
 
+WM_USER+3140 wParam:00000064 = Set Default Color (VB6)
+
 WM_USER+3140 wParam:00000076 = Window menu Window 1
 WM_USER+3140 wParam:00000077 = Window menu Window 2
 WM_USER+3140 wParam:00000078 = Window menu Window 3
@@ -101,6 +103,7 @@ WM_USER+3140 wParam:000000B0 = Import module (fires before file selection dialog
 WM_USER+3140 wParam:000000B1 = Export module (fires before file selection dialog)
 WM_USER+3140 wParam:000000B2 = Design Mode
 WM_USER+3140 wParam:000000B5 = Dockable Window Conetext Menu Dockable
+
 WM_USER+3140 wParam:000000B7 = MS VBA Help
 WM_USER+3140 wParam:000000B8 = Run Project
 WM_USER+3140 wParam:000000BF = Edit Menu/Code Context menu Quick Info pressed
@@ -115,6 +118,7 @@ WM_USER+3140 wParam:000000CA = Locals/Watches Context menu Collapse Parent press
 WM_USER+3140 wParam:000000CB = Compile Project pressed
 WM_USER+3140 wParam:000000CC = Project Explorer Context Menu - View Project Properties pressed
 WM_USER+3140 wParam:000000CD = Tools Menu - View Project Properties pressed
+WM_USER+3140 wParam:000000CF = View Property Pages (VB6)
 
 WM_USER+3140 wParam:000000D1 = Object Browser Context Menu - Show Hidden Members
 
@@ -125,8 +129,15 @@ WM_USER+3140 wParam:000000E4 = Save Project As (Office Developer)
 WM_USER+3140 wParam:000000E9 = Procedure Attributes (VB6)
 WM_USER+3140 wParam:000000EB = Project Explorer Folder Toggle pressed
 
-WM_USER+3140 wParam:00000028 = View Form Layout (VB6)
+WM_USER+3140 wParam:000000F1 = Add Toolbox Tab (VB6)
+WM_USER+3140 wParam:000000F2 = Delete Toolbox Tab (VB6)
+WM_USER+3140 wParam:000000F3 = Rename Toolbox Tab (VB6)
+WM_USER+3140 wParam:000000F4 = Move Toolbox Tab Up (VB6)
+WM_USER+3140 wParam:000000F4 = Move Toolbox Tab Down (VB6)
+WM_USER+3140 wParam:000000F7 = Toggle Properties Window Description (VB6)
+WM_USER+3140 wParam:000000F9 = View Form Layout (VB6)
 WM_USER+3140 wParam:000000FB = Object Browser Group Members pressed
+WM_USER+3140 wParam:000000FC = Form Layout Resolution Guides (VB6)
 
 WM_USER+3140 wParam:0000011C = Insert WebClass
 WM_USER+3140 wParam:0000011D = Insert Forms 2.0 Form (VBA) / Data Report (VB6)
