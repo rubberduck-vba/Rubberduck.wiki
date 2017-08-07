@@ -19,7 +19,7 @@ WM_USER+3140 wParam:00000015 = Edit Menu Outdent pressed
 WM_USER+3140 wParam:00000022 = Context Menu  - View Object Browser
 WM_USER+3140 wParam:00000027 = Insert menu Add Procedure
 WM_USER+3140 wParam:0000002A = Insert menu Add Standard Module
-WM_USER+3140 wParam:0000002B = Insert menu Add Standard Module
+WM_USER+3140 wParam:0000002B = Insert menu Add Class Module
 WM_USER+3140 wParam:0000002E = Insert menu Add UserForm
 WM_USER+3140 wParam:0000002F = Insert menu File
 
