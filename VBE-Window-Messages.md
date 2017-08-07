@@ -54,5 +54,5 @@ WM_USER+3140 wParam:000000D1 = Object Browser Context Menu - Show Hidden Members
 
 WM_USER+3140 wParam:000000EB = Project Explorer Folder Toggle pressed
 
-WM_USER+3140 wParam:000000FB = Project Explorer Group Members pressed
+WM_USER+3140 wParam:000000FB = Object Browser Group Members pressed
 ```
