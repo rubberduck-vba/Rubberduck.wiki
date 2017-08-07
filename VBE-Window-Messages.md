@@ -1,8 +1,11 @@
 The VBE receives custom WM_USER messages along with a wParam. This list is a work in progress and incomplete:
 
 ```text
+WM_USER+3140 wParam:00000000 = New Project (Office Developer)
+WM_USER+3140 wParam:00000001 = Open Project (Office Developer)
 WM_USER+3140 wParam:00000005 = Remove Component (fires before confirmation dialog)
 WM_USER+3140 wParam:00000007 = Print Component (fires before confirmation dialog)
+WM_USER+3140 wParam:00000008 = Close and return to host
 WM_USER+3140 wParam:00000009 = Edit Menu Undo pressed
 WM_USER+3140 wParam:0000000A = Edit Menu/Context menu Redo pressed
 WM_USER+3140 wParam:0000000B = Edit Menu/Context menu Cut pressed
@@ -15,23 +18,30 @@ WM_USER+3140 wParam:00000011 = Edit Menu Find Next pressed
 WM_USER+3140 wParam:00000013 = Edit Menu Replace pressed
 WM_USER+3140 wParam:00000014 = Edit Menu Indent pressed
 WM_USER+3140 wParam:00000015 = Edit Menu Outdent pressed
+WM_USER+3140 wParam:0000001B = Lock Controls (VB6)
 WM_USER+3140 wParam:0000001C = Context Menu - View Code
 WM_USER+3140 wParam:0000001D = Context Menu - View Object
 WM_USER+3140 wParam:0000001E = Context Menu - View Definition
 
-WM_USER+3140 wParam:00000020 = Context Menu - Last Positions
+WM_USER+3140 wParam:00000020 = Context Menu - Last Position
 WM_USER+3140 wParam:00000022 = Context Menu - View Object Browser
 WM_USER+3140 wParam:00000023 = Context Menu - View Project Explorer
 WM_USER+3140 wParam:00000024 = Context Menu - View Properties Window
+WM_USER+3140 wParam:00000025 = View Toolbox
+WM_USER+3140 wParam:00000026 = View Color Palette (VB6)
 WM_USER+3140 wParam:00000027 = Insert menu Add Procedure
+WM_USER+3140 wParam:00000028 = Add Form (VB6)
+WM_USER+3140 wParam:00000029 = Add MDI Form (VB6)
 WM_USER+3140 wParam:0000002A = Insert menu Add Standard Module
 WM_USER+3140 wParam:0000002B = Insert menu Add Class Module
-WM_USER+3140 wParam:00000025 = View Toolbox
+WM_USER+3140 wParam:00000028 = Add Control (VB6)
+WM_USER+3140 wParam:0000002D = Add Property Page (VB6)
 WM_USER+3140 wParam:0000002E = Insert menu Add UserForm
 WM_USER+3140 wParam:0000002F = Insert menu File
 
 WM_USER+3140 wParam:00000030 = Break button pushed
 WM_USER+3140 wParam:00000031 = Run button pushed
+WM_USER+3140 wParam:00000032 = Start with Full Compile (VB6)
 WM_USER+3140 wParam:00000033 = Reset button pushed
 WM_USER+3140 wParam:00000035 = Step Into pressed
 WM_USER+3140 wParam:00000036 = Step Over pressed
@@ -44,15 +54,21 @@ WM_USER+3140 wParam:0000003D = Watch Window context menu - Edit Watch
 WM_USER+3140 wParam:0000003D = Watch Window context menu - Delete Watch
 WM_USER+3140 wParam:0000003F = Quick Watch
 
+WM_USER+3140 wParam:00000041 = Menu Editor (VB6)
+WM_USER+3140 wParam:00000044 = Insert Component
 WM_USER+3140 wParam:00000045 = Object Browser Context View References pressed
 WM_USER+3140 wParam:0000004A = Tools.. Options
+WM_USER+3140 wParam:0000004B = Visual Data Manager (VB6)
 WM_USER+3140 wParam:0000004D = Add-in Manager	
 WM_USER+3140 wParam:0000004F = Window menu Cascade
 
 WM_USER+3140 wParam:00000050 = Window menu Tile Horizontally
 WM_USER+3140 wParam:00000051 = Window menu Tile Vertically
 WM_USER+3140 wParam:00000052 = Window menu Arrange Icons
-WM_USER+3140 wParam:0000005D = Object Browser Context Hide
+WM_USER+3140 wParam:00000053 = Help.. Contents (VB6)
+WM_USER+3140 wParam:00000054 = Help.. Index (VB6)
+WM_USER+3140 wParam:00000055 = Help.. Technical Support (VB6)
+WM_USER+3140 wParam:0000005D = Context Menu Hide
 
 WM_USER+3140 wParam:00000076 = Window menu Window 1
 WM_USER+3140 wParam:00000077 = Window menu Window 2
@@ -85,8 +101,8 @@ WM_USER+3140 wParam:000000B0 = Import module (fires before file selection dialog
 WM_USER+3140 wParam:000000B1 = Export module (fires before file selection dialog)
 WM_USER+3140 wParam:000000B2 = Design Mode
 WM_USER+3140 wParam:000000B5 = Dockable Window Conetext Menu Dockable
-
 WM_USER+3140 wParam:000000B7 = MS VBA Help
+WM_USER+3140 wParam:000000B8 = Run Project
 WM_USER+3140 wParam:000000BF = Edit Menu/Code Context menu Quick Info pressed
 
 WM_USER+3140 wParam:000000C0 = Edit Menu/Code Context menu Parameter Info pressed
@@ -103,11 +119,26 @@ WM_USER+3140 wParam:000000CD = Tools Menu - View Project Properties pressed
 WM_USER+3140 wParam:000000D1 = Object Browser Context Menu - Show Hidden Members
 
 WM_USER+3140 wParam:000000E0 = Tools..Macros..
+WM_USER+3140 wParam:000000E4 = Make Project (Office Developer)
 WM_USER+3140 wParam:000000E2 = File..Save..
+WM_USER+3140 wParam:000000E4 = Save Project As (Office Developer)
+WM_USER+3140 wParam:000000E9 = Procedure Attributes (VB6)
 WM_USER+3140 wParam:000000EB = Project Explorer Folder Toggle pressed
 
+WM_USER+3140 wParam:00000028 = View Form Layout (VB6)
 WM_USER+3140 wParam:000000FB = Object Browser Group Members pressed
 
+WM_USER+3140 wParam:0000011C = Insert WebClass
+WM_USER+3140 wParam:0000011D = Insert Forms 2.0 Form (VBA) / Data Report (VB6)
+WM_USER+3140 wParam:0000011E = VBA MT Class
+WM_USER+3140 wParam:0000011F = Data Class
+
+WM_USER+3140 wParam:0000015B = Help.. Search (VB6)
 WM_USER+3140 wParam:0000015C = MSDN on the Web
 WM_USER+3140 wParam:0000015D = Digital Signature
+
+WM_USER+3140 wParam:0000035F = DHTML Page
+
+WM_USER+3140 wParam:00000360 = Addin Class
+WM_USER+3140 wParam:00000361 = Data Environment
 ```
