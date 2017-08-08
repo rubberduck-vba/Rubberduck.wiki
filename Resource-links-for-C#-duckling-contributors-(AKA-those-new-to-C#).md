@@ -9,3 +9,6 @@
 
 ### Videos
 * https://channel9.msdn.com/Series/Programming-in-C-Jump-Start is really good at introducing things to those that have some experience. Requires a decent level of C# to understand, best viewed once basics are understood well.
+
+### SOLID principles
+* https://checkersweblog.wordpress.com/2017/01/15/writing-solid-code/ Written by @Hosch250
