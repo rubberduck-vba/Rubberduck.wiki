@@ -9,6 +9,13 @@ The [VBA language Specification](http://interoperability.blob.core.windows.net/f
 ### Office VBA File Format Structure ###
 The [Office VBA File Format Structure](http://interoperability.blob.core.windows.net/files/MS-OVBA/[MS-OVBA].pdf) (PDF) from Microsoft.
 
+## Office VBA ##
+
+### Offline Office VBA Help Files ###
+Help (.chm) files for Access, Excel, PowerPoint and Word are available from the [OfficeDev GitHub account](https://github.com/OfficeDev/VBA-content/tree/master/VBA/Offline-Docs)
+
+### Microsoft OfficeDev VBA Content ###
+The official [GitHub repo](https://github.com/OfficeDev/VBA-content) for *all* Office VBA documentation
 
 ## The Component Object Model (COM) and Type Libraries ##
 
