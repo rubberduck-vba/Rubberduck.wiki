@@ -27,3 +27,7 @@ An [archive](http://www.brakmic.com/iunknown/tag/com/) of enlightening and enter
 ### The Unofficial TypeLib Format Specification by Theircorp ###
 
 The _The Unofficial TypeLib Format Specification_ is available for download from [TheirCorp](http://theircorp.byethost11.com/index.php?vw=TypeLib)
+
+## WordBasic ##
+### The WordBasic Help file ##
+The *[WordBasic Help file](http://wordmvp.com/Downloads/WrdbasicHelp.zip)* hosted by [WordMVP.com](http://wordmvp.com/FAQs/MacrosVBA/WordDlgHelp.htm) contains details on arguments for various Word dialogs when using VBA, that are missing from newer VBA documentation.
