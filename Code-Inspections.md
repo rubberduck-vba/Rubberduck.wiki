@@ -42,6 +42,25 @@ The **Settings** button brings up the settings dialog on the *inspection setting
 
 The bottom pane (which can be dragged/resized vertically) contains information about the selected inspection result, as well as quick links to apply the default fix (the one that's listed first in the *Fix* drop-down) to the entire module or project, and a link to automatically disable an inspection (i.e. automatically set its severity level to `DoNotShow`).
 
+# Ignoring Inspections
+
+Inspections can be ignored on the module level and on the line level.
+
+Inspections are ignored by placing an `'@Ignore` annotation followed by the inspection shortname (minus any "Inspection" at the end of the name.)
+
+The shortname of an inspection can be found in a few places.
+
+## Current Release
+For the current release of Rubberduck, the shortname can be found on the Rubberduck website, http://rubberduckvba.com/Inspections/List. From there, click on the inspection you wish to ignore.  The inspection shortname will be the last section of the URL, minus "Inspection".
+
+For example, the information page for "Implicit ByRef Parameter Inspection" is located at: http://rubberduckvba.com/Inspections/Details/ImplicitByRefParameterInspection.  The corresponding inspection shortname is: `ImplicitByRefParameter`.
+
+## Pre-Release
+Pre-release versions of Rubberduck may contain inspections not yet found in the current release version.
+
+The inspection names may be found on GitHub: https://github.com/rubberduck-vba/Rubberduck/tree/next/Rubberduck.Inspections/Concrete.  The inspection shortname will be the corresponding source file name, minus "Inspection.cs".
+
+For example, the source file for "Implicit ByRef Parameter Inspection is: `ImplicitByRefParameterInspection.cs` and the corresponding shortname is: `ImplicitByRefParameter`.
 
 # Wiki
 
