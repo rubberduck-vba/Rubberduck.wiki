@@ -281,3 +281,10 @@ Of course that's a simplified example that doesn't fully illustrate everything t
 Sometimes you may need to raise an error when arguments are invalid - Rubberduck has a special test template for that, that will fail the test when a specific error number isn't raised by the method you're testing.
 
 Keep your tests focused and to the point, make few assertions (or if you make a bunch, make sure they're closely related), **and make sure your tests fail when they're supposed to fail**, and you'll have a powerful maintenance tool in your hands.
+
+---
+
+## Troubleshooting
+**Error 91 Object variable or with block not set:**
+
+The assert class will not run directly from the test method; instead run your test from the Rubberduck 'Test Explorer' UI.
