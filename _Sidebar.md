@@ -25,6 +25,7 @@
     - [Declarations](https://github.com/rubberduck-vba/Rubberduck/wiki/RubberduckParserState#declarations)
     - [Refreshing the parser state](https://github.com/rubberduck-vba/Rubberduck/wiki/RubberduckParserState#refreshing-the-parser-state)
  * [The Parsing Process](https://github.com/rubberduck-vba/Rubberduck/wiki/The-Parsing-Process)
+ * [How to view parse tree](https://github.com/rubberduck-vba/Rubberduck/wiki/Viewing-a-live-preview-of-parse-tree)
  * [UI Design Guidelines](https://github.com/rubberduck-vba/Rubberduck/wiki/UI-Design-Guidelines)  
 
 - **Research**
