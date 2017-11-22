@@ -73,7 +73,7 @@ All toolwindows that require parser state should include a toolbar that contains
 
 ## Dialogs ##
 
-Modal dialogs should be implemented as a WinForms form containing only a single control which is WPF ElementHost. It is not possible to expose dialogs as a WPF windows, so for that reason, they need to be wrapped in a WinForm control. Due to that requirement, the project must implement two-layered approach for managing the UI. The WinForms dialog should use the MVP pattern while the WPF `ElementHost` should use the MVVM pattern. Thus, to implement a dialog that is invoked by a menu command, we require those classes:
+Modal dialogs should be implemented as a WinForms form containing only a single control which is a WPF `ElementHost`. It is not possible to expose dialogs as a WPF window in a VBA Addin. Thus, they need to be wrapped in a WinForm dialog. Due to that requirement, the project must implement two-layered approach for managing the UI. The WinForms dialog should use the MVP pattern while the WPF XAML contained within the `ElementHost` control should use the MVVM pattern. Thus, to implement a dialog for a feature `xxx` that is invoked by a menu command, we require those classes:
 
 * `xxxCommand.cs` == Implements `ICommand` interface
 * `xxxDialog.cs` == WinForms dialog itself, the V of the WinForms MVP pattern
@@ -82,9 +82,9 @@ Modal dialogs should be implemented as a WinForms form containing only a single 
 * `xxxViewModel.cs` == The ViewModel (VM) for the WPF's MVVM pattern; should contain all of UI logic specific to the feature
 * `xxxModel.cs` == The model containing only data to satisfy M for both WinForm's MVP and WPF's MVVM pattern
 
-WinForms' presenter should be the starting point, created from a factory. The model and other dependencies such as parser state or indenter should be then passed to the factory's `Create` method. The presenter should in turn pass in the model to the WPF's MVVM architecture so that it has the data and instantiate the ViewModel for the contained WPF `ElementHost` control. Furthermore, the presenter should listen for the dialog's Close event so that it can then return the DialogResult which should be used by the invoking `Command` class to decide whether to proceed with the refactoring. The ViewModel should be the one responsible for performing the validation of data in the model and dictating what actions are allowable. Thus, the Winform dialog should be simply a container to the WPF UI and pass through the model and returning the result from the WPF. 
+WinForms' presenter should be the starting point, created from a factory. The model and other dependencies such as parser state or indenter should be then passed to the factory's `Create` method. The presenter should in turn pass in the model to the WPF's MVVM architecture so that it has the data and instantiate the ViewModel for the contained WPF `ElementHost` control. Furthermore, the presenter should listen for the dialog's Close event so that it can then return the DialogResult which should be used by the invoking `Command` class to decide whether to proceed with the refactoring. The ViewModel should be the one responsible for performing the validation of data in the model and dictating what actions are allowable. Thus, the WinForm dialog should be simply a container to the WPF UI and pass through the model and returning the result from the WPF. 
 
-Note that most dialogs are typically a refactoring, so we usually implement a `xxxRefactoring` class which is then invoked by the `xxxCommand` class if it determines to have a valid result from the dialog by calling the `Refactor` method.
+Note that most dialogs are typically a refactoring, so we usually also implement a `xxxRefactoring` class which is then invoked by the `xxxCommand` class, calling the `Refactor` method when there is a valid result from the dialog.
 
 In order to maintain a similar look & feel across the entire application, here are design guidelines for dialogs:
 
