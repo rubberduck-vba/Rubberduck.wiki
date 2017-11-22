@@ -80,7 +80,7 @@ Modal dialogs should be implemented as a WinForms form containing only a single 
 * `xxxView.xaml` == XAML form for WPF, used in the WinForm's `ElementHost` and is the V of WPF's MVVM pattern
 * `xxxPresenter.cs` == The (P)resenter for the WinForm's MVP pattern
 * `xxxViewModel.cs` == The ViewModel (VM) for the WPF's MVVM pattern; should contain all of UI logic specific to the feature
-* `xxxModel.cs` == The model containing only data to satisfy M for both WinForm's MVP and WPF's MVVM pattern
+* `xxxModel.cs` == The (M)odel containing only data for both WinForm's MVP and WPF's MVVM pattern. Note that WinForm don't use the model directly; it should be simply passed through to the WPF.
 
 WinForms' presenter should be the starting point, created from a factory. The model and other dependencies such as parser state or indenter should be then passed to the factory's `Create` method. The presenter should in turn pass in the model to the WPF's MVVM architecture so that it has the data and instantiate the ViewModel for the contained WPF `ElementHost` control. Furthermore, the presenter should listen for the dialog's Close event so that it can then return the DialogResult which should be used by the invoking `Command` class to decide whether to proceed with the refactoring. The ViewModel should be the one responsible for performing the validation of data in the model and dictating what actions are allowable. Thus, the WinForm dialog should be simply a container to the WPF UI and pass through the model and returning the result from the WPF. 
 
