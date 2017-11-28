@@ -2,7 +2,7 @@
 
 The *Test Explorer* allows browsing/finding, running, and adding unit tests to the active VBProject:
 
-![Test Explorer window](http://i.imgur.com/iNpuaJR.png)
+![Test Explorer window](https://i.stack.imgur.com/Tky7V.png)
 
 ## QuickStart
 
@@ -10,13 +10,13 @@ The **Refresh** command synchronizes the test methods with the code in the IDE, 
 
 The **Run** menu makes running the tests as convenient as in the .NET versions of Visual Studio:
 
-![Test Explorer 'Run' menu](http://i.imgur.com/cC6cYGg.png)
+![Test Explorer 'Run' menu](https://i.stack.imgur.com/L1pzL.png)
 
 "Selected Tests" refer to the selection in the grid, not in the IDE.
 
 The **Add** menu makes it easy to add new tests:
 
-![Test Explorer 'Add' menu](http://i.imgur.com/6mFRlQE.png)
+![Test Explorer 'Add' menu](https://i.stack.imgur.com/JOrRN.png)
 
 Adding a *Test Module* ensures the active VBProject has a reference to the add-in's type library, then adds a new standard code module with this content:
 
