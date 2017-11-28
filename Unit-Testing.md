@@ -161,6 +161,30 @@ Note: equality checks are made per the equality rules of C#, which is more stric
 			</div>
 		</td>
 	</tr>
+        <tr data="public;declared;notNetfw;">
+                <td>NotSequenceEquals</td>
+                <td>
+                       <div class="summary">
+                                Verifies that at least one of the items in 2 arrays differs at any give index. The assertion fails if all of the items are the same, if the lower bounds and upper bounds are the same, and the ranks (number of dimensions) are the same.
+                       </div>
+                </td>
+        </tr>
+	<tr data="public;declared;notNetfw;">
+		<td>SequenceEquals</td>
+		<td>
+			<div class="summary">
+				Verifies that all of the items in 2 arrays are equal. The assertion fails if any items is different, if either the lower bounds or upper bounds are different, or if the ranks (number of dimensions) differ.
+			</div>
+		</td>
+	</tr>
+        <tr data="public;declared;notNetfw;">
+                <td>Succeed</td>
+                <td>
+                       <div class="summary">
+                                Passes the assertion without checking any conditions.
+                       </div>
+                </td>
+        </tr>
 </table>
 
 
