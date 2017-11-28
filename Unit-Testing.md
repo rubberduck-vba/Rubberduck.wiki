@@ -21,8 +21,10 @@ The **Add** menu makes it easy to add new tests:
 Adding a *Test Module* ensures the active VBProject has a reference to the add-in's type library, then adds a new standard code module with this content:
 
     '@TestModule
+    '@Folder("Tests")
     Option Explicit
     Private Assert As New Rubberduck.AssertClass
+    Private Fakes As Rubberduck.FakesProvider
 
 Adding a *Test Method* adds this template snippet at the end of the active test module:
 
@@ -40,10 +42,7 @@ Adding a *Test Method* adds this template snippet at the end of the active test 
     TestExit:
         Exit Sub
     TestFail:
-        If Err.Number <> 0 Then
-            Assert.Fail "Test raised an error: " & Err.Description
-        End If
-        Resume TestExit
+        Assert.Fail "Test raised an error: #" & Err.Number & " - " & Err.Description
     End Sub
     
 Adding a *Test Method (expected error)* adds this template snippet at the end of the active test module:
@@ -63,8 +62,11 @@ Adding a *Test Method (expected error)* adds this template snippet at the end of
     TestExit:
         Exit Sub
     TestFail:
-        Assert.AreEqual ExpectedError, Err.Number
-        Resume TestExit
+        If Err.Number = ExpectedError Then
+            Resume TestExit
+        Else
+            Resume Assert
+        End If
     End Sub
 
 The number at the end of the generated method name depends on the number of test methods in the test module.
