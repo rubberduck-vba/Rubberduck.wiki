@@ -234,7 +234,7 @@ And then we can start writing a failing test:
 
         'Act:
         'Assert:
-        Dim i As Integer
+        'Dim i As Integer
         Dim i As Integer
         For i = 0 To 9
             testResult = sut.IsValidKey(Asc(CStr(i)), value)
