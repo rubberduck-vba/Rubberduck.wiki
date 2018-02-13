@@ -230,8 +230,6 @@ And then we can start writing a failing test:
         Dim sut As NumKeyValidator 'sut denotes SystemUnderTest
         set sut = new NumKeyValidator
 
-        Dim testResult As Boolean        
-
         'Act:
         'Assert:
         Dim i As Integer
