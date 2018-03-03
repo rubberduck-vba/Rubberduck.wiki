@@ -38,7 +38,7 @@
  * [Guidelines](https://github.com/rubberduck-vba/Rubberduck/wiki/Tutorial-Guidelines)
  * [Introduction](https://github.com/rubberduck-vba/Rubberduck/wiki/Introduction)
  * VBAGroceries
-   - [Learn Business Model](https://github.com/PeterMTaylor/Rubberduck/blob/next/RubberduckTutorials/VBAGroceries/AboutVBAGroceries.md)
+   - [Learn Business Model](https://github.com/PeterMTaylor/VBAGroceries)
  
 - **Meta**
  * [Road Map](https://github.com/rubberduck-vba/Rubberduck/wiki/Roadmap)
