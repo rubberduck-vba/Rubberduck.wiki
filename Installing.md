@@ -60,13 +60,13 @@ Bring up an administrative command prompt (`cmd.exe`), and execute one of the fo
 
 > 32-bit host:
 >
->     c:\windows\microsoft.net\framework\v4.0.30319\regasm.exe "(path to install folder)\rubberduck.dll" /codebase /tlb
+>     c:\windows\microsoft.net\framework\v4.0.30319\regasm.exe "(path to install folder)\rubberduck.api.dll" /codebase /tlb
 
 <!-- -->
 
 > 64-bit host:
 >
->     c:\windows\microsoft.net\framework64\v4.0.30319\regasm.exe "(path to install folder)\rubberduck.dll" /codebase /tlb
+>     c:\windows\microsoft.net\framework64\v4.0.30319\regasm.exe "(path to install folder)\rubberduck.api.dll" /codebase /tlb
 
 You should see these output messages:
 
