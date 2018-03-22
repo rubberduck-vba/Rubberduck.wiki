@@ -33,9 +33,7 @@
  - [`[module-and-procedure-attributes]`](https://github.com/rubberduck-vba/Rubberduck/labels/module-and-procedure-attributes) - Use this tag for issues related to the *Module & Procedure Attributes* feature.
  - [`[refactorings]`](https://github.com/rubberduck-vba/Rubberduck/labels/refactorings) - Use this tag for issues related to any refactoring feature.
  - [`[settings-config]`](https://github.com/rubberduck-vba/Rubberduck/labels/settings-config) - Use this tag for issues related to the *Settings & Configuration* feature.
- - [`[source-control-integration]`](https://github.com/rubberduck-vba/Rubberduck/labels/source-control-integration) - Use this tag for issues related to the *Source Control Integration* feature.
-the source code.
  - [`[todo-explorer]`](https://github.com/rubberduck-vba/Rubberduck/labels/todo-explorer) - Use this tag for issues related to the *Todo Explorer* feature. 
  - [`[unit-testing]`](https://github.com/rubberduck-vba/Rubberduck/labels/unit-testing) - Use this tag for issues related to the *Unit Testing* feature.
  - [`[user-interface]`](https://github.com/rubberduck-vba/Rubberduck/labels/user-interface) - Use this tag for issues that affect elements of the UI.
- - [`[vba-grammar]`](https://github.com/rubberduck-vba/Rubberduck/labels/vba-grammar) - Use this tag for issues related to the ANTLR grammar file, or about implementation or usage of ANTLR-generated files.
+ - [`[antlr]`](https://github.com/rubberduck-vba/Rubberduck/labels/antlr) - Use this tag for issues related to the ANTLR grammar file, or about implementation or usage of ANTLR-generated files.
