@@ -8,19 +8,19 @@ First step is to get a `rubberduck.dll` build. To do this, you must be running V
 
 **If you have a release version installed, you need to uninstall it first.** The installer registers COM components against the release build, in the install folder. You'll manually re-register these COM components in a minute, but first you need a build.
 
-Building Rubberduck should automatically install the following Nuget packages:
+Building Rubberduck should automatically install the following Nuget packages (which may be changed as codebase develop):
 
- - ANTLR 4 Runtime
- - ANTLR 4
- - Castle.Core
- - LibGit2Sharp
- - Moq
- - Ninject
- - Ninject.Extensions.Conventions
- - Ninject.Extensions.Factory
- - Ninject.Extensions.NamedScope
- - NLog Schema for IntelliSense<sub><sup><sup>TM</sup></sup></sub>
- - NLog
+ - Antlr4.4.6.4
+ - Antlr4.CodeGenerator.4.6.4
+ - Antlr4.Runtime.4.6.4
+ - Castle.Core.4.1.1
+ - Castle.Windsor.4.0.0
+ - Moq.4.2.1507.118
+ - NLog.4.4.12
+ - NLog.Schema.4.4.12
+ - NUnit.3.9.0
+ - NUnit3TestAdapter.3.9.0- EasyHook.2.7.6578.1
+ - System.ValueTuple.4.4.0
 
 Once you've built the solution, make sure the `Rubberduck` project is the solution's startup project, and that it's configured to launch your favorite VBE host on startup, so that Visual Studio automatically attaches its debugger to the process when you hit F5 to launch the solution:
 
