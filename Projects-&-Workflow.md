@@ -1,32 +1,32 @@
-There are two types of projects:
+In general, we have:
 
+ - Things we need to fix
  - Things we plan and track for next release.
  - Things we plan and track for *some eventual release*.
 
-The first category encompasses two projects that both work pretty much the same way.
+To help us track those, we make use of projects. In general:
 
  - When an issue is created, a card is added to the project under the "Requested" or "Reported" column.
  - Once we *know* we want to implement it, we move the card to the "Planned" column.
- - When we decide what we want to ship for next release, we move the cards to the "Planned for next release" column. Discussion should happen in the [VBA Rubberducking](http://chat.stackexchange.com/rooms/14929/vba-rubberducking) SE chat.
- - When a contributor decides they want to fix an issue, they move the corresponding card to the "Assigned / In Progress" column.
- - When a PR is merged, the cards move to the "Merged" column.
- - When a tag/release is created, the "Merged" cards move to the "Released in {version}" column, for future reference.
+ - When we decide what we want to ship for next release, we move the cards to the "Planned for next release" column. 
 
-## Features
+Discussion should happen in the [VBA Rubberducking](http://chat.stackexchange.com/rooms/14929/vba-rubberducking) SE chat.
+ - When a contributor decides they want to fix an issue, they should self-assign the issue in GitHub and if necessary move the card in the related project to "In progress" column.
+ - When a PR is merged, the cards should move
 
-The [Features](https://github.com/rubberduck-vba/Rubberduck/projects/5) project tracks issues about requested features and functionality - for example when someone creates a new issue for an inspection they would like us to implement, we'll create a card in that project to track the issue.
+## Bugs and small issues
 
-## BugSlayer
+The [Automated Progress Bar](https://github.com/rubberduck-vba/Rubberduck/projects/13) project tracks issues about reported bugs and other things that don't work the way they were intended to work. This usually contains good first issues for new contributors who want to get started.
 
-The [BugSlayer](https://github.com/rubberduck-vba/Rubberduck/projects/4) project tracks issues about reported bugs and other things that don't work the way they were intended to work.
+## Larger projects
+
+A project listed in [Projects](https://github.com/rubberduck-vba/Rubberduck/projects) tracks issues about requested features and functionality - for example, we realize the the `Extract Method` is quite complex and thus is a project in itself. Therefore we use project to track several Github issues related to that feature in this project. A new project may come and may be concluded. 
 
 ---
 
-The second category tracks progress for a variable number of mid-to-long-term projects. When an important feature requires more work than can be reasonably tracked with a single issue / card in the *features* project, a project board dedicated to that feature can be created to make it easier to track work and facilitate collaboration.
+Generally, all projects have a "classical" set of columns:
 
-These projects have a "classical" set of columns:
-
- - TODO
+ - To do
  - In Progress
  - Done
 
