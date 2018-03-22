@@ -53,8 +53,3 @@ In the event where you would have too many docked windows, Rubberduck offers you
 Clean up VBA code by extracting methods, renaming identifiers, etc.
 
 ![extract method](http://i.stack.imgur.com/FhUwt.png)
-
-
-### GitHub/Source Control Integration ###
-
-Push VBA code to your favorite GitHub repository in separate code files, and pull commits into the IDE, straight from the IDE.
