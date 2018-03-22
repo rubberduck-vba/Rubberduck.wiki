@@ -1,6 +1,6 @@
 The `RubberduckParserState` is the central piece of Rubberduck. It stores all the information we extract about the modules currently present in the VBE, including parse trees and declarations of modules, procedures and variables. Moreover, it exposes the current state Rubberduck is in as well as a method to request a run of the [parsing process](https://github.com/rubberduck-vba/Rubberduck/wiki/The-Parsing-Process). 
 
-The `RubberduckParserState` is accessed by various features, from inspections to refactorings and toolwindows. It is constructor-injected in singleton scope by Ninject. So any class that needs to work with information about the parsed modules simply needs to have a `RubberduckParserState` constructor parameter.
+The `RubberduckParserState` is accessed by various features, from inspections to refactorings and toolwindows. It is constructor-injected in singleton scope by Castle Windsor. So any class that needs to work with information about the parsed modules simply needs to have a `RubberduckParserState` constructor parameter.
 
 
 ## The Parser State ##
