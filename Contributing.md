@@ -26,7 +26,7 @@ Once you've built the solution, make sure the `Rubberduck` project is the soluti
 
 ![Project Properties / Debug / Start Action](http://i.stack.imgur.com/4fi6L.png)
 
-Because `Rubberduck.dll` doesn't have a dependency on `Rubberduck.Inspections.dll`, and because of the post-build event in the inspections assembly which copies the .dll to the main assembly's build output folder, with the default debugger settings hitting F5-debug won't necessarily build & copy `Rubberduck.Inspections.dll`, which means if that assembly was modified, then your debug session is loading the previous build of that assembly.
+If there were any build errors, it is possible that your debug session is loading the previous build of that assembly.
 
 To prevent this, tweak the debugger settings:
 
