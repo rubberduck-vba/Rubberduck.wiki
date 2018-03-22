@@ -15,14 +15,7 @@ Using a tree structure representing the code in the IDE, Rubberduck is be able t
 
 [Browse opened refactorings issues](https://github.com/rubberduck-vba/Rubberduck/issues?q=is%3Aopen+is%3Aissue+label%3Arefactorings).
 
-
-## Source Control Integration ##
-
-Rubberduck integrates the VBA IDE with GitHub, automatically exports and re-imports code files to and from a local repository, separate from the host application document that contains the code.
-
-[Browse opened source-control-integration issues](https://github.com/rubberduck-vba/Rubberduck/issues?q=is%3Aopen+is%3Aissue+label%3Asource-control-integration).
-
-## Smart Indented ##
+## Smart Indenter ##
 
 The Rubberduck project was kindly offered the original VB6 source code of the [Smart Indenter](http://www.oaltd.co.uk/Indenter/) add-in. Since we cannot compile VB6 code in a .NET project, we are porting it to C#.
 
