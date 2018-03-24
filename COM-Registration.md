@@ -187,5 +187,112 @@ Example:
 "Version"="2.1"
 ```
 
-The universal marshaler relies on typelib and the key entry provides it with information it needs to look up the type library to be able to marshal the `IID`. Refer to `TypeLib` section for more information.
+The universal marshaler relies on typelib and the key entry provides it with information it needs to look up the type library to be able to marshal the `IID`. Refer to the following `TypeLib branch` section for more information.
 
+## **TypeLib branch**
+
+As indicated previously because we use universal marshaler, rather than building our own proxy DLL, we must provide a type library. It's also likely that the type library is mandated for use by Visual Basic since it internally uses type library to provide metadata both to its users and for internal uses. For that reason, minimal COM registration won't suffice and we must provide the information.
+
+By default, if we do not do any merging, a type library is exported for each .NET assembly, so therefore a generated DLL file will have its own TLB file which can contain description of all the DLL's COM-visible classes, interfaces and enumerations. Therefore, all DLL's interfaces' registry entries will refer back to the same type library's registry entry.
+
+It should be note that in practice, `regasm.exe` will only write to the 64-bit path, never to the 32-bit path for this entry, which is odd since it does write both 32-bit and 64-bit paths for `CLSID` and `Interface` but never adjusts for the `TypeLib`. Whether this is a bug is uncertain, as this is apparently not a impediment for Visual Basic consumers to look up the information. It may have to do with the fact that it also describes the platform as its key, rather than relying on the path, as explained later in the Platform section.
+
+### **TypeLib GUID**
+
+Generic form:
+```
+...\TypeLib\{<GUID>}
+```
+
+Example:
+```
+...\TypeLib\{E07C841C-14B4-4890-83E9-8C80B06DD59D}
+```
+
+Like other COM objects, the type library must have its own GUID to uniquely identify the library. In .NET project, this corresponds to [the assembly version](https://github.com/rubberduck-vba/Rubberduck/blob/next/Rubberduck.Main/Properties/AssemblyInfo.cs#L24) defined in the `AssemblyInfo.cs`. 
+
+### **Version**
+
+Generic form:
+```
+...\TypeLib\{<TypeLib GUID>}\<Version>
+@="<TypeLib name>"
+```
+
+Example:
+```
+...\TypeLib\{E07C841C-14B4-4890-83E9-8C80B06DD59D}\2.1
+@="Rubberduck"
+```
+
+There can be a multiple versions of same type library, though in practice we only use one at a given time. Because at the time of writing, Rubberduck is at 2.1.*.*, .NET will take the major and minor, and provide `2.1` when using `regasm.exe`. We've followed along with the convention, since smaller changes should generally be non-breaking-change. Whenever we introduce a breaking change, the version should be bumped.
+
+Furthermore, the version must be the one used by various `Interface`'s `TypeLib` subkey as noted above, to allow location of the correct typelib. There is no version-neutral lookup.
+
+The name of type library can be anything and is usually used in object browser. In this case, we simply use `Rubberduck` as the name.
+
+### **Locale**
+
+Generic form:
+```
+...\TypeLib\{<TypeLib GUID>}\<Version>\<Locale>
+```
+
+Example:
+```
+...\TypeLib\{E07C841C-14B4-4890-83E9-8C80B06DD59D}\2.1\0
+```
+
+If a type library has locale-specific data, one can specify which locale type library supports. However, in practice, it's easiest to specify `0`, indicating it's not locale-specific and leave the internationalization to the implementation.
+
+### **platform-specific path**
+
+Generic form:
+```
+...\TypeLib\{<TypeLib GUID>}\<Version>\<Locale>\<Platform>]
+@="<Path to TLB>"
+```
+
+Example:
+```
+...\TypeLib\{E07C841C-14B4-4890-83E9-8C80B06DD59D}\2.1\0\win32
+@="C:\GitHub\Rubberduck.Deployment\bin\Debug\Rubberduck.x32.tlb"
+
+...\TypeLib\{E07C841C-14B4-4890-83E9-8C80B06DD59D}\2.1\0\win64
+@="C:\GitHub\Rubberduck.Deployment\bin\Debug\Rubberduck.x64.tlb"
+```
+```
+
+For each type library file, they are bound by the bitness; a separate type library must be generated for 32-bit, 64-bit (and also for 16-bit but who uses those...). Accordingly, we can describe which platform with the `<platform>` which can be `win16`, `win32`, or `win64`, then embedding the path to the appropriate TLB file. 
+
+### **Flags**
+
+Generic form:
+```
+...\TypeLib\{<TypeLib GUID}\<Version>\FLAGS
+@="0"
+```
+
+Example:
+```
+...\TypeLib\{E07C841C-14B4-4890-83E9-8C80B06DD59D}\2.1\FLAGS
+@="0"
+```
+
+The flags corresponds to the [`LIBFLAGS` enumeration](https://msdn.microsoft.com/en-us/library/windows/desktop/ms221149(v=vs.85).aspx). Normally in practice it is always 0 as no flags are set. Research is needed whether any of flags is needed.
+
+### **HelpDir**
+
+Generic Form:
+```
+...\TypeLib\{<TypeLib GUID>}\<Version>\HELPDIR
+@="<Path to directory with help files>"
+```
+
+Example:
+```
+...\TypeLib\{E07C841C-14B4-4890-83E9-8C80B06DD59D}\2.1\HELPDIR
+@="C:\GitHub\Rubberduck.Deployment\bin\Debug\"
+```
+
+Most of COM component can have a `HelpFile` and `HelpContextId`. Presumably in the case where the `HelpFile` isn't an absolute path, the registry entry can be used to locate the directory that should contain the help file. We currently don't have a help file, so this is largely moot until we actually create some...
