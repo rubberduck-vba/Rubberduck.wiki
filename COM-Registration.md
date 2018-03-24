@@ -149,6 +149,7 @@ Example:
 ```
 ...\Interface\{69E194DB-43F0-3B33-B105-9B8188A6F040}
 @="IAssert"
+```
 
 This key identifies the actual interface. This should map to an actual interface, which in this case is the [`IAssert` interface](https://github.com/rubberduck-vba/Rubberduck/blob/next/Rubberduck.Main/ComClientLibrary/Abstract/UnitTesting/IAssert.cs). This interface is used by the `AssertClass` we saw earlier because we have the [attribute `ComDefaultInterface`](https://github.com/rubberduck-vba/Rubberduck/blob/next/Rubberduck.Main/ComClientLibrary/UnitTesting/AssertClass.cs#L13) set. Note that the attribute is not strictly required; simply implementing the interface is sufficient though the attribute is useful when a class implements more than one COM-visible interface so you can explicitly specify which is to be its default interface.
 
