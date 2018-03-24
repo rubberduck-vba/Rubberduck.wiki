@@ -2,7 +2,7 @@ Because Rubberduck is basically a COM Add-in, we must deal with registering comp
 
 Because it is shrouded in mystery, it is common to form myths such as believing that `regasm.exe` is mandatory for registering or that it must be in HKLM hive key. Neither are true. What does trip people up is that COM, being a very big thing and has several related things (e.g. OLE, Automation, COM+, to name a few), there can be varying requirements to get a working COM component depending on how one intend to use the COM component in question. Because we intend to interop with the VBA editor and to be available to the VBA code, we must meet the requirements imposed by VBE, which is implicitly the Automation. Therefore a minimal COM registration will not be acceptable. Furthermore, it is not possible to use a COM component that isn't a part of a type library. Therefore, we must not only describe the COM component but also the type library in order to be acceptable to Automation clients such as Visual Basic.
 
-A recommended reading on what composes a minimum COM registration and additional things we can add is [https://blogs.msdn.microsoft.com/larryosterman/2006/01/11/what-registry-entries-are-needed-to-register-a-com-object/](Larry's series of blog posts).
+A recommended reading on what composes a minimum COM registration and additional things we can add is [Larry's series of blog posts](https://blogs.msdn.microsoft.com/larryosterman/2006/01/11/what-registry-entries-are-needed-to-register-a-com-object/).
 
 So the takeaway is that we must have the following entries in those sub-branches of the `Software\Classes` tree. 
 
