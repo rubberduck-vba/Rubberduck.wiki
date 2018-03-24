@@ -28,3 +28,107 @@ Because we need to support both 32-bit and 64-bit VBA hosts, we need to ensure t
 
 A notable item between the 32-bit registry entries and 64-bit entries should be only in the `TypeLib` because they must point to a specific TLB file. With the Rubberduck project, we build for `Any CPU`, so we do not need to build both 32-bit and 64-bit versions of the DLL files we generate. However, we *must* generate both 32-bit TLB file and 64-bit TLB file. For that reason, the `TypeLib` entries in each must point to the correct TLB. The entry will have a separate `win32` and `win64` key which should map to the path of the appropriate TLB file.
 
+**Sample Key**
+
+A full-featured CLSID subkey for a COM component that is usable for Automation client would generally have those subkeys:
+
+### **CLSID Guid**
+
+Generic form:
+```
+...\CLSID\{<GUID of the implementing class>}
+@="<fully qualified class name>"
+```
+
+Example:
+```
+...\CLSID\{8D052AD8-BBD2-4C59-8DEC-F697CA1F8A66}]
+@="Rubberduck._Extension"
+```
+
+The subkey defines the actual *CLSID* of the COM component. Typically each .NET class will have its own CLSID, and it should be globally unique. This is the key used by COM to uniquely identify a class out of all other classes and thus be able to activate the class in question.
+
+The GUID should correspond to the implementing class's `Guid` attribute. In case of the [`Extension` class](https://github.com/rubberduck-vba/Rubberduck/blob/next/Rubberduck.Main/Extension.cs#L30), we have the attribute `[Guid(RubberduckGuid.ExtensionGuid)]`, referencing the [`RubberGuid` static class](https://github.com/rubberduck-vba/Rubberduck/blob/next/Rubberduck.Core/RubberduckGuid.cs) to provide the GUID for that class.
+
+The default value should correspond to the class name as found within the .NET namespace.
+
+### **Implemented Categories**
+
+Generic form:
+```
+...\CLSID\{<CLSID>}\Implemented Categories
+...\CLSID\{<CLSID>}\Implemented Categories\{<CATID GUID>}
+```
+Example:
+```
+...\CLSID\{8D052AD8-BBD2-4C59-8DEC-F697CA1F8A66}\Implemented Categories
+...\CLSID\{8D052AD8-BBD2-4C59-8DEC-F697CA1F8A66}\Implemented Categories\{62C8FE65-4EBB-45e7-B440-6E39B2CDBF29}
+```
+
+Implemented categories, aka *CATID*, is not particularly required and has generally host-defined implementations. It is up to the client to make use of the CATID and thus change the behavior. For example, some controls may have certain CATID set to indicate it's a particular type of control to be displayed in toolbox. When performing `regasm.exe`, it will generate this key, with the same GUID `{62C8FE65-4EBB-45e7-B440-6E39B2CDBF29}` which maps to `HKEY_CLASSES_ROOT\Component Categories\{62C8FE65-4EBB-45e7-B440-6E39B2CDBF29}`. There, it indicates it's `.NET Category`, so we can know that the class is implemented in the .NET. Visual Basic or any COM consumers probably won't care about that but it is useful to the .NET to avoid re-importing COM metatype, so it's recommended to keep the key.
+
+### **InProcServer32**
+
+Generic form:
+```
+...\CLSID\{<CLSID>}\InprocServer32
+@="<DLL name>"
+"ThreadingModel"="<ThreadingModel>"
+"Class"="<Fully qualified class name>"
+"Assembly"="<Assembly name>, Version=<Assembly version>, Culture=<Assembly culture>, PublicKeyToken=<Assembly public key>"
+"RuntimeVersion"="<CLR runtime>"
+"CodeBase"="<Path to the DLL containing the class>"
+```
+
+Example:
+```
+...\CLSID\{8D052AD8-BBD2-4C59-8DEC-F697CA1F8A66}\InprocServer32
+@="mscoree.dll"
+"ThreadingModel"="Both"
+"Class"="Rubberduck._Extension"
+"Assembly"="Rubberduck, Version=2.1.6642.37961, Culture=neutral, PublicKeyToken=null"
+"RuntimeVersion"="v4.0.30319"
+"CodeBase"="file:///C:/Github/Rubberduck/Rubberduck/RetailCoder.VBE/bin/Debug/Rubberduck.DLL"
+```
+
+The `InprocServer32` describes how the class component may be activated and where it is located on the computer. There are also some .NET specific data included. Normally, a C++ COM registration might have the default value pointing to the its own DLL. However, because we are doing COM interop, we need to point to the `mscoree.dll` instead, and additionally pass some of the data to be used by .NET for activating the COM-visible object. This is why we have 4 additional attributes whereas COM itself technically requires only the default value (the DLL name) and the `ThreadingModel`. Those 4 additional attributes are then used to locate the class within the .NET assembly, and use the correct CLR runtime (keep in mind CLR version is different from .NET framework). 
+
+Note that there is no such thing as `InProcServer64`; on 64-bit systems, we use the registry virtualization to distinguish between 32-bit and 64-bit version of class which in the case of COM interop is somehow irrelevant because we use `Any CPU` so the `Assembly` value will remain the same in both 64-bit and 32-bit path. There *is* a `InProcServer` which is used for 16-bit process and is not used by us.
+
+### **Version-specific InprocServer32**
+
+Generic form:
+```
+...\CLSID\{<CLSID>}\InprocServer32\<Version>
+<same keys as non-version-specific InProcServer32>
+```
+
+Example:
+```
+...\CLSID\{8D052AD8-BBD2-4C59-8DEC-F697CA1F8A66}\InprocServer32\2.1.6642.37961
+"Class"="Rubberduck._Extension"
+"Assembly"="Rubberduck, Version=2.1.6642.37961, Culture=neutral, PublicKeyToken=null"
+"RuntimeVersion"="v4.0.30319"
+"CodeBase"="file:///C:/Github/Rubberduck/Rubberduck/RetailCoder.VBE/bin/Debug/Rubberduck.DLL"
+```
+
+We can additionally describe version specific behavior and thus customize accordingly. In practice, however, only one is actually used and there shouldn't be multiple versions active at same time anyway. Thus, there is generally only one version subkey. Note that the default value is not set, since it is already declared in the non-specific `InProcServer32` subkey. We can only customize the class, assembly, runtime version and the path to the file, but at this time, they will be all the same.
+
+### **ProgId**
+
+Generic form:
+```
+...\CLSID\{<CLSID>}\ProgId
+@="<ProgId>"
+```
+
+Example:
+```
+...\CLSID\{8D052AD8-BBD2-4C59-8DEC-F697CA1F8A66}\ProgId
+@="Rubberduck.Extension"
+```
+
+This is required whenever providing a `ProgId`. In this case, this correspond to the `ProgId` attribute which the [class has](https://github.com/rubberduck-vba/Rubberduck/blob/next/Rubberduck.Main/Extension.cs#L31). We use [`RubberduckProgIds`](https://github.com/rubberduck-vba/Rubberduck/blob/next/Rubberduck.Core/RubberduckProgId.cs) static class to map all those. 
+
+
+
