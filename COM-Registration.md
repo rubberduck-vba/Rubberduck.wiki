@@ -261,7 +261,6 @@ Example:
 ...\TypeLib\{E07C841C-14B4-4890-83E9-8C80B06DD59D}\2.1\0\win64
 @="C:\GitHub\Rubberduck.Deployment\bin\Debug\Rubberduck.x64.tlb"
 ```
-```
 
 For each type library file, they are bound by the bitness; a separate type library must be generated for 32-bit, 64-bit (and also for 16-bit but who uses those...). Accordingly, we can describe which platform with the `<platform>` which can be `win16`, `win32`, or `win64`, then embedding the path to the appropriate TLB file. 
 
