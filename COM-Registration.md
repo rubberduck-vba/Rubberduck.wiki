@@ -16,7 +16,7 @@ So the takeaway is that we must have the following entries in those sub-branches
 
 `<ProgId>` = Provides a registry lookup of CLSID. For example, a registry entry with `Rubberduck.AssertClass` will have a subkey `CLSID` with the same GUID as found within the `CLSID` node. That enables the client such as VBA to locate the actual CLSID with human-friendly name from calls such as `CreateObject("Rubberduck.AssertClass")`. This is not required for the COM component to function, but we like being friendly to our users, so we include ProgIds.
 
-**HKCU and HKLM
+**HKCU and HKLM**
 
 Both hive has their `Software\Classes`. Therefore the same set of registry entries can be written to either simply by changing the root, without any changes to the key, name and value. Obviously, writing to HKCU is nice as this means no admin privilege is required.
 
