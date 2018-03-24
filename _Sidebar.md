@@ -13,6 +13,7 @@
 
 - **Developer Documentation**
  * [Contributing](https://github.com/rubberduck-vba/Rubberduck/wiki/Contributing)
+ * [COM Registration](https://github.com/rubberduck-vba/Rubberduck/wiki/COM-Registration)
  * [Projects & Workflow](https://github.com/rubberduck-vba/Rubberduck/wiki/Projects-%26-Workflow)
  * [Adding other Host Applications](https://github.com/rubberduck-vba/Rubberduck/wiki/Adding-a-new-Host-Application-to-Rubberduck)
  * [Architecture Overview](https://github.com/rubberduck-vba/Rubberduck/wiki/Architecture-Overview)
