@@ -1,6 +1,6 @@
-Rubberduck is basically a COM Add-in, we must deal with registering components that should be visible to either the user's code (in the case of Rubberduck's API) or to the Visual Basic Editor (in the case of Rubberduck's UI, such as tool windows or custom menu). In order for Rubberduck to work, those components must have appropriate entries in the registry. 
+Given that Rubberduck is a COM Add-in, we must deal with registering components that should be visible to either the user's code (in the case of Rubberduck's API) or to the Visual Basic Editor (in the case of Rubberduck's UI, such as tool windows or custom menu). In order for Rubberduck to work, those components must have appropriate entries in the registry. 
 
-Because COM registration often is perceived to be shrouded in mystery, it is common to form myths such as believing that `regasm.exe` is mandatory for registering or that it must be in HKLM hive key, and one consequence is that there is a large amount of cargo cult programming around the COM registration. Neither are true. What does trip people up is that COM, being a very big thing and has several related things (e.g. OLE, Automation, COM+, to name a few), there can be varying requirements to get a working COM component depending on how one intend to use the COM component in question. Because we intend to interop with the VBA editor and to be available to the VBA code, we must meet the requirements imposed by VBE, which is implicitly the Automation. Therefore a minimal COM registration will not be acceptable. Furthermore, it is not possible to use a COM component that isn't a part of a type library. Therefore, we must not only describe the COM component but also the type library in order to be acceptable to Automation clients such as Visual Basic.
+Because COM registration often is shrouded in mystery, it is common to form myths such as believing that `regasm.exe` is mandatory for registering or that it must be in HKLM hive key, and one consequence is that there is a large amount of cargo cult programming around the COM registration. Neither are true. What does trip people up is that COM, being a very big thing and has several related things (e.g. OLE, Automation, COM+, to name a few), there can be varying requirements to get a working COM component depending on how one intend to use the COM component in question. Because we intend to interop with the VBA editor and to be available to the VBA code, we must meet the requirements imposed by VBE, which is implicitly the Automation. Therefore a minimal COM registration will not be acceptable. Furthermore, it is not possible to use a COM component that isn't a part of a type library. Therefore, we must not only describe the COM component but also the type library in order to be acceptable to Automation clients such as Visual Basic. Because Rubberduck is also written in .NET, we must accommodate additional keys specific to the COM interop.
 
 A recommended reading on what composes a minimum COM registration and additional things we can add is [Larry's series of blog posts](https://blogs.msdn.microsoft.com/larryosterman/2006/01/11/what-registry-entries-are-needed-to-register-a-com-object/).
 
@@ -51,9 +51,9 @@ Example:
 
 The subkey defines the actual *CLSID* of the COM component. Typically each .NET class will have its own CLSID, and it should be globally unique. This is the key used by COM to uniquely identify a class out of all other classes and thus be able to activate the class in question.
 
-The GUID should correspond to the implementing class's `Guid` attribute. In case of the [`AssertClass` class](https://github.com/rubberduck-vba/Rubberduck/blob/next/Rubberduck.Main/ComClientLibrary/UnitTesting/AssertClass.cs#L14), we have the attribute `[Guid(RubberduckGuid.AssertClassGuid)]`, referencing the [`RubberGuid` static class](https://github.com/rubberduck-vba/Rubberduck/blob/next/Rubberduck.Core/RubberduckProgId.cs#L14) to provide the GUID for that class.
+The GUID should correspond to the implementing class's `Guid` attribute. In case of the [`AssertClass` class](https://github.com/rubberduck-vba/Rubberduck/blob/next/Rubberduck.Main/ComClientLibrary/UnitTesting/AssertClass.cs#L14), we have the attribute `[Guid(RubberduckGuid.AssertClassGuid)]`, referencing the [`RubberduckGuid` static class](https://github.com/rubberduck-vba/Rubberduck/blob/next/Rubberduck.Core/RubberduckProgId.cs#L14) to provide the GUID for that class.
 
-The default value should correspond to the class name as found within the .NET namespace.
+The default value typically corresponds to the class name as found within the .NET namespace. This technically isn't required but it is also used within viewing tools such as the object browser to provide more information.
 
 ### **Implemented Categories**
 
@@ -62,6 +62,7 @@ Generic form:
 ...\CLSID\{<CLSID>}\Implemented Categories
 ...\CLSID\{<CLSID>}\Implemented Categories\{<CATID GUID>}
 ```
+
 Example:
 ```
 ...\CLSID\{69E194DA-43F0-3B33-B105-9B8188A6F040}\Implemented Categories
@@ -94,7 +95,7 @@ Example:
 "CodeBase"="C:\GitHub\Rubberduck\Rubberduck.Deployment\bin\Debug\Rubberduck.dll"
 ```
 
-The `InprocServer32` describes how the class component may be activated and where it is located on the computer. There are also some .NET specific data included. Normally, a C++ COM registration might have the default value pointing to the its own DLL. However, because we are doing COM interop, we need to point to the `mscoree.dll` instead, and additionally pass some of the data to be used by .NET for activating the COM-visible object. This is why we have 4 additional attributes whereas COM itself technically requires only the default value (the DLL name) and the `ThreadingModel`. Those 4 additional attributes are then used to locate the class within the .NET assembly, and use the correct CLR runtime (keep in mind CLR version is different from .NET framework). 
+The `InprocServer32` describes how the class component may be activated and where it is located on the computer. There are also some .NET specific data included. Normally, a C++ COM registration might have the default value pointing to the its own DLL. However, because we are doing COM interop, we need to point to the `mscoree.dll` instead, and additionally pass some of the data to be used by .NET for activating the COM-visible object. This is why we have 4 additional attributes whereas COM itself technically requires only the default value (the DLL name) and the `ThreadingModel`. Those 4 additional attributes are then used by the COM interop to locate the class within the .NET assembly, and use the correct CLR runtime (keep in mind CLR version is different from .NET framework). 
 
 Note that there is no such thing as `InProcServer64`; on 64-bit systems, we use the registry virtualization to distinguish between 32-bit and 64-bit version of class which in the case of COM interop is somehow irrelevant because we use `Any CPU` so the `Assembly` value will remain the same in both 64-bit and 32-bit path. There *is* a `InProcServer` which is used for 16-bit process and is not used by us.
 
@@ -115,7 +116,7 @@ Example:
 "CodeBase"="C:\GitHub\Rubberduck\Rubberduck.Deployment\bin\Debug\Rubberduck.dll"
 ```
 
-We can additionally describe version specific behavior and thus customize accordingly. In practice, however, only one is actually used and there shouldn't be multiple versions active at same time anyway. Thus, there is generally only one version subkey. Note that the default value is not set, since it is already declared in the non-specific `InProcServer32` subkey. We can only customize the class, assembly, runtime version and the path to the file, but at this time, they will be all the same.
+We can additionally describe version specific behavior and thus customize accordingly. In practice, however, only one is actually used and there shouldn't be multiple versions active at same time anyway. Thus, there is generally only one version subkey. Note that the default value is not set, since it is already declared in the non-version-specific `InProcServer32` subkey. We can only customize the class, assembly, runtime version and the path to the file, but at this time, they will be all the same.
 
 ### **ProgId**
 
@@ -131,7 +132,7 @@ Example:
 @="Rubberduck.AssertClass"
 ```
 
-This is required whenever providing a `ProgId`. In this case, this correspond to the `ProgId` attribute which the [class has](https://github.com/rubberduck-vba/Rubberduck/blob/next/Rubberduck.Main/ComClientLibrary/UnitTesting/AssertClass.cs#L15). We use [`RubberduckProgIds`](https://github.com/rubberduck-vba/Rubberduck/blob/next/Rubberduck.Core/RubberduckProgId.cs#L14) static class to map all those. 
+This is required whenever providing a `ProgId`. In this case, this correspond to the `ProgId` attribute which the [class has](https://github.com/rubberduck-vba/Rubberduck/blob/next/Rubberduck.Main/ComClientLibrary/UnitTesting/AssertClass.cs#L15). We use [`RubberduckProgId`](https://github.com/rubberduck-vba/Rubberduck/blob/next/Rubberduck.Core/RubberduckProgId.cs#L14) static class to map all those. 
 
 ## **Interface branch**
 
@@ -153,7 +154,7 @@ Example:
 
 This key identifies the actual interface. This should map to an actual interface, which in this case is the [`IAssert` interface](https://github.com/rubberduck-vba/Rubberduck/blob/next/Rubberduck.Main/ComClientLibrary/Abstract/UnitTesting/IAssert.cs). This interface is used by the `AssertClass` we saw earlier because we have the [attribute `ComDefaultInterface`](https://github.com/rubberduck-vba/Rubberduck/blob/next/Rubberduck.Main/ComClientLibrary/UnitTesting/AssertClass.cs#L13) set. Note that the attribute is not strictly required; simply implementing the interface is sufficient though the attribute is useful when a class implements more than one COM-visible interface so you can explicitly specify which is to be its default interface.
 
-Furthermore, the GUID corresponds to the interfae's ID (`IID`) and is declared similarly to how we declare CLSID as illustrated in [`IAssert` interface](https://github.com/rubberduck-vba/Rubberduck/blob/next/Rubberduck.Main/ComClientLibrary/Abstract/UnitTesting/IAssert.cs#L11), which also maps back to the [`RubberduckGuid` class](https://github.com/rubberduck-vba/Rubberduck/blob/next/Rubberduck.Core/RubberduckGuid.cs#L20).
+Furthermore, the GUID corresponds to the interface's ID (`IID`) and is declared similarly to how we declare CLSID as illustrated in [`IAssert` interface](https://github.com/rubberduck-vba/Rubberduck/blob/next/Rubberduck.Main/ComClientLibrary/Abstract/UnitTesting/IAssert.cs#L11), which also maps back to the [`RubberduckGuid` class](https://github.com/rubberduck-vba/Rubberduck/blob/next/Rubberduck.Core/RubberduckGuid.cs#L20).
 
 ### **ProxyStubClsid32**
 
@@ -195,7 +196,7 @@ As indicated previously because we use universal marshaler, rather than building
 
 By default, if we do not do any merging, a type library is exported for each .NET assembly, so therefore a generated DLL file will have its own TLB file which can contain description of all the DLL's COM-visible classes, interfaces and enumerations. Therefore, all DLL's interfaces' registry entries will refer back to the same type library's registry entry.
 
-It should be note that in practice, `regasm.exe` will only write to the 64-bit path, never to the 32-bit path for this entry, which is odd since it does write both 32-bit and 64-bit paths for `CLSID` and `Interface` but never adjusts for the `TypeLib`. Whether this is a bug is uncertain, as this is apparently not a impediment for Visual Basic consumers to look up the information. It may have to do with the fact that it also describes the platform as its key, rather than relying on the path, as explained later in the Platform section.
+It should be note that in practice, `regasm.exe` will only write to the 64-bit path, never to the 32-bit path for this entry, which is odd since it does write both 32-bit and 64-bit paths for `CLSID` and `Interface` but never adjusts for the `TypeLib`. Whether this is a bug is uncertain, as this is apparently not an impediment for Visual Basic consumers to look up the information. It may have to do with the fact that it also describes the platform as its key, rather than relying on the path, as explained later in the Platform section.
 
 ### **TypeLib GUID**
 
@@ -249,7 +250,7 @@ If a type library has locale-specific data, one can specify which locale type li
 
 Generic form:
 ```
-...\TypeLib\{<TypeLib GUID>}\<Version>\<Locale>\<Platform>]
+...\TypeLib\{<TypeLib GUID>}\<Version>\<Locale>\<Platform>
 @="<Path to TLB>"
 ```
 
@@ -269,7 +270,7 @@ For each type library file, they are bound by the bitness; a separate type libra
 Generic form:
 ```
 ...\TypeLib\{<TypeLib GUID}\<Version>\FLAGS
-@="0"
+@="<Flags>"
 ```
 
 Example:
@@ -278,7 +279,7 @@ Example:
 @="0"
 ```
 
-The flags corresponds to the [`LIBFLAGS` enumeration](https://msdn.microsoft.com/en-us/library/windows/desktop/ms221149(v=vs.85).aspx). Normally in practice it is always 0 as no flags are set. Research is needed whether any of flags is needed.
+The `<Flags>` corresponds to the [`LIBFLAGS` enumeration](https://msdn.microsoft.com/en-us/library/windows/desktop/ms221149(v=vs.85).aspx). Normally in practice it is always 0 as no flags are set. Research is needed whether any of flags is needed.
 
 ### **HelpDir**
 
@@ -360,7 +361,7 @@ The `<ProgId>` should correspond to the [class's `ProgId` attribute](https://git
 
 Generic form:
 ```
-\<ProgId>\CLSID]
+\<ProgId>\CLSID
 @="{<CLSID>}"
 ```
 
