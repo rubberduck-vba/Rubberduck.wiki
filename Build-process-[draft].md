@@ -1,8 +1,10 @@
+Rubberduck uses a customized build process, which is designed to target both the debug and release builds and it must maintain compatibility with AppVeyor when building the release builds. To make those customization possible, a whole project is dedicated to it, the `Ruberduck.Deployment` project.
+
 When using COM interop, a common approach to make COM components visible on the machine is to execute the `regasm.exe`. In fact, Ruberduck's original installer basically does this at the install time. However, this has a host of problems and actually goes against the recommended approach when developing COM components. The traditional recommendation is to write registry entries directly, which has the advantage that the install becomes more atomic and is easier to transact, without requiring arbitrary code execution. However, the traditional recommendation can be difficult to implement due to large amount of registry keys required to be created and the maintenance of them. 
 
-The whole purpose of the `Rubberduck.Deployment` project is to help manage the maintenance of the registry keys for COM registration plus few other install-related aids. 
+The whole purpose of the `Rubberduck.Deployment` project is to help manage the maintenance of the registry keys for COM registration plus few other installer-related aids such as maintaining the copyright dates.
 
-# High-level Workflow
+# High-level view of the build workflow
 
 The workflow will run for every build the developer or AppVeyor performs, as it is part of the build events of the project. It will run powershell scripts which acts as the coordinator. For COM registration, it will:
 
@@ -22,11 +24,19 @@ Because, maintenance. We already had an Inno Setup script and we have complex sc
 
 ### Do **NOT** use `Register for COM Interop` checkbox on Visual Studio project
 
-Originally, the Rubberduck's main project had `Register for COM Interop` checked, which was the equivalent of performing a `regasm.exe` at build time. With the `Rubberduck.Deployment`, there is no need to use `Reigster for COM Interop` checkbox anywhere. In fact, it is **NOT** recommended that it be checked as this can lead to "my machine only" bugs. The other objective for the `Rubberduck.Deployment` is to ensure that the developer's debug build will have the same COM registration data in the machine's registry as the user who used an installer would have. 
+Originally, the Rubberduck's main project had `Register for COM Interop` checked, which was the equivalent of performing a `regasm.exe` at the build time. With the `Rubberduck.Deployment`, there is no need to use `Reigster for COM Interop` checkbox anywhere. In fact, it is **NOT** recommended that it be checked as this can lead to "my machine only" bugs. The other objective for the `Rubberduck.Deployment` is to ensure that the developer's debug build will have the same COM registration data in the machine's registry as the user who used an installer would have. 
 
 Furthermore, when modifying the COM-visible component, perhaps adding new or removing old components, there is the potential to create orphaned records in the registry with the checkbox because it only generates a new registry without necessarily cleaning up the previous entries. In fact, a previous build might have entries that no longer exist in the current build and thus won't be handled by the `regasm.exe` tool. On the other hand, the `Rubberduck.Deployment` project writes out a registry script with all keys enumerated for each build so that for the next build, the registry script is executed and all old keys are removed prior to writing the new keys. 
 
+### But `regasm.exe` has a `/regfile` option!
+
+Yes, it does and it is woefully insufficient. It contains only the data for the DLL itself but none of the type library as well as the additional keys that needs to be added when a type library is present. Furthermore, `regasm.exe` disallow the use of the `/regfile` switch with the `/tlb` switch. Thus it is basically useless to us.
+
 # Anatomy of `Rubberduck.Deployment` project
+
+## References
+
+The project should reference any other assemblies within the Rubberduck's solution where there is COM registration needing to be done. Referencing ensures that those assemblies' output are then copied to the `Rubberduck.Deployment`'s output directory, which in turn simplify the macros used to execute the powershell script. We'd rather not have to use path that reach across the projects as that makes for a fragile build process since renaming of project could then break the script. Thus, the references are used to avoid the problem. However, because referencing can import much more than just one assembly from another project, it is necessary to manually specify which assembly needs to be processed for COM registration, as described in the next section.
 
 ## `BuildRegistryScript.ps1` Powershell script
 
@@ -45,7 +55,19 @@ C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe
     -filesToExtract 'Rubberduck.dll'"
 ```
 
-The main purpose of the parameters is to allow the script to run off macros that is available only to the Visual studio so we can at least avoid hard-coding the absolute path to various thing. The `-filesToExtract` accepts a `|`-delimited lists of assembly to be extracted, so multiple assemblies can be registered for COM registration, though at the time of writing, only one is. 
+The main purpose of the parameters is to allow the script to run off macros that is available only to the Visual studio so we can at least avoid hard-coding the absolute path to various things, including the tools `tlbexp.exe` and `heat.exe` which are located outside of the `Rubberduck.Deployment`'s project directory. 
+
+The `-builderAssemblyPath` should refer to the output DLL of the `Rubberduck.Deployment` which contains all the C# classes described later in the section.
+
+The `-netToolsDir` should refer to the directory where the `tlbexp.exe` is located since it is not in the `PATH` environment variable.
+
+The `-wixToolsDir` should refer to the directory where the WiX toolset is which is pulled by a nuget package and thus can be located within the package directory at the solution level.
+
+The `-sourceDir` and `-targetDir` represents input and output directory to be used by the script for processing. They can be same if we don't need to write to a different directory. Because we need other assemblies that aren't part of the COM registration, it simplifies thing to use the same directory. The TLB files generated as the result will be placed into the `-targetDir`.
+
+The `-includeDir` refers to the `Includes` directory which is used by Inno Setup to pull in autogenerated `.iss` files so therefore is where the output of the `InnoSetupRegistryWriter` gets placed.
+
+The `-filesToExtract` accepts a `|`-delimited lists of assembly to be extracted, so multiple assemblies can be registered for COM registration, though at the time of writing, only one is. 
 
 The script will then process each DLL through the `tlbexp.exe` tool located in the `netToolsDir` parameter twice, one for 32-bit and again for 64-bit. `tlbexp.exe` is similar to the `regasm.exe` except that it does not actually register the type library as the `regasm.exe` would have. 
 
@@ -63,9 +85,11 @@ The class is built within the `Rubberduck.Deployment` assembly which is then use
 
 Basically it passes in the XML files generated by the WiX's `heat.exe` tool to the builder's `Parse` method. Within the parse method, the class will load the XML files then generate various mapping for different type of COM registrations. The XML already contains all the necessary data, so builder mainly needs to transform them into a useful shape, which is the `RegistryEntry` struct. The builder will generate all `RegistryEntry` structs it needs to describe every single registry entry that must be created, for all sub-branches of the `Software\Class` branch. It will also collect information on whether 32-bit and 64-bit counterpart are needed as there are differences on what must be written to the 32-bit and 64-bit. For example, the `TypeLib` registry branch will have `win32` and `win64` subkey that should be generated with no respect to the registry virtualization. 
 
+Its implementation requires a good understanding of how COM registration works. For details, refer to [COM Registration](https://github.com/rubberduck-vba/Rubberduck/wiki/COM-Registration) for all the details on registry entries needed to register COM components. 
+
 ### Parameterization
 
-There are a number of keys that requires specific data, notably a full path to a directory, the DLL or the TLB file. Those cannot be known until the install time. For that reason, the builder will locate any keys that contains the parameterization and insert a placeholder (see `PlaceHolder` class) in where it is needed. At the time of writing, they are only inserted into the `Value` member of the `RegistryEntry` struct. 
+There are a number of keys that requires specific data, notably a full path to a directory, the DLL or the TLB file. Those cannot be known until the install time. For that reason, the builder will locate any keys that contains the parameterization and insert a placeholder (see `PlaceHolder` static class) in where it is needed. At the time of writing, they are only inserted into the `Value` member of the `RegistryEntry` struct. 
 
 It is then the writer's responsibility to convert those placeholders into an appropriate format so that it may either be appropriately expanded at the install time using the installer's convention of expansion or at the build time for the local builds. 
 
@@ -73,7 +97,15 @@ It is then the writer's responsibility to convert those placeholders into an app
 
 Once the script has gotten the list of `RegistryEntry`, it will invoke a writer which must implement the interface. At the time of writing, there are two implementations -- `InnoSetupRegistryWriter` and `LocalDebugRegistryWriter` classes. 
 
-The only method implemented is `Write` method, which takes the list of `RegistryEntry` and transform them into a string. It is up to the writer to generate a string that's appropriate for whatever will consume it. 
+The only method implemented is `Write` method, which takes the list of `RegistryEntry` and transform them into a string. It is up to the writer to generate a string that's appropriate for whatever will consume it. The powershell script will then create an actual physical file at a specified location using the output as shown:
+
+```
+$content = $writer.Write($entries);
+		 
+$regFile = ($includeDir + ($file -replace ".dll", ".reg.iss"))
+$encoding = New-Object System.Text.UTF8Encoding $False
+[System.IO.File]::WriteAllLines($regFile, $content, $encoding)
+```
 
 ### `InnoSetupRegistryWriter` class
 
@@ -89,9 +121,18 @@ Example:
 Root: "HKCU64"; Subkey: "Software\Classes\CLSID\{{40F71F29-D63F-4481-8A7D-E04A4B054501}"; ValueType: string; ValueName: ""; ValueData: "Rubberduck.UnitTesting.PermissiveAssertClass"; Flags: uninsdeletekey; Check: IsWin64 and not InstallAllUsers
 ```
 
-Therefore, the `InnoSetupRegistryWriter will generate a line that conforms to the Inno Setup's registry command, taking in the appropriate parameterization. It also uses the `Bitness` information from the `RegistryEntry` to help it decide how it should write for both 64-bit and 32-bit hives and to include appropriate check to prevent writing keys where it's not needed. For example, it will include `IsWin64` to ensure that the registry entry will be only generated only when the installing machine is itself 64-bit when writing an entry to `HKCU64`. 
+Therefore, the `InnoSetupRegistryWriter` will generate a line that conforms to the Inno Setup's registry command, taking in the appropriate parameterization. It also uses the `Bitness` information from the `RegistryEntry` to help it decide how it should write for both 64-bit and 32-bit hives and to include appropriate check to prevent writing keys where it's not needed. For example, it will include `IsWin64` to ensure that the registry entry will be only generated only when the installing machine is itself 64-bit when writing an entry to `HKCU64`. 
 
-There need not be a one-one correspondence between the list of `RegistryEntry` to the output from the `InnoSetupRegistryWriter`. For some registry entries, there may be multiple lines written, mainly to handle all 64-bit, 32-bit and neutral variations. 
+There need not be a one-to-one correspondence between the list of `RegistryEntry` to the output from the `InnoSetupRegistryWriter`. For some registry entries, there may be multiple lines written, mainly to handle all 64-bit, 32-bit and neutral variations. As an illustration, here is a possible output from a single registry entry. Note the `Check` parameter at the end of the line.
+
+```
+Root: "HKCU64"; Subkey: "Software\Classes\CLSID\{{69E194DA-43F0-3B33-B105-9B8188A6F040}"; ValueType: string; ValueName: ""; ValueData: "Rubberduck.UnitTesting.AssertClass"; Flags: uninsdeletekey; Check: IsWin64 and not InstallAllUsers
+Root: "HKCU32"; Subkey: "Software\Classes\CLSID\{{69E194DA-43F0-3B33-B105-9B8188A6F040}"; ValueType: string; ValueName: ""; ValueData: "Rubberduck.UnitTesting.AssertClass"; Flags: uninsdeletekey; Check: IsWin64 and not InstallAllUsers
+Root: "HKCU"; Subkey: "Software\Classes\CLSID\{{69E194DA-43F0-3B33-B105-9B8188A6F040}"; ValueType: string; ValueName: ""; ValueData: "Rubberduck.UnitTesting.AssertClass"; Flags: uninsdeletekey; Check: not IsWin64 and not InstallAllUsers
+Root: "HKLM64"; Subkey: "Software\Classes\CLSID\{{69E194DA-43F0-3B33-B105-9B8188A6F040}"; ValueType: string; ValueName: ""; ValueData: "Rubberduck.UnitTesting.AssertClass"; Flags: uninsdeletekey; Check: IsWin64 and InstallAllUsers
+Root: "HKLM32"; Subkey: "Software\Classes\CLSID\{{69E194DA-43F0-3B33-B105-9B8188A6F040}"; ValueType: string; ValueName: ""; ValueData: "Rubberduck.UnitTesting.AssertClass"; Flags: uninsdeletekey; Check: IsWin64 and InstallAllUsers
+Root: "HKLM"; Subkey: "Software\Classes\CLSID\{{69E194DA-43F0-3B33-B105-9B8188A6F040}"; ValueType: string; ValueName: ""; ValueData: "Rubberduck.UnitTesting.AssertClass"; Flags: uninsdeletekey; Check: not IsWin64 and InstallAllUsers
+```
 
 ### `LocalDebugRegistryWriter` class
 
@@ -115,7 +156,7 @@ Thus, when the next time the developer builds the solution, the `BuildRegistryEn
 
 As the name implies, the writer is only executed only for a Debug build, which is why the `BuildRegistryEntry.ps1` takes the `$(Configuration)` macro as one of its parameters. 
 
-Note that at the time of writing, whenever a build runs and the powershell script has executed the deletion script, it will rename the script with a `imported_<UTC timestamp>` suffix. That provides the developer with a history of what was deleted from the registry. Currently, those files will not be deleted and must be manually deleted.
+Note that at the time of writing, whenever a build runs and the powershell script has executed the deletion script, it will rename the script with a `imported_yyyyMMddhhmmss` suffix with UTC timestamp. That provides the developer with a history of what was deleted from the registry. Currently, those files will not be deleted and must be manually deleted.
 
 ## `Licenses` folder & `PreInnoSetupConfiguration.ps1` script
 
