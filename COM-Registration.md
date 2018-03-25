@@ -314,7 +314,7 @@ Example:
 
 Like `CLSID` and `IID`, it is the unique identifier for enumeration. In this case, this corresponds to [`DeclarationType` enum](https://github.com/rubberduck-vba/Rubberduck/blob/next/Rubberduck.API/API/VBA/DeclarationType.cs#L7), which can have GUID attribute assigned.
 
-### **Details**
+### **Version**
 
 Generic form:
 ```
