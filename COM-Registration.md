@@ -295,3 +295,44 @@ Example:
 ```
 
 Most of COM component can have a `HelpFile` and `HelpContextId`. Presumably in the case where the `HelpFile` isn't an absolute path, the registry entry can be used to locate the directory that should contain the help file. We currently don't have a help file, so this is largely moot until we actually create some...
+
+## **Record Branch**
+
+`Records` lists all enumerations that may be defined in a DLL. Those enumerations can be given a `Guid` attribute, just like a `class` and an `interface` and is presumably used by Visual Basic or other consumers to map the enumeration value to the literal value as part of compilation. 
+
+### **Enum GUID**
+
+Generic form:
+```
+...\Record\{<GUID>}
+```
+
+Example:
+```
+...\Record\{3E077C17-5678-3605-8449-FEABE42C9725}
+```
+
+Like `CLSID` and `IID`, it is the unique identifier for enumeration. In this case, this corresponds to [`DeclarationType` enum](https://github.com/rubberduck-vba/Rubberduck/blob/next/Rubberduck.API/API/VBA/DeclarationType.cs#L7), which can have GUID attribute assigned.
+
+### **Details**
+
+Generic form:
+```
+...\Record\{<Enum GUID>}\<Version>
+"Class"="<Fully qualified class name>"
+"Assembly"="<Assembly name>, Version=<Assembly version>, Culture=<Assembly culture>, PublicKeyToken=<Assembly public key>"
+"RuntimeVersion"="<CLR Runtime>"
+"CodeBase"="<Path to the DLL containing the enumerations>"
+```
+Example:
+```
+...\Record\{3E077C17-5678-3605-8449-FEABE42C9725}\2.1.6642.37961
+"Class"="Rubberduck.API.VBA.DeclarationType"
+"Assembly"="Rubberduck, Version=2.1.6642.37961, Culture=neutral, PublicKeyToken=null"
+"RuntimeVersion"="v4.0.30319"
+"CodeBase"="C:\GitHub\Rubberduck\Rubberduck.Deployment\bin\Debug\Rubberduck.dll"
+```
+
+`Record` allows for multiple versions of the same enumeration GUID, though it is expected that there'll be only one in use and it would be mapped to the currently loaded version anyway. Curiously, it uses the full version as the assembly version and not major/minor as type library does.
+
+The data is very similar to what we saw with `CLSID`'s `InprocServer32` key, providing enough information on where to locate the assembly and be able to load it. Note that it even uses the same key `Class` which is misleading, since it's certainly not referring to a class but an enumeration. 
