@@ -7,15 +7,15 @@ A recommended reading on what composes a minimum COM registration and additional
 # **Branches of registry used for COM registration**
 So the takeaway is that we must have the following entries in those sub-branches of the `Software\Classes` tree. 
 
-`CLSID` = Describes the class ID of a component. This contains all the key data required to activate the component, including the DLL it's located in among other things.
+[`CLSID`](https://github.com/rubberduck-vba/Rubberduck/wiki/COM-Registration#clsid-branch) = Describes the class ID of a component. This contains all the key data required to activate the component, including the DLL it's located in among other things.
 
-`Interface` = Describes the interface that a COM component implements. This seems to be opaque but because we are using .NET COM interop, it actually refers to an universal marshaler, which is why we see same GUID `{00020424-0000-0000-C000-000000000046}` as its `ProxyStubClsId32`. The COM interop then knows what to do with it and associate with the correct COM class behinds the scene.
+[`Interface`](https://github.com/rubberduck-vba/Rubberduck/wiki/COM-Registration#interface-branch) = Describes the interface that a COM component implements. This seems to be opaque but because we are using .NET COM interop, it actually refers to an universal marshaler, which is why we see same GUID `{00020424-0000-0000-C000-000000000046}` as its `ProxyStubClsId32`. The COM interop then knows what to do with it and associate with the correct COM class behinds the scene.
 
-`TypeLib` = Describes the type library that a COM component may be with. Note that simply having a registry entry pointing to the TLB file is not sufficient. All the COM components' `CLSID` and `Interface` must in turn contain a `TypeLib` that refers back to this key.
+[`TypeLib`](https://github.com/rubberduck-vba/Rubberduck/wiki/COM-Registration#typelib-branch) = Describes the type library that a COM component may be with. Note that simply having a registry entry pointing to the TLB file is not sufficient. All the COM components' `CLSID` and `Interface` must in turn contain a `TypeLib` that refers back to this key.
 
-`Record` = This subtree is not documented (or at least I could not find an official documentation) but it seems to enumerate all enumerations that are COM-visible. All enumerations have their own GUID, and therefore is used to help find the constant members of the enumeration and this key enables the clients such as Visual Basic to locate the enumeration in the given DLL.
+[`Record`](https://github.com/rubberduck-vba/Rubberduck/wiki/COM-Registration#record-branch) = This subtree is not documented (or at least I could not find an official documentation) but it seems to enumerate all enumerations that are COM-visible. All enumerations have their own GUID, and therefore is used to help find the constant members of the enumeration and this key enables the clients such as Visual Basic to locate the enumeration in the given DLL.
 
-`<ProgId>` = Provides a registry lookup of CLSID. For example, a registry entry with `Rubberduck.AssertClass` will have a subkey `CLSID` with the same GUID as found within the `CLSID` node. That enables the client such as VBA to locate the actual CLSID with human-friendly name from calls such as `CreateObject("Rubberduck.AssertClass")`. This is not required for the COM component to function, but we like being friendly to our users, so we include ProgIds.
+[`<ProgId>`]() = Provides a registry lookup of CLSID. For example, a registry entry with `Rubberduck.AssertClass` will have a subkey `CLSID` with the same GUID as found within the `CLSID` node. That enables the client such as VBA to locate the actual CLSID with human-friendly name from calls such as `CreateObject("Rubberduck.AssertClass")`. This is not required for the COM component to function, but we like being friendly to our users, so we include ProgIds.
 
 ### **HKCU and HKLM**
 
@@ -337,7 +337,7 @@ Example:
 
 The data is very similar to what we saw with `CLSID`'s `InprocServer32` key, providing enough information on where to locate the assembly and be able to load it. Note that it even uses the same key `Class` which is misleading, since it's certainly not referring to a class but an enumeration. 
 
-## **<ProgId> Entries**
+## **ProgId Entries**
 
 Directly in the `Software\Classes`, we can create registry entry enumerating the `ProgId` entries. Those are used by various calls such as `CreateObject` to locate the `CLSID` using a human friendly string.
 
