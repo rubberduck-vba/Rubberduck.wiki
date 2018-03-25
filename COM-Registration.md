@@ -337,7 +337,7 @@ Example:
 
 The data is very similar to what we saw with `CLSID`'s `InprocServer32` key, providing enough information on where to locate the assembly and be able to load it. Note that it even uses the same key `Class` which is misleading, since it's certainly not referring to a class but an enumeration. 
 
-## **ProgId Entries**
+## **ProgId Branch**
 
 Directly in the `Software\Classes`, we can create registry entry enumerating the `ProgId` entries. Those are used by various calls such as `CreateObject` to locate the `CLSID` using a human friendly string.
 
