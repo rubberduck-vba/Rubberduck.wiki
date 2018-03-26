@@ -23,12 +23,15 @@ Both hive has their `Software\Classes`. Therefore the same set of registry entri
 
 However, most of COM lookups may be actually done via `HKCR`, which is basically a merge of `HKLM\Software\Classes` and `HKCU\Software\Classes`, with the entries in `HKCU` taking precedence. That implies that if there is a COM registration in both place with differing contents, the entries in `HKCU` will effectively trump those in `HKLM`. 
 
-### **32/64 bits and registry virtualization**
+### **32/64 bits and registry redirection**
 
-Because we need to support both 32-bit and 64-bit VBA hosts, we need to ensure the same registry entries are written to appropriate places. Because all registry entries end up in `Software\Classes`, on a 64-bit host, we need to write to `Software\Classes\Wow6432Node` to make it accessible to the 32-bit host. 
+Because we need to support both 32-bit and 64-bit VBA hosts, we need to ensure the appropriate registry entries are written to appropriate places. Because all registry entries end up in `Software\Classes`, on a 64-bit host, we need to write to `Software\Classes\Wow6432Node` to make it accessible to the 32-bit host. 
 
-A notable item between the 32-bit registry entries and 64-bit entries should be only in the `TypeLib` because they must point to a specific TLB file. With the Rubberduck project, we build for `Any CPU`, so we do not need to build both 32-bit and 64-bit versions of the DLL files we generate. However, we *must* generate both 32-bit TLB file and 64-bit TLB file. For that reason, the `TypeLib` entries in each must point to the correct TLB. The entry will have a separate `win32` and `win64` key which should map to the path of the appropriate TLB file.
+Note that redirection only applies to some branches of the registry. In this case, we only need to handle redirection for `CLSID` and `Interface` subbranches. The `TypeLib` subbranch is effectively a symbolic link and Microsoft recommends against writing to both 64-bit and 32-bit redirected keys for the `TypeLib`. There is no redirection for the `Record` subbranch. Therefore, both `TypeLib` and `Record` can be written to only `HKLM` or `HKCU` without any regards to the bitness of the installing machine.
 
+Reference on registry redirection:
+ - [Registry Redirector](https://msdn.microsoft.com/en-us/library/windows/desktop/aa384232(v=vs.85).aspx)
+ - [Registry Keys Affected by WOW64](https://msdn.microsoft.com/en-us/library/windows/desktop/aa384253(v=vs.85).aspx)
 # **Sample Registry Entries**
 
 ## **CLSID Branch**
