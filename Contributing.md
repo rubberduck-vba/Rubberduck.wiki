@@ -4,7 +4,13 @@ Thank you for forking our project! Before you can submit a pull request, there a
 
 ### Building
 
-First step is to get a `rubberduck.dll` build. To do this, you must be running Visual Studio as administrator.
+The first step is to configure the powershell execution policy as the build relies on powershell scripts as part of its build. Launch powershell as an administrator and run the following command:
+
+> Set-ExecutionPolicy RemoteSigned
+
+**NOTE**: There is a separate execution policy for 64-bit Powershell and 32-bit Powershell. You must match with the bitness of the `devenv.exe` which may be 32-bit and therefore set the execution policy in the 32-bit PowerShell.
+
+The next step is to get a `rubberduck.dll` build. To do this, you must be running Visual Studio as administrator.
 
 **If you have a release version installed, you need to uninstall it first.** The installer registers COM components against the release build, in the install folder. You'll manually re-register these COM components in a minute, but first you need a build.
 
