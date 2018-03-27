@@ -36,42 +36,9 @@ To prevent this, tweak the debugger settings:
 
 ### Registering the COM types
 
-Building Rubberduck generates a `Rubberduck.tlb` type library, which exposes COM types such as the `AssertClass` that client VBA code needs to reference and use to enable the unit testing feature; it also needs to register its dockable toolwindows and other COM types in the Windows Registry.
+Building the Rubberduck solution should normally perform a registration of the COM types automatically for you. Refer to [Build Process](https://github.com/rubberduck-vba/Rubberduck/wiki/Build-process) for full details.
 
-The installer does this by running `regasm.exe` with administrative rights, against the release build, in the install folder: you're going to do exactly that, but against your dev/debug build, in your build folder.
-
- - If your **VBE host application** is 32-bit, you need to register the assembly using the **32-bit** framework.
-
- - If your **VBE host application** is 64-bit, you need to register the assembly using the **64-bit** framework.
-
-**The bitness of your OS is irrelevant**.
-
-Bring up an administrative command prompt (`cmd.exe`), and execute one of the following commands:
-
-> 32-bit host:
->
->     c:\windows\microsoft.net\framework\v4.0.30319\regasm.exe "(path to project \bin folder)\rubberduck.dll" /codebase /tlb
-
-<!-- -->
-
-> 64-bit host:
->
->     c:\windows\microsoft.net\framework64\v4.0.30319\regasm.exe "(path to project \bin folder)\rubberduck.dll" /codebase /tlb
-
-You should see these output messages:
-
-> Microsoft .NET Framework Assembly Registration Utility version 4.6.1038.0
-> for Microsoft .NET Framework version 4.6.1038.0  Copyright (C) Microsoft Corporation. All rights reserved. 
-> 
-> RegAsm : warning RA0000 : Registering an unsigned assembly with
-> /codebase can cause your assembly to interfere with other applications
-> that may be installed on the same computer. The /codebase switch is
-> intended to be used only with signed assemblies. Please give your
-> assembly a strong name and re-register it.
->
-> **Types registered successfully**
-
----
+Note: for historical information you can [read about registering with `regasm.exe`](https://github.com/rubberduck-vba/Rubberduck/wiki/Using-regasm.exe-to-register-COM-types-(Outdated)). It is **STRONGLY** recommended that you do **NOT** use this with the current build process however.
 
 ### Registering the add-in
 
