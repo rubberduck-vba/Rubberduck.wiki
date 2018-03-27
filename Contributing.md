@@ -21,12 +21,14 @@ Building Rubberduck should automatically install the following Nuget packages (w
  - Antlr4.Runtime.4.6.4
  - Castle.Core.4.1.1
  - Castle.Windsor.4.0.0
+ - EasyHook.2.7.6578.1
  - Moq.4.2.1507.118
  - NLog.4.4.12
  - NLog.Schema.4.4.12
  - NUnit.3.9.0
- - NUnit3TestAdapter.3.9.0- EasyHook.2.7.6578.1
+ - NUnit3TestAdapter.3.9.0
  - System.ValueTuple.4.4.0
+ - WiX.Toolset 3.9.1208
 
 Once you've built the solution, make sure the `Rubberduck` project is the solution's startup project, and that it's configured to launch your favorite VBE host on startup, so that Visual Studio automatically attaches its debugger to the process when you hit F5 to launch the solution:
 
