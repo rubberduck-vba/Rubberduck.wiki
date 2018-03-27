@@ -4,19 +4,19 @@ Thank you for forking our project! Before you can submit a pull request, there a
 
 ### Building
 
-Because we have custom build system and some dependencies, there are some setup steps necessary.
+Because we have custom build system and some dependencies, there are some setup steps necessary. When building, you should launch the Visual Studio as an administrator.
 
-The first step is to configure the powershell execution policy as the build relies on powershell scripts as part of its build. Launch powershell as an administrator and run the following command:
+The first step is to configure the powershell execution policy as the build relies on powershell scripts as part of its build. The easiest way to do this is to use Visual Studio's `Package Manage Console`, which is normally visible on the bottom or can be opened via `Tools` -> `Nuget Package Manager` -> `Package Manage Console`. This opens a powershell console in Visual Studio, matching the bitness. Run the command:
 
 > Set-ExecutionPolicy RemoteSigned
 
-**NOTE**: There is a separate execution policy for 64-bit Powershell and 32-bit Powershell. You must match with the bitness of the `devenv.exe` which may be 32-bit and therefore set the execution policy in the 32-bit PowerShell.
+**NOTE**: There is a separate execution policy for 64-bit Powershell and 32-bit Powershell. You must match with the bitness of the `devenv.exe` which may be 32-bit and therefore set the execution policy in the 32-bit PowerShell. To avoid needing to guess which bitness, use Package Manager Console as suggested above.
 
-The next step is to get a `rubberduck.dll` build. You should launch the Visual Studio as an administrator.
+The next step is to get a `rubberduck.dll` build.
 
 **If you have a release version installed, you need to uninstall it first.** The installer registers COM components against the release build, in the install folder. You'll manually re-register these COM components in a minute, but first you need a build.
 
-Building Rubberduck should automatically install the following Nuget packages (which may be changed as codebase develop):
+Building Rubberduck solution should automatically install the following Nuget packages (which may be changed as codebase develop):
 
  - Antlr4.4.6.4
  - Antlr4.CodeGenerator.4.6.4
@@ -31,7 +31,7 @@ Building Rubberduck should automatically install the following Nuget packages (w
  - NUnit3TestAdapter.3.9.0
  - System.ValueTuple.4.4.0
 
-Once you've built the solution, make sure the `Rubberduck` project is the solution's startup project, and that it's configured to launch your favorite VBE host on startup, so that Visual Studio automatically attaches its debugger to the process when you hit F5 to launch the solution:
+Once you've built the solution, make sure the `Rubberduck.Main` project is the solution's startup project, and that it's configured to launch your favorite VBE host on startup, so that Visual Studio automatically attaches its debugger to the process when you hit F5 to launch the solution:
 
 ![Project Properties / Debug / Start Action](http://i.stack.imgur.com/4fi6L.png)
 
