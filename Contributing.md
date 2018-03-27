@@ -12,15 +12,7 @@ The first step is to configure the powershell execution policy as the build reli
 
 **NOTE**: There is a separate execution policy for 64-bit Powershell and 32-bit Powershell. You must match with the bitness of the `devenv.exe` which may be 32-bit and therefore set the execution policy in the 32-bit PowerShell.
 
-You should then launch the Visual Studio as an administrator.
-
-Second step is to ensure you are on Visual Studio 2017 15.5.4 or later. If you are not, please update to at least that version or newer.
-
-Then, you need to install Visual Studio Extensions. You can use `Tools` -> `Extensions and Updates`. Go to `Online` pane and locate `Wix Toolset Visual Studio 2017 Extension` and install. A restart of Visual Studio may be required. 
-
-Once the Visual Studio is restarted, verify that you are able to load the `Rubberduck.Deployment.Wix` and if necessary, right-click it and choose `Reload project` to ensure that it is loaded into the solution. Once it is loaded, you should be able to proceed onwards.
-
-The next step is to get a `rubberduck.dll` build.
+The next step is to get a `rubberduck.dll` build. You should launch the Visual Studio as an administrator.
 
 **If you have a release version installed, you need to uninstall it first.** The installer registers COM components against the release build, in the install folder. You'll manually re-register these COM components in a minute, but first you need a build.
 
@@ -38,7 +30,6 @@ Building Rubberduck should automatically install the following Nuget packages (w
  - NUnit.3.9.0
  - NUnit3TestAdapter.3.9.0
  - System.ValueTuple.4.4.0
- - WiX.Toolset 3.9.1208
 
 Once you've built the solution, make sure the `Rubberduck` project is the solution's startup project, and that it's configured to launch your favorite VBE host on startup, so that Visual Studio automatically attaches its debugger to the process when you hit F5 to launch the solution:
 
@@ -83,12 +74,6 @@ Define the following values under the `Rubberduck.Extension` key:
  - `LoadBehavior` (DWORD): 3
 
 ![Rubberduck.Extension 64-bit registry key values](http://i.stack.imgur.com/zz8Sx.png)
-
-## Troubleshooting
-
-`Rubberduck.Deployment.Wix` doesn't load or has `(incompatible)`
-
-This usually indicates that the Visual Studio extensions for WiX is not install. Obtain the Visual Studio extension for WiX which can be done either via the `Tools` -> `Extensions and Updates` and searching `Online` for `WiX Toolset Visual Studio 2017 Extension`, or [obtaining it directly from Wix](http://wixtoolset.org/releases/). Note: you do not need the full toolset; only the extension is sufficient.
 
 ---
 
