@@ -4,13 +4,23 @@ Thank you for forking our project! Before you can submit a pull request, there a
 
 ### Building
 
+Because we have custom build system and some dependencies, there are some setup steps necessary.
+
 The first step is to configure the powershell execution policy as the build relies on powershell scripts as part of its build. Launch powershell as an administrator and run the following command:
 
 > Set-ExecutionPolicy RemoteSigned
 
 **NOTE**: There is a separate execution policy for 64-bit Powershell and 32-bit Powershell. You must match with the bitness of the `devenv.exe` which may be 32-bit and therefore set the execution policy in the 32-bit PowerShell.
 
-The next step is to get a `rubberduck.dll` build. To do this, you must be running Visual Studio as administrator.
+You should then launch the Visual Studio as an administrator.
+
+Second step is to ensure you are on Visual Studio 2017 15.5.4 or later. If you are not, please update to at least that version or newer.
+
+Then, you need to install Visual Studio Extensions. You can use `Tools` -> `Extensions and Updates`. Go to `Online` pane and locate `Wix Toolset Visual Studio 2017 Extension` and install. A restart of Visual Studio may be required. 
+
+Once the Visual Studio is restarted, verify that you are able to load the `Rubberduck.Deployment.Wix` and if necessary, right-click it and choose `Reload project` to ensure that it is loaded into the solution. Once it is loaded, you should be able to proceed onwards.
+
+The next step is to get a `rubberduck.dll` build.
 
 **If you have a release version installed, you need to uninstall it first.** The installer registers COM components against the release build, in the install folder. You'll manually re-register these COM components in a minute, but first you need a build.
 
