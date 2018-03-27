@@ -84,6 +84,12 @@ Define the following values under the `Rubberduck.Extension` key:
 
 ![Rubberduck.Extension 64-bit registry key values](http://i.stack.imgur.com/zz8Sx.png)
 
+## Troubleshooting
+
+`Rubberduck.Deployment.Wix` doesn't load or has `(incompatible)`
+
+This usually indicates that the Visual Studio extensions for WiX is not install. Obtain the Visual Studio extension for WiX which can be done either via the `Tools` -> `Extensions and Updates` and searching `Online` for `WiX Toolset Visual Studio 2017 Extension`, or [obtaining it directly from Wix](http://wixtoolset.org/releases/). Note: you do not need the full toolset; only the extension is sufficient.
+
 ---
 
 Not sure where or how to start? See [Architecture Overview](https://github.com/rubberduck-vba/Rubberduck/wiki/Architecture-Overview).
