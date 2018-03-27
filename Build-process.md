@@ -12,7 +12,8 @@ The workflow will run for every build the developer or AppVeyor performs, as it 
  - Execute WiX's `heat.exe` tool to generate XML fils for the DLL and its 32-bit TLB. 
  - Invoke the builder to parse the XML files generated in the previous step
  - The builder will create a list of all registry entries based on the XML data and provide to the script
- - The script will then invoke the writer to actually generate a file with the registry commands.
+ - The script will then invoke the writer to generate file content as a string with the registry commands
+ - The script will then write the returned string as a file to the specified location
 
 ### `Rubberduck.Deployment.Wix` Project
 
@@ -95,7 +96,9 @@ It is then the writer's responsibility to convert those placeholders into an app
 
 ## `IRegistryWriter` interface
 
-Once the script has gotten the list of `RegistryEntry`, it will invoke a writer which must implement the interface. At the time of writing, there are two implementations -- `InnoSetupRegistryWriter` and `LocalDebugRegistryWriter` classes. 
+Once the script has gotten the list of `RegistryEntry`, it will invoke a writer which must implement the interface. At the time of writing, there are two implementations:
+ - `InnoSetupRegistryWriter`
+ - `LocalDebugRegistryWriter`
 
 The only method implemented is `Write` method, which takes the list of `RegistryEntry` and transform them into a string. It is up to the writer to generate a string that's appropriate for whatever will consume it. The powershell script will then create an actual physical file at a specified location using the output as shown:
 
