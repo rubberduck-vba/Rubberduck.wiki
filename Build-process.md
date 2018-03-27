@@ -15,9 +15,9 @@ The workflow will run for every build the developer or AppVeyor performs, as it 
  - The script will then invoke the writer to generate file content as a string with the registry commands
  - The script will then write the returned string as a file to the specified location
 
-### `Rubberduck.Deployment.Wix` Project
+### Wix Toolset
 
-The project is never directly used by the solution and does not actually contain any code used in either debug or release build. Its sole purpose is to enable the use of nuget package for WiX toolset, where we get the `heat.exe` from. The nuget package will not be installed without a WiX project, and while it might be possible to bypass the excessively stringent requirement, it was decided that it was best to comply with the requirement to ensure that AppVeyor will always succeed in building and be able to use the WiX's tools.
+The project contains the WiX toolset binaries within the folder `WixToolset. This is where the `heat.exe` is located and will be referenced in the script. Should an update to WiX toolset binaries be needed, simply download the binaries from WiX's github and replace the contents of the folder.
 
 ### Why not just do the whole thing in WiX?
 
