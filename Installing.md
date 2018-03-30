@@ -14,22 +14,24 @@ Rubberduck is "officially" supported in the following VBE hosts:
 
  - Microsoft Office 2007 or higher
 
-The add-in has been reported to work in a number of other non-Office hosts, however the unit testing feature will only work in the following supported applications:
+The add-in has been reported to work in a number of other non-Office hosts and we try to not restrict the add-in to any particular host. That said, we regularly test and develop against one of those host application:
 
  - Microsoft Office Excel
  - Microsoft Office Access
  - Microsoft Office Word
  - Microsoft Office PowerPoint
 
-Future versions may extend support to other host applications.
+For that reason, we can't guarantee 100% compatibility with all hosts. If you do find an issue, by all means, please [share on GitHub](https://github.com/rubberduck-vba/Rubberduck/issues)!
 
 ---
 
 ## Installing for non-admin users
 
-The Rubberduck installer **requires** administrative privileges, notably to register the COM types that enable the unit testing feature. Because VBE add-ins need to be registered under the HKCU registry hive, the installer will create the `Addins` key for the admin user that is running the installer.
+The Rubberduck installer does not require administrative privileges to install if you use the per user mode. ADministrative privileges is only required if you want to install for all users on the same machine, notably to register the COM types that enable the unit testing feature. Because VBE add-ins need to be registered under the HKCU registry hive, the installer will create the `Addins` key for the admin user that is running the installer.
 
-To register the add-in for a non-admin user, you need to run the following PowerShell commands:
+When running the installer for per-user mode, the installer will register the add-in for you. However, it cannot register for other users on the machine. Therefore, to register the add-in for a non-admin user who didn't install the Rubberduck but can access it on the same machine, the user needs to run `Register VBE Add-in` under the start menu to enable the user of Rubberduck for their profile. 
+
+If you want to create a login script and use it as a company-wide policy, the following PowerShell commands may be helpful in doing the equivalent:
 
     Set-ExecutionPolicy -ExecutionPolicy RemoteSigned
     New-Item -Path 'HKCU:\Software\Microsoft\VBA\VBE\6.0\AddIns\Rubberduck.Extension' -Force
@@ -52,7 +54,7 @@ There's the odd chance that, despite following all of the above steps, you bring
 
 It seems *sometimes*, the installer fails to correctly register Rubberduck's COM types, for a reason that remains to be found.
 
-There's an easy fix though:
+There's an easy fix though. **NOTE:** This requires *admin privilege* because it will write to the HKLM hive:
 
 **Note: the bitness of your OS is irrelevant**.
 
