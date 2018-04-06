@@ -27,6 +27,8 @@ For that reason, we can't guarantee 100% compatibility with all hosts. If you do
 
 ## Installing for non-admin users
 
+NOTE: Not all VBA hosts may support per-user installation. This has been tested on most VBA hosts but there are at least one known case where this doesn't work and requires an admin install (Sage in this case). However, Office hosts should work.
+
 The Rubberduck installer does not require administrative privileges to install if you use the per user mode. ADministrative privileges is only required if you want to install for all users on the same machine, notably to register the COM types that enable the unit testing feature. Because VBE add-ins need to be registered under the HKCU registry hive, the installer will create the `Addins` key for the admin user that is running the installer.
 
 When running the installer for per-user mode, the installer will register the add-in for you. However, it cannot register for other users on the machine. Therefore, to register the add-in for a non-admin user who didn't install the Rubberduck but can access it on the same machine, the user needs to run `Register VBE Add-in` under the start menu to enable the user of Rubberduck for their profile. 
