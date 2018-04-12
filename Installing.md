@@ -46,6 +46,8 @@ If you want to create a login script and use it as a company-wide policy, the fo
     New-ItemProperty -Path 'HKCU:\Software\Microsoft\VBA\VBE\6.0\AddIns64\Rubberduck.Extension' -Name FriendlyName -PropertyType String -Value 'Rubberduck'
     New-ItemProperty -Path 'HKCU:\Software\Microsoft\VBA\VBE\6.0\AddIns64\Rubberduck.Extension' -Name LoadBehavior -PropertyType DWord -Value 3
 
+This is now included in the release as a shortcut in the start menu folder or at `C:\ProgramData\Rubberduck\Rubberduck.RegisterAddIn.bat`
+
 ---
 
 ### Troubleshooting: Rubberduck Add-In could not be loaded
