@@ -26,6 +26,6 @@ How to install the latest release build, and information about system requiremen
 - [**Code Explorer**](https://github.com/rubberduck-vba/Rubberduck/wiki/Code-Explorer): a pimped-up *Project Explorer*.
 - [**Code Inspections Wiki**](https://github.com/rubberduck-vba/Rubberduck/wiki/Code-Inspections): describes how we intended these inspections to work.
 
-**Meta**
+**To Do**
 
 - [**Tag Wiki**](https://github.com/rubberduck-vba/Rubberduck/wiki/Tag-Wiki): Everything you ever wanted to know about the tags/labels we use in this repository.
