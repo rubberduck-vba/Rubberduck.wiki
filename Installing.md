@@ -97,51 +97,55 @@ By running this command `.\Search-Registry.ps1 -StartKey HKLM:\SOFTWARE -Pattern
 
 The following output shows a Powershell script example displaying entries found in the registry. At times, will display a red message that certain entries are not permitted, this is a normal operation as we cover all aspects to verify settings.
 
-`ComputerName Key                                                                              Value    Data                                                                                    `
-`------------ ---                                                                              -----    ----                                                                                    `
-`MY-PC        HKLM\SOFTWARE\Classes\Record\{0322CB26-883A-31C7-950A-BC7E34F31195}\2.0.0.38498  Class    Rubberduck.API.DeclarationType                                                          `
-`MY-PC        HKLM\SOFTWARE\Classes\Record\{0322CB26-883A-31C7-950A-BC7E34F31195}\2.0.0.38498  Assembly Rubberduck, Version=2.0.0.38498, Culture=neutral, PublicKeyToken=null                   `
-`MY-PC        HKLM\SOFTWARE\Classes\Record\{0322CB26-883A-31C7-950A-BC7E34F31195}\2.0.0.38498  CodeBase file:///C:/Users/Peter/Dropbox/Doing/Github/Rubberduck/RetailCoder.VBE/bin/Debug/Rubb...`
-`...                                        `
-`MY-PC        HKLM\SOFTWARE\Classes\Rubberduck.AssertClass                                              Rubberduck.UnitTesting.AssertClass                                                      `
-`MY-PC        HKLM\SOFTWARE\Classes\Rubberduck.Credentials                                              Rubberduck.SourceControl.Interop.Credentials                                            `
-`MY-PC        HKLM\SOFTWARE\Classes\Rubberduck.Extension                                                Rubberduck._Extension                                                                   `
-`MY-PC        HKLM\SOFTWARE\Classes\Rubberduck.FakesProvider                                            Rubberduck.UnitTesting.FakesProvider                                                    `
-`MY-PC        HKLM\SOFTWARE\Classes\Rubberduck.ParserState                                              Rubberduck.API.VBA.ParserState                                                          `
-`MY-PC        HKLM\SOFTWARE\Classes\Rubberduck.PermissiveAssertClass                                    Rubberduck.UnitTesting.PermissiveAssertClass                                            `
-`MY-PC        HKLM\SOFTWARE\Classes\Rubberduck.Repository                                               Rubberduck.SourceControl.Repository                                                     `
-`MY-PC        HKLM\SOFTWARE\Classes\Rubberduck.SourceControlClassFactory                                Rubberduck.SourceControl.Interop.SourceControlClassFactory                              `
-`MY-PC        HKLM\SOFTWARE\Classes\Rubberduck.UI.DockableWindowHost                                    Rubberduck.UI._DockableWindowHost                                                       `
-`MY-PC        HKLM\SOFTWARE\Classes\TypeLib\{41382441-E6FC-473B-91EB-CDD2A515AC8D}\1.0                  Rubberduck Source Control 1.0                                                           `
-`MY-PC        HKLM\SOFTWARE\Classes\TypeLib\{41382441-E6FC-473B-91EB-CDD2A515AC8D}\1.0\0\win32          C:\Users\Peter\Source\Repos\Test1696\Rubberduck.SourceControl\bin\Debug\Rubberduck.So...`
-`MY-PC        HKLM\SOFTWARE\Classes\TypeLib\{41382441-E6FC-473B-91EB-CDD2A515AC8D}\1.0\HELPDIR          C:\Users\Peter\Dropbox\Doing\Github\Rubberduck\Rubberduck.SourceControl\bin\Debug       `
-`MY-PC        HKLM\SOFTWARE\Classes\TypeLib\{41382441-E6FC-473B-91EB-CDD2A515AC8D}\2.0                  Rubberduck Source Control 2.0                                                           `
-`MY-PC        HKLM\SOFTWARE\Classes\TypeLib\{41382441-E6FC-473B-91EB-CDD2A515AC8D}\2.0\0\win32          C:\Users\Peter\Source\Repos\Rubberduck\Rubberduck.SourceControl\bin\Debug\Rubberduck....`
-`MY-PC        HKLM\SOFTWARE\Classes\TypeLib\{41382441-E6FC-473B-91EB-CDD2A515AC8D}\2.0\HELPDIR          C:\Users\Peter\Source\Repos\Rubberduck\Rubberduck.SourceControl\bin\Debug               `
-`MY-PC        HKLM\SOFTWARE\Classes\TypeLib\{E07C841C-14B4-4890-83E9-8C80B06DD59D}\2.0                  Rubberduck                                                                              `
-`MY-PC        HKLM\SOFTWARE\Classes\TypeLib\{E07C841C-14B4-4890-83E9-8C80B06DD59D}\2.0\0\win32          C:\Users\Peter\Source\Repos\RD5fc0039\RetailCoder.VBE\bin\Debug\Rubberduck.tlb          `
-`MY-PC        HKLM\SOFTWARE\Classes\WOW6432Node\CLSID\{28754D11-10CC-45FD-9F6A-525A65412B7A}            Rubberduck.API.VBA.ParserState                                                          `
-`MY-PC        HKLM\SOFTWARE\Classes\WOW6432Node\CLSID\{28754D11-10CC-45FD-9F6A-525A65412B7A... Class    Rubberduck.API.ParserState                                                              `
-`MY-PC        HKLM\SOFTWARE\Classes\WOW6432Node\CLSID\{28754D11-10CC-45FD-9F6A-525A65412B7A... Assembly Rubberduck, Version=2.0.0.24758, Culture=neutral, PublicKeyToken=null                   `
-`...`
-`search-registrykey : Exception calling "OpenSubKey" with "2" argument(s): "Requested registry access is not allowed." - HKLM\SOFTWARE\Microsoft\AllUserInstallAgent`
-`At C:\Users\Peter\Source\Repos\RDUtility\Search-Registry.ps1:184 char:9`
-`+         search-registrykey $computerName $rootKey $subkeyPath $matchC ...`
-`+         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~`
-    `+ CategoryInfo          : NotSpecified: (:) [Write-Error], WriteErrorException`
-    `+ FullyQualifiedErrorId : Microsoft.PowerShell.Commands.WriteErrorException,search-registrykey`
-`...`
-`MY-PC        HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\{979AFF96-DD9E-4FC2-... Inno ... C:\ProgramData\Rubberduck                                                               `
-`MY-PC        HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\{979AFF96-DD9E-4FC2-... Insta... C:\ProgramData\Rubberduck\                                                              `
-`MY-PC        HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\{979AFF96-DD9E-4FC2-... Inno ... Rubberduck                                                                              `
-`MY-PC        HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\{979AFF96-DD9E-4FC2-... Displ... Rubberduck version 2.1.2.2693                                                           `
-`MY-PC        HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\{979AFF96-DD9E-4FC2-... Unins... "C:\ProgramData\Rubberduck\unins000.exe"                                                `
-`MY-PC        HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\{979AFF96-DD9E-4FC2-... Quiet... "C:\ProgramData\Rubberduck\unins000.exe" /SILENT                                        `
-`MY-PC        HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\{979AFF96-DD9E-4FC2-... Publi... Rubberduck                                                                              `
-`MY-PC        HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\{979AFF96-DD9E-4FC2-... URLIn... http://rubberduckvba.com                                                                `
-`MY-PC        HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\{979AFF96-DD9E-4FC2-... HelpLink http://rubberduckvba.com                                                                `
-`MY-PC        HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\{979AFF96-DD9E-4FC2-... URLUp... http://rubberduckvba.com`
-`
-
-
-
+> ComputerName Key                                                                              Value    Data                                                                                    
+> ------------ ---                                                                              -----    ----                                                                                    
+> MY-PC        HKLM\SOFTWARE\Classes\Record\{0322CB26-883A-31C7-950A-BC7E34F31195}\2.0.0.38498  Class    Rubberduck.API.DeclarationType                                                          
+> MY-PC        HKLM\SOFTWARE\Classes\Record\{0322CB26-883A-31C7-950A-BC7E34F31195}\2.0.0.38498  Assembly Rubberduck, Version=2.0.0.38498, Culture=neutral, PublicKeyToken=null                   
+> MY-PC        HKLM\SOFTWARE\Classes\Record\{0322CB26-883A-31C7-950A-BC7E34F31195}\2.0.0.38498  CodeBase file:///C:/Users/Peter/Dropbox/Doing/Github/Rubberduck/RetailCoder.VBE/bin/Debug/Rubb...                              
+> MY-PC        HKLM\SOFTWARE\Classes\Record\{F7B1C678-2328-3F28-8686-224E71C23C8A}\2.1.2.2693   Class    Rubberduck.API.VBA.Accessibility                                                        
+> MY-PC        HKLM\SOFTWARE\Classes\Record\{F7B1C678-2328-3F28-8686-224E71C23C8A}\2.1.2.2693   Assembly Rubberduck, Version=2.1.2.2693, Culture=neutral, PublicKeyToken=null                    
+> MY-PC        HKLM\SOFTWARE\Classes\Record\{F7B1C678-2328-3F28-8686-224E71C23C8A}\2.1.2.2693   CodeBase file:///C:/ProgramData/Rubberduck/Rubberduck.DLL 
+> MY-PC        HKLM\SOFTWARE\Classes\Rubberduck.AssertClass                                              Rubberduck.UnitTesting.AssertClass                                                      
+> MY-PC        HKLM\SOFTWARE\Classes\Rubberduck.Credentials                                              Rubberduck.SourceControl.Interop.Credentials                                            
+> MY-PC        HKLM\SOFTWARE\Classes\Rubberduck.Extension                                                Rubberduck._Extension                                                                   
+> MY-PC        HKLM\SOFTWARE\Classes\Rubberduck.FakesProvider                                            Rubberduck.UnitTesting.FakesProvider                                                    
+> MY-PC        HKLM\SOFTWARE\Classes\Rubberduck.ParserState                                              Rubberduck.API.VBA.ParserState                                                          
+> MY-PC        HKLM\SOFTWARE\Classes\Rubberduck.PermissiveAssertClass                                    Rubberduck.UnitTesting.PermissiveAssertClass                                            
+> MY-PC        HKLM\SOFTWARE\Classes\Rubberduck.Repository                                               Rubberduck.SourceControl.Repository                                                     
+> MY-PC        HKLM\SOFTWARE\Classes\Rubberduck.SourceControlClassFactory                                Rubberduck.SourceControl.Interop.SourceControlClassFactory                              
+> MY-PC        HKLM\SOFTWARE\Classes\Rubberduck.UI.DockableWindowHost                                    Rubberduck.UI._DockableWindowHost                                                       
+> MY-PC        HKLM\SOFTWARE\Classes\TypeLib\{41382441-E6FC-473B-91EB-CDD2A515AC8D}\1.0                  Rubberduck Source Control 1.0                                                           
+> MY-PC        HKLM\SOFTWARE\Classes\TypeLib\{41382441-E6FC-473B-91EB-CDD2A515AC8D}\1.0\0\win32          C:\Users\Peter\Source\Repos\Test1696\Rubberduck.SourceControl\bin\Debug\Rubberduck.So...
+> MY-PC        HKLM\SOFTWARE\Classes\TypeLib\{41382441-E6FC-473B-91EB-CDD2A515AC8D}\1.0\HELPDIR          C:\Users\Peter\Dropbox\Doing\Github\Rubberduck\Rubberduck.SourceControl\bin\Debug       
+> MY-PC        HKLM\SOFTWARE\Classes\TypeLib\{41382441-E6FC-473B-91EB-CDD2A515AC8D}\2.0                  Rubberduck Source Control 2.0                                                           
+> MY-PC        HKLM\SOFTWARE\Classes\TypeLib\{41382441-E6FC-473B-91EB-CDD2A515AC8D}\2.0\0\win32          C:\Users\Peter\Source\Repos\Rubberduck\Rubberduck.SourceControl\bin\Debug\Rubberduck....
+> MY-PC        HKLM\SOFTWARE\Classes\TypeLib\{41382441-E6FC-473B-91EB-CDD2A515AC8D}\2.0\HELPDIR          C:\Users\Peter\Source\Repos\Rubberduck\Rubberduck.SourceControl\bin\Debug               
+> MY-PC        HKLM\SOFTWARE\Classes\TypeLib\{E07C841C-14B4-4890-83E9-8C80B06DD59D}\2.0                  Rubberduck                                                                              
+> MY-PC        HKLM\SOFTWARE\Classes\TypeLib\{E07C841C-14B4-4890-83E9-8C80B06DD59D}\2.0\0\win32          C:\Users\Peter\Source\Repos\RD5fc0039\RetailCoder.VBE\bin\Debug\Rubberduck.tlb 
+> MY-PC        HKLM\SOFTWARE\Classes\WOW6432Node\CLSID\{B2965961-7240-40CD-BE16-9425E2FB003C... Assembly Rubberduck.SourceControl, Version=2.0.0.0, Culture=neutral, PublicKeyToken=null         
+> MY-PC        HKLM\SOFTWARE\Classes\WOW6432Node\CLSID\{B2965961-7240-40CD-BE16-9425E2FB003C... CodeBase file:///C:/Users/Peter/Source/Repos/Rubberduck/Rubberduck.SourceControl/bin/Debug/Rub...
+> MY-PC        HKLM\SOFTWARE\Classes\WOW6432Node\CLSID\{B2965961-7240-40CD-BE16-9425E2FB003C...          Rubberduck.Repository                                                                   
+> MY-PC        HKLM\SOFTWARE\Classes\WOW6432Node\TypeLib\{41382441-E6FC-473B-91EB-CDD2A515AC...          Rubberduck Source Control 1.0                                                           
+> MY-PC        HKLM\SOFTWARE\Classes\WOW6432Node\TypeLib\{41382441-E6FC-473B-91EB-CDD2A515AC...          C:\Users\Peter\Source\Repos\Test1696\Rubberduck.SourceControl\bin\Debug\Rubberduck.So...
+> MY-PC        HKLM\SOFTWARE\Classes\WOW6432Node\TypeLib\{41382441-E6FC-473B-91EB-CDD2A515AC...          C:\Users\Peter\Dropbox\Doing\Github\Rubberduck\Rubberduck.SourceControl\bin\Debug       
+> MY-PC        HKLM\SOFTWARE\Classes\WOW6432Node\TypeLib\{41382441-E6FC-473B-91EB-CDD2A515AC...          Rubberduck Source Control 2.0                                                           
+> MY-PC        HKLM\SOFTWARE\Classes\WOW6432Node\TypeLib\{41382441-E6FC-473B-91EB-CDD2A515AC...          C:\Users\Peter\Source\Repos\Rubberduck\Rubberduck.SourceControl\bin\Debug\Rubberduck....
+> MY-PC        HKLM\SOFTWARE\Classes\WOW6432Node\TypeLib\{41382441-E6FC-473B-91EB-CDD2A515AC...          C:\Users\Peter\Source\Repos\Rubberduck\Rubberduck.SourceControl\bin\Debug               
+> MY-PC        HKLM\SOFTWARE\Classes\WOW6432Node\TypeLib\{E07C841C-14B4-4890-83E9-8C80B06DD5...          Rubberduck                                                                              
+> MY-PC        HKLM\SOFTWARE\Classes\WOW6432Node\TypeLib\{E07C841C-14B4-4890-83E9-8C80B06DD5...          C:\Users\Peter\Source\Repos\RD5fc0039\RetailCoder.VBE\bin\Debug\Rubberduck.tlb  
+> search-registrykey : Exception calling "OpenSubKey" with "2" argument(s): "Requested registry access is not allowed." - HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\SpeechGestures
+> At C:\Users\Peter\Source\Repos\RDUtility\Search-Registry.ps1:184 char:9
+> +         search-registrykey $computerName $rootKey $subkeyPath $matchC ...
+> +         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+>     + CategoryInfo          : NotSpecified: (:) [Write-Error], WriteErrorException
+>     + FullyQualifiedErrorId : Microsoft.PowerShell.Commands.WriteErrorException,search-registrykey
+> MY-PC        HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\{979AFF96-DD9E-4FC2-... Inno ... C:\ProgramData\Rubberduck                                                               
+> MY-PC        HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\{979AFF96-DD9E-4FC2-... Insta... C:\ProgramData\Rubberduck\                                                              
+> MY-PC        HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\{979AFF96-DD9E-4FC2-... Inno ... Rubberduck                                                                              
+> MY-PC        HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\{979AFF96-DD9E-4FC2-... Displ... Rubberduck version 2.1.2.2693                                                           
+> MY-PC        HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\{979AFF96-DD9E-4FC2-... Unins... "C:\ProgramData\Rubberduck\unins000.exe"                                                
+> MY-PC        HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\{979AFF96-DD9E-4FC2-... Quiet... "C:\ProgramData\Rubberduck\unins000.exe" /SILENT                                        
+> MY-PC        HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\{979AFF96-DD9E-4FC2-... Publi... Rubberduck                                                                              
+> MY-PC        HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\{979AFF96-DD9E-4FC2-... URLIn... http://rubberduckvba.com                                                                
+> MY-PC        HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\{979AFF96-DD9E-4FC2-... HelpLink http://rubberduckvba.com                                                                
+> MY-PC        HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\{979AFF96-DD9E-4FC2-... URLUp... http://rubberduckvba.com     
