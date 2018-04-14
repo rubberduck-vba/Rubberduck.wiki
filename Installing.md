@@ -91,12 +91,11 @@ You should see these output messages:
 ### Troubleshooting: Rubberduck settings in Registry 
 
 There is another method available to verify your Rubberduck settings on your local PC/Laptop's registry. 
-We have a Powershell script is available at 'https://raw.githubusercontent.com/PeterMTaylor/RDVBAUtility/master/Search-Registry.ps1' which can be saved on your PC/Laptop.
-By running this command '.\Search-Registry.ps1 -StartKey HKLM:\SOFTWARE -Pattern Rubberduck -MatchData' will list all settings associated with Rubberduck that are recorded in your registry.
-The following output shows some examples.
-'PS C:\Users\Peter\Source\Repos\RDUtility> .\Search-Registry.ps1 -StartKey HKLM:\SOFTWARE -Pattern Rubberduck -MatchData 
+We have a Powershell script is available at `https://raw.githubusercontent.com/PeterMTaylor/RDVBAUtility/master/Search-Registry.ps1` which can be saved on your PC/Laptop.
+By running this command `.\Search-Registry.ps1 -StartKey HKLM:\SOFTWARE -Pattern Rubberduck -MatchData` will list all settings associated with Rubberduck that are recorded in your registry.
 
-ComputerName Key                                                                              Value    Data                                                                                    
+The following output shows some examples.
+`ComputerName Key                                                                              Value    Data                                                                                    
 ------------ ---                                                                              -----    ----                                                                                    
 MY-PC        HKLM\SOFTWARE\Classes\Record\{0322CB26-883A-31C7-950A-BC7E34F31195}\2.0.0.38498  Class    Rubberduck.API.DeclarationType                                                          
 MY-PC        HKLM\SOFTWARE\Classes\Record\{0322CB26-883A-31C7-950A-BC7E34F31195}\2.0.0.38498  Assembly Rubberduck, Version=2.0.0.38498, Culture=neutral, PublicKeyToken=null                   
@@ -374,7 +373,7 @@ At C:\Users\Peter\Source\Repos\RDUtility\Search-Registry.ps1:184 char:9
 +         search-registrykey $computerName $rootKey $subkeyPath $matchC ...
 +         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
     + CategoryInfo          : NotSpecified: (:) [Write-Error], WriteErrorException
-    + FullyQualifiedErrorId : Microsoft.PowerShell.Commands.WriteErrorException,search-registrykey'
+    + FullyQualifiedErrorId : Microsoft.PowerShell.Commands.WriteErrorException,search-registrykey`
 
 
 
