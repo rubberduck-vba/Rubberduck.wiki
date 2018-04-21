@@ -5,6 +5,7 @@
 - [**Features**](https://github.com/rubberduck-vba/Rubberduck/wiki/Features)
  * [Code Explorer](https://github.com/rubberduck-vba/Rubberduck/wiki/Code-Explorer)
  * [Code Inspections](https://github.com/rubberduck-vba/Rubberduck/wiki/Code-Inspections)
+    - [Inspection Type Wiki](https://github.com/rubberduck-vba/Rubberduck/wiki/Code-Inspections#wiki)
  * [Todo Explorer](https://github.com/rubberduck-vba/Rubberduck/wiki/Todo-Explorer)
  * [Unit Testing](https://github.com/rubberduck-vba/Rubberduck/wiki/Unit-Testing)
     - [Quick Start](https://github.com/rubberduck-vba/Rubberduck/wiki/Unit-Testing#quickstart)
