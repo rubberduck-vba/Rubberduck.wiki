@@ -6,7 +6,7 @@ The *Test Explorer* allows browsing/finding, running, and adding unit tests to t
 
 ## QuickStart
 
-The **Refresh** command synchronizes the test methods with the code in the IDE, but if test methods are added from within the Text Explorer then the new tests will appear automatically.
+The **Refresh** command synchronizes the test methods with the code in the IDE, but if test methods are added from within the Test Explorer then the new tests will appear automatically.
 
 The **Run** menu makes running the tests as convenient as in the .NET versions of Visual Studio:
 
