@@ -8,12 +8,28 @@ The whole purpose of the `Rubberduck.Deployment` project is to help manage the m
 
 The workflow will run for every build the developer or AppVeyor performs, as it is part of the build events of the project. It will run powershell scripts which acts as the coordinator. For COM registration, it will:
 
+ If the C++ build tools are available then:
+ - Convert the `Assembly` into `TypeLib` using .NET's `TypeLibConverter` class
+ - Pass to olewoo DLL with a custom listener (`IDListener` class) to generate a IDL file, with custom attributes injected by the listener
+ - Compile the `idl` file into a `tlb` file using the MIDL compiler
+
+ Else:
  - Execute `tlbexp.exe` tool to generate both 32-bit and 64-bit TLB for a given DLL
+ 
+ Subsequently:
  - Execute WiX's `heat.exe` tool to generate XML fils for the DLL and its 32-bit TLB. 
  - Invoke the builder to parse the XML files generated in the previous step
  - The builder will create a list of all registry entries based on the XML data and provide to the script
  - The script will then invoke the writer to generate file content as a string with the registry commands
  - The script will then write the returned string as a file to the specified location
+
+### IDL and MIDL compiler
+
+Though .NET allows us to use attributes to decorate a COM-visible class, there are numbers of things that are not possible using .NET's Interop attributes alone. For example, we cannot mark an interface as `restricted`, nor can we define a enumeration name. To circumvent this limitation, we make use of OleWoo library with a custom listener which enable us to generate a IDL file during the build time. The listener then will inject desired changes to the IDL file, adding or removing attributes and changing the names/signatures.
+
+The IDL file is then provided to the MIDL compiler, which comes as a part of C++ build toolchain or various Windows SDK. It is then compiled into a TLB file with all the customization applied, granting us with more control over how we will expose the COM API.
+
+For contributors who chose to not have C++ build tools installed as part of their Visual Studio installation, the project is set up to fall back on `tlbexp.exe` which means that on those builds, the customizations will not be applied leading to some differences between what is observed on a local debug build vs. what may be released in a release build. For those not dealing with COM interop, it should not be a problem. For those who needs full fidelity or want to work on COM interop, it is recommended that the C++ build tools be used. When the project cannot locate the MIDL compiler, it will issue a warning at the build.
 
 ### Wix Toolset
 
