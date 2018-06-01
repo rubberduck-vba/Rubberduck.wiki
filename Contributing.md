@@ -4,15 +4,7 @@ Thank you for forking our project! Before you can submit a pull request, there a
 
 ### Building
 
-Because we have custom build system and some dependencies, there are some setup steps necessary. When building, you should launch the Visual Studio as an administrator.
-
-The first step is to configure the powershell execution policy as the build relies on powershell scripts as part of its build. The easiest way to do this is to use Visual Studio's `Package Manage Console`, which is normally visible on the bottom or can be opened via `Tools` -> `Nuget Package Manager` -> `Package Manage Console`. This opens a powershell console in Visual Studio, matching the bitness. Run the command:
-
-> Set-ExecutionPolicy RemoteSigned
-
-**NOTE**: There is a separate execution policy for 64-bit Powershell and 32-bit Powershell. You must match with the bitness of the `devenv.exe` which may be 32-bit and therefore set the execution policy in the 32-bit PowerShell. To avoid needing to guess which bitness, use Package Manager Console as suggested above.
-
-The next step is to get a `rubberduck.dll` build.
+Because we have custom build system and some dependencies, it is best to build the whole solution. The debug release will be based on the `Rubberduck.Deployment` project and because that project depends on several other projects it is almost the last to build. Though the actual files used for addin come from other projects (e.g. `Rubberduck.Core`), the registration will be done using the `Rubberduck.Deployment`'s path. The project additionally will do some configurations, including executing powershell scripts and editing the registry to maintain the COM registration automatically. We try to make that project automated as much as contributors should not have to tweak it to get building. For those interested, refer to [Build Process](https://github.com/rubberduck-vba/Rubberduck/wiki/Build-process) for details within the `Rubberduck.Deployment` project.
 
 **If you have a release version installed, you need to uninstall it first.** The installer registers COM components against the release build, in the install folder. You'll manually re-register these COM components in a minute, but first you need a build.
 
