@@ -23,6 +23,8 @@ Both hive has their `Software\Classes`. Therefore the same set of registry entri
 
 However, most of COM lookups may be actually done via `HKCR`, which is basically a merge of `HKLM\Software\Classes` and `HKCU\Software\Classes`, with the entries in `HKCU` taking precedence. That implies that if there is a COM registration in both place with differing contents, the entries in `HKCU` will effectively trump those in `HKLM`. 
 
+It is important to note that UAC factors into this. As [explained here](https://blogs.msdn.microsoft.com/cjacks/2008/06/06/per-user-com-registrations-and-elevated-processes-with-uac-on-windows-vista-sp1/), running process as an administrator might cause the HKCU registration to not work anymore. Therefore, if someone needs to run the VBE host or Visual Studio as an administrator, attempting to load Rubberduck will fail in that case. In that situation, if one is going to run as an administrator for the VBE host, they might just as well install using HKLM registration. For Visual Studio, the debug build is always going to be registered in HKCU and this can be worked around by attaching to the process rather than executing the VBE host directly from the elevated Visual Studio.
+
 ### **32/64 bits and registry redirection**
 
 Because we need to support both 32-bit and 64-bit VBA hosts, we need to ensure the appropriate registry entries are written to appropriate places. Because all registry entries end up in `Software\Classes`, on a 64-bit host, we need to write to `Software\Classes\Wow6432Node` to make it accessible to the 32-bit host. 
