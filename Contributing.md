@@ -23,7 +23,9 @@ Building Rubberduck solution should automatically install the following Nuget pa
  - NUnit3TestAdapter.3.9.0
  - System.ValueTuple.4.4.0
 
-Once you've built the solution, make sure the `Rubberduck.Main` project is the solution's startup project, and that it's configured to launch your favorite VBE host on startup, so that Visual Studio automatically attaches its debugger to the process when you hit F5 to launch the solution:
+**IMPORTANT**: If you want to debug Rubberduck by F5'ing, you might run Visual Studio in non-admin mode to avoid issues with Rubberduck registration. Because the registration will be in HKCU, running the VBE host as an administrator might prevent it from seeing the registration and thus give an error about being unable to locate the Rubberduck addin. If you must run Visual Studio as an administrator, consider attaching to the VBE host instead of F5'ing.
+
+Once you've built the solution, make sure the `Rubberduck.Deployment` project is the solution's startup project, and that it's configured to launch your favorite VBE host on startup, so that Visual Studio automatically attaches its debugger to the process when you hit F5 to launch the solution:
 
 ![Project Properties / Debug / Start Action](http://i.stack.imgur.com/4fi6L.png)
 
