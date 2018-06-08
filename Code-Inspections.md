@@ -48,6 +48,9 @@ Inspections can be ignored on the module level and on the line level.
 
 Inspections are ignored by placing an `'@Ignore` annotation followed by the inspection shortname (minus any "Inspection" at the end of the name.)
 
+- Module level: `'@IgnoreModule InspectionShortName`
+- Line level: `'@Igonore InspectionShortName`
+
 The shortname of an inspection can be found in a few places.
 
 ## Current Release
