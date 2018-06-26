@@ -32,7 +32,7 @@
  * VBE Events
     - [VBE Window Messages](https://github.com/rubberduck-vba/Rubberduck/wiki/VBE-Window-Messages)
 
- * Refactoring
+ * [Refactoring](https://github.com/rubberduck-vba/Rubberduck/wiki/Refactoring)
     - [ExtractMethod](https://github.com/rubberduck-vba/Rubberduck/wiki/Extract-Method-Refactoring-%3A-Workings---Determining-what-params-to-move)
     - [VBA and VBE References](https://github.com/rubberduck-vba/Rubberduck/wiki/VBA-and-VBE-References)
     - [Books on Programming](https://github.com/rubberduck-vba/Rubberduck/wiki/Books-on-Programming)
