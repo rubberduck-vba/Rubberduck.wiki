@@ -1,3 +1,5 @@
+### Using Rubberduck ###
+
 - [**Home**](https://github.com/rubberduck-vba/Rubberduck/wiki#toc)
 - [**Installing**](https://github.com/rubberduck-vba/Rubberduck/wiki/Installing)
 - [**User Interface**](https://github.com/rubberduck-vba/Rubberduck/wiki/User-Interface)
@@ -13,7 +15,9 @@
     - [AssertClass](https://github.com/rubberduck-vba/Rubberduck/wiki/Unit-Testing#the-assert-class)
     - [Example](https://github.com/rubberduck-vba/Rubberduck/wiki/Unit-Testing#example)
 
-- **Developer Documentation**
+
+### Developer Documentation ###
+
  * [Contributing](https://github.com/rubberduck-vba/Rubberduck/wiki/Contributing)
  * [Build process](https://github.com/rubberduck-vba/Rubberduck/wiki/Build-process)
  * [COM Registration](https://github.com/rubberduck-vba/Rubberduck/wiki/COM-Registration)
@@ -29,7 +33,7 @@
  * [How to view parse tree](https://github.com/rubberduck-vba/Rubberduck/wiki/Viewing-a-live-preview-of-parse-tree)
  * [UI Design Guidelines](https://github.com/rubberduck-vba/Rubberduck/wiki/UI-Design-Guidelines)  
 
-- **Research**
+### Research ###
  * VBE Events
     - [VBE Window Messages](https://github.com/rubberduck-vba/Rubberduck/wiki/VBE-Window-Messages)
 
@@ -37,7 +41,7 @@
     - [VBA and VBE References](https://github.com/rubberduck-vba/Rubberduck/wiki/VBA-and-VBE-References)
     - [Books on Programming](https://github.com/rubberduck-vba/Rubberduck/wiki/Books-on-Programming)
 
-- **Meta**
+### Meta ###
  * [Road Map](https://github.com/rubberduck-vba/Rubberduck/wiki/Roadmap)
  * [Tag Wiki](https://github.com/rubberduck-vba/Rubberduck/wiki/Tag-Wiki)
 
