@@ -4,6 +4,7 @@
 
 - [**Features**](https://github.com/rubberduck-vba/Rubberduck/wiki/Features)
  * [Code Explorer](https://github.com/rubberduck-vba/Rubberduck/wiki/Code-Explorer)
+ * [Refactorings](https://github.com/rubberduck-vba/Rubberduck/wiki/Refactoring)
  * [Code Inspections](https://github.com/rubberduck-vba/Rubberduck/wiki/Code-Inspections)
     - [Inspection Type Wiki](https://github.com/rubberduck-vba/Rubberduck/wiki/Code-Inspections#wiki)
  * [Todo Explorer](https://github.com/rubberduck-vba/Rubberduck/wiki/Todo-Explorer)
@@ -32,8 +33,7 @@
  * VBE Events
     - [VBE Window Messages](https://github.com/rubberduck-vba/Rubberduck/wiki/VBE-Window-Messages)
 
- * [Refactoring](https://github.com/rubberduck-vba/Rubberduck/wiki/Refactoring)
-    - [ExtractMethod](https://github.com/rubberduck-vba/Rubberduck/wiki/Extract-Method-Refactoring-%3A-Workings---Determining-what-params-to-move)
+ * [ExtractMethod](https://github.com/rubberduck-vba/Rubberduck/wiki/Extract-Method-Refactoring-%3A-Workings---Determining-what-params-to-move)
     - [VBA and VBE References](https://github.com/rubberduck-vba/Rubberduck/wiki/VBA-and-VBE-References)
     - [Books on Programming](https://github.com/rubberduck-vba/Rubberduck/wiki/Books-on-Programming)
 
