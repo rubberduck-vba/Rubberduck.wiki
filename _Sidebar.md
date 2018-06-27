@@ -4,7 +4,7 @@
 
 - [**Features**](https://github.com/rubberduck-vba/Rubberduck/wiki/Features)
  * [Code Explorer](https://github.com/rubberduck-vba/Rubberduck/wiki/Code-Explorer)
- * [Refactorings](https://github.com/rubberduck-vba/Rubberduck/wiki/Refactoring)
+ * [Refactorings](https://github.com/rubberduck-vba/Rubberduck/wiki/Refactorings)
  * [Code Inspections](https://github.com/rubberduck-vba/Rubberduck/wiki/Code-Inspections)
     - [Inspection Type Wiki](https://github.com/rubberduck-vba/Rubberduck/wiki/Code-Inspections#wiki)
  * [Todo Explorer](https://github.com/rubberduck-vba/Rubberduck/wiki/Todo-Explorer)
