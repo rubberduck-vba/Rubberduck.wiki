@@ -37,15 +37,9 @@
     - [VBA and VBE References](https://github.com/rubberduck-vba/Rubberduck/wiki/VBA-and-VBE-References)
     - [Books on Programming](https://github.com/rubberduck-vba/Rubberduck/wiki/Books-on-Programming)
 
-- **Tutorials**
- * [Guidelines](https://github.com/rubberduck-vba/Rubberduck/wiki/Tutorial-Guidelines)
- * [Introduction](https://github.com/rubberduck-vba/Rubberduck/wiki/Introduction)
- * VBAGroceries
-   - [Learn Business Model](https://github.com/PeterMTaylor/VBAGroceries)
- 
 - **Meta**
  * [Road Map](https://github.com/rubberduck-vba/Rubberduck/wiki/Roadmap)
  * [Tag Wiki](https://github.com/rubberduck-vba/Rubberduck/wiki/Tag-Wiki)
 
 - [**ReadMe**](https://github.com/rubberduck-vba/Rubberduck/blob/master/README.md)
-- [**Rubberduck-VBA.com**](http://www.rubberduck-vba.com/)
+- [**rubberduckvba.com**](http://www.rubberduckvba.com/)
