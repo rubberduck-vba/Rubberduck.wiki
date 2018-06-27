@@ -37,3 +37,7 @@ Customize indentation rules as needed, and then easily apply them to the current
 ### AutoCompletion ###
 
 Enhancements to the VBE's auto-completion completely change what typing in the editor feels like: suddenly autocompletion in VBA/VB6 is on par with Visual Studio and VB.NET!
+
+### Attributes ###
+
+VB Attributes can be used directly within the IDE. See [this post](https://stackoverflow.com/a/34688164/6302131) and [this post](https://stackoverflow.com/a/37085277/6302131) for more information regarding VB Attributes.
