@@ -2,6 +2,14 @@
 
 A full-blown replacement for the VBE's *Project Explorer*; drill down to individual module members, see method signatures, `Const` declarations, enum & UDT members, and more.
 
+Other navigational enhancements include:
+
+* *Find all references*, which makes it easy to locate all the places an identifier is used.
+
+* *Find all implementations*, which makes it easy to work with interfaces in object-oriented code, and navigate implementations.
+
+* *Find symbol*, which lets you type an identifier and instantly navigate to its definition.
+
 ### TODO Explorer ###
 
 Fully customizable "TODO" markers are recognized in code comments, effectively turning comments into easily navigatable bookmarks.
