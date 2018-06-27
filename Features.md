@@ -22,6 +22,10 @@ Zero-boilerplate unit tests, including a "fakes" framework that makes it easy to
 
 Also known as "static code analysis", Rubberduck code inspections help you enforce a healthily explicit, consistent coding style across your VBA projects. Over 70 inspections are implemented to this date!
 
+### Code Metrics ###
+
+Similar to *static code analysis*, this feature analyzes your code and issues *metrics*, such as the numer of lines of code, the cyclomatic complexity, or nesting levels. Useful for identifying potentially problematic areas in a code base.
+
 ### [Refactorings](https://github.com/rubberduck-vba/Rubberduck/wiki/Refactorings) ###
 
 Like in any modern IDE, refactorings help you clean up code by extracting methods, renaming identifiers, encapsulating fields, etc.
