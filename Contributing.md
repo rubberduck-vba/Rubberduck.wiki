@@ -84,6 +84,28 @@ Define the following values under the `Rubberduck.Extension` key:
 
 ![Rubberduck.Extension 64-bit registry key values](http://i.stack.imgur.com/zz8Sx.png)
 
+### Registering the add-in
+If you'd like to delete the registry entries, copy the commands below into a text editor and save as `RubberduckUnregister.reg`, and then open the file to have Windows automatically remove the entries from the registry, or see below for step-by step instructions:
+```text
+Windows Registry Editor Version 5.00
+
+[-HKEY_CURRENT_USER\Software\Microsoft\VBA\VBE\6.0\Addins\Rubberduck.Extension]
+
+[-HKEY_CURRENT_USER\Software\Microsoft\VBA\VBE\6.0\Addins64\Rubberduck.Extension]
+```
+
+Alternatively, open the Registry Editor and delete the keys:
+> 32-bit hosts:
+>
+>     HKCU/SOFTWARE/Microsoft/VBA/VBE/6.0/Addins/Rubberduck.Extension
+
+<!-- -->
+
+> 64-bit hosts:
+>
+>     HKCU/SOFTWARE/Microsoft/VBA/VBE/6.0/Addins64/Rubberduck.Extension
+
+
 ---
 
 Not sure where or how to start? See [Architecture Overview](https://github.com/rubberduck-vba/Rubberduck/wiki/Architecture-Overview).
