@@ -47,7 +47,22 @@ Note: for historical information you can [read about registering with `regasm.ex
 
 Registering the COM types isn't enough. Every VBE host application will be looking for installed addins under a specific registry key in the HKCU hive.
 
-Bring up the Windows Registry Editor, and depending on the bitness of the VBE host(s) you want to register Rubberduck with, create a `Rubberduck.Extension` key:
+Copy the commands below into a text editor and save as `Rubberduck.reg`, and then open the file to have Windows automatically add the entries to the registry, or see below for step-by step instructions:
+```text
+Windows Registry Editor Version 5.00
+
+[HKEY_CURRENT_USER\Software\Microsoft\VBA\VBE\6.0\Addins\Rubberduck.Extension]
+"Description"="Rubberduck"
+"FriendlyName"="Rubberduck"
+"LoadBehavior"=dword:00000003
+
+[HKEY_CURRENT_USER\Software\Microsoft\VBA\VBE\6.0\Addins64\Rubberduck.Extension]
+"Description"="Rubberduck"
+"FriendlyName"="Rubberduck"
+"LoadBehavior"=dword:00000003
+```
+
+Alternatively, bring up the Windows Registry Editor, and depending on the bitness of the VBE host(s) you want to register Rubberduck with, create a `Rubberduck.Extension` key:
 
 > 32-bit hosts:
 >
