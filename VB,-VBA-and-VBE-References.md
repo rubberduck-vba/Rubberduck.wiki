@@ -25,10 +25,14 @@ Long since taken down by Microsoft, a cached copy of _The Component Object Model
 An archived [MSDN article from December 2000](https://web.archive.org/web/20060203061843/http://msdn.microsoft.com:80/msdnmag/issues/1200/TypeLib/) on using TlbInf32.dll to inspect a Type Library.
 
 ### Articles on COM and OLE Controls by Sean Baxter ###
-An [archive](http://www.brakmic.com/iunknown/tag/com/) of enlightening and entertaining articles about the innards of COM and OLE.
+An archive of enlightening and entertaining articles about the innards of COM and OLE. Full listing [here](https://web.archive.org/web/20121114051347/http://spec.winprog.org/):
+- [COM Automation: Type Information (Part I)](https://web.archive.org/web/20120729023054/http://spec.winprog.org:80/typeinfo/)
+- [COM Automation: Type Information (Part II)](https://web.archive.org/web/20120720070940/http://spec.winprog.org:80/typeinf2) - Highly Recommended
+- [COM Automation: Type Information (Part III)](https://web.archive.org/web/20120822134022/http://spec.winprog.org:80/typeinf3)
 
-### The Unofficial TypeLib Format Specification by Theircorp ###
-The _The Unofficial TypeLib Format Specification_ is available for download from [TheirCorp](http://theircorp.byethost11.com/index.php?vw=TypeLib)
+### Articles on COM by Michael Dunn ###
+- [Introduction to COM - What It Is and How to Use It.](https://www.codeproject.com/Articles/633/Introduction-to-COM-What-It-Is-and-How-to-Use-It)
+- [Introduction to COM Part II - Behind the Scenes of a COM Server](https://www.codeproject.com/Articles/901/Introduction-to-COM-Part-II-Behind-the-Scenes-of-a)
 
 ### Implementing indirect method and property calls on ActiveX/COM objects by Dan Appleman ###
 A nicely written article by VB and Win32 author Daniel Appleman with an overview of [calling members through IDispatch](http://www.desaware.com/tech/indirect.aspx).
@@ -38,6 +42,9 @@ Two related posts on VBForums.com, with great detail on the memory layout of int
 
 ### The Object that came in from the Code by Dan Appleman ###
 An [amusing article](http://www.desaware.com/tech/ipersiststream.aspx) about controls, sub-objects and implementing IPersistStream and IPersistPropertyBag, by VB and Win32 author Daniel Appleman.
+
+### The Unofficial TypeLib Format Specification by Theircorp ###
+The _The Unofficial TypeLib Format Specification_ is available for download from [TheirCorp](http://theircorp.byethost11.com/index.php?vw=TypeLib)
 
 ## VBA Project and Legacy Office File Format: OLE Structured Storage / Compound Binary File Format ##
 
