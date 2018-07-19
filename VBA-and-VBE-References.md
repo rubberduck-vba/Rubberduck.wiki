@@ -1,6 +1,5 @@
 This page features a list of useful references regarding the VBA programming language and how it gets interpreted by the VBE. Moreover, this is the home of several references regarding COM. For books on these topics, see [Books on VBA and the VBE](https://github.com/rubberduck-vba/Rubberduck/wiki/Books-on-Programming/_edit#books-on-vba-and-the-vbe).
 
-
 ## VBA ##
 
 ### VBA Language Specification ###
@@ -20,21 +19,38 @@ The official [GitHub repo](https://github.com/OfficeDev/VBA-content) for *all* O
 ## The Component Object Model (COM) and Type Libraries ##
 
 ### The Component Object Model Specification ###
-
 Long since taken down by Microsoft, a cached copy of _The Component Object Model Specification_ can be found [here](http://www.daimi.au.dk/~datpete/COT/COM_SPEC/pdf/com_spec.pdf)
 
 ### Visual Basic: Inspect COM Components Using the TypeLib Information Object Library ###
 An archived [MSDN article from December 2000](https://web.archive.org/web/20060203061843/http://msdn.microsoft.com:80/msdnmag/issues/1200/TypeLib/) on using TlbInf32.dll to inspect a Type Library.
 
 ### Articles on COM and OLE Controls by Sean Baxter ###
-
 An [archive](http://www.brakmic.com/iunknown/tag/com/) of enlightening and entertaining articles about the innards of COM and OLE.
 
-
 ### The Unofficial TypeLib Format Specification by Theircorp ###
-
 The _The Unofficial TypeLib Format Specification_ is available for download from [TheirCorp](http://theircorp.byethost11.com/index.php?vw=TypeLib)
 
+### Implementing indirect method and property calls on ActiveX/COM objects by Dan Appleman ###
+A nicely written article by VB and Win32 author Daniel Appleman with an overview of [calling members through IDispatch](http://www.desaware.com/tech/indirect.aspx).
+
+### VBForums - threads on IDispatch and memory layouts of VB class instances ###
+Two related posts on VBForums.com, with great detail on the memory layout of interfaces and VB object instances, and how to call hidden members of such objects. [[VB6] Call Functions By Pointer (Universall DLL Calls)](http://www.vbforums.com/showthread.php?781595-VB6-Call-Functions-By-Pointer-(Universall-DLL-Calls)) by LaVolpe, and [VB6 LightWeight COM and vbFriendly-BaseInterfaces](http://www.vbforums.com/showthread.php?807263-VB6-LightWeight-COM-and-vbFriendly-BaseInterfaces) by Schmidt.
+
+### The Object that came in from the Code by Dan Appleman ###
+An [amusing article](http://www.desaware.com/tech/ipersiststream.aspx) about controls, sub-objects and implementing IPersistStream and IPersistPropertyBag, by VB and Win32 author Daniel Appleman.
+
+## VBA Project and Legacy Office File Format: OLE Structured Storage / Compound Binary File Format ##
+
+### [MS-CFB]: Compound File Binary File Format ###
+Microsoft's official documentation for the [Compound Binary File Format](https://msdn.microsoft.com/en-us/library/dd942138.aspx)
+
+### The Microsoft Compound Document File Format by OpenOffice.org ###
+An nice overview of [structured storage (PDF)](https://www.openoffice.org/sc/compdocfileformat.pdf), written more clearly than the official Microsoft documentation, and with examples.
+
+### Persistence of Data Whitepaper by Dan Appleman ###
+An overview [whitepaper](http://www.desaware.com/tech/persist.aspx) on persistence/serialization formats, with an emphasis on OLE Structured Storage, by Dan Appleman
+
 ## WordBasic ##
+
 ### The WordBasic Help file ##
 The *[WordBasic Help file](http://wordmvp.com/Downloads/WrdbasicHelp.zip)* hosted by [WordMVP.com](http://wordmvp.com/FAQs/MacrosVBA/WordDlgHelp.htm) contains details on arguments for various Word dialogs when using VBA, that are missing from newer VBA documentation.
