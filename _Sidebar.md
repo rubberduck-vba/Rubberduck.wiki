@@ -39,7 +39,7 @@
 
  * [ExtractMethod](https://github.com/rubberduck-vba/Rubberduck/wiki/Extract-Method-Refactoring-%3A-Workings---Determining-what-params-to-move)
 
- * [VBA and VBE References](https://github.com/rubberduck-vba/Rubberduck/wiki/VBA-and-VBE-References)
+ * [VB, VBA and VBE References](https://github.com/rubberduck-vba/Rubberduck/wiki/VB, VBA-and-VBE-References)
  * [Books on Programming](https://github.com/rubberduck-vba/Rubberduck/wiki/Books-on-Programming)
 
 ### Meta ###
