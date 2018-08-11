@@ -20,6 +20,7 @@
 
  * [Contributing](https://github.com/rubberduck-vba/Rubberduck/wiki/Contributing)
  * [Build process](https://github.com/rubberduck-vba/Rubberduck/wiki/Build-process)
+ * [Internal Codebase Analysis](https://github.com/rubberduck-vba/Rubberduck/wiki/Internal-Codebase-Analysis)
  * [COM Registration](https://github.com/rubberduck-vba/Rubberduck/wiki/COM-Registration)
  * [.NET to COM conversion documentation](https://github.com/rubberduck-vba/Rubberduck/wiki/.NET-to-COM-Conversion-Documentation)
  * [Projects & Workflow](https://github.com/rubberduck-vba/Rubberduck/wiki/Projects-%26-Workflow)
