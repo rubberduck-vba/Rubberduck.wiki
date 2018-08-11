@@ -105,6 +105,11 @@ Alternatively, open the Registry Editor and delete the keys:
 >
 >     HKCU/SOFTWARE/Microsoft/VBA/VBE/6.0/Addins64/Rubberduck.Extension
 
+# Project convention
+
+The `Rubberduck` project has several projects which divides the responsibility and concerns. Not all projects are ultimately consumed by the users of the RD. 
+
+Those projects that are used in the final release version will typically have a prefix `Rubberduck.`, with a period. Those that are internal for supporting the development will have prefix of `Rubberduck`, without the period. Note that all user-facing projects must reference the `RubberduckCodeAnalysis` project. See [here for more details](https://github.com/rubberduck-vba/Rubberduck/wiki/Internal-Codebase-Analysis).
 
 ---
 
