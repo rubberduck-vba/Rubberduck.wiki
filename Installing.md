@@ -7,8 +7,10 @@ If you want to contribute to the project, please see the [Contributing](https://
 
 ## System Requirements
 
- - Microsoft Windows 7 Service Pack 1 or higher
  - Microsoft .NET Framework 4.6
+ - Windows Vista Service Pack 2 or Windows 7 Service Pack 1 or higher
+   - Windows Vista RTM, Windows Vista SP1 and Windows 7 RTM are not supported
+   - Windows prior to Windows 10 may require installation of the .NET framework
 
 Rubberduck is "officially" supported in the following VBE hosts:
 
