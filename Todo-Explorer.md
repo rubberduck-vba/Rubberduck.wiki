@@ -15,3 +15,6 @@ ToDo markers can be added, modified, or removed through the Settings dialog by g
 <!-- ![OOOOOOLLLLD Todo List Settings Dialog](http://i.stack.imgur.com/wyHbk.png) -->
 ![ToDo Settings](http://i.stack.imgur.com/PUmQs.png)
 
+To use the ToDo markers, just add the marker in at the start of a comment.
+
+
