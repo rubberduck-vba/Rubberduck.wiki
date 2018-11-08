@@ -1,31 +1,36 @@
-The entry point of the `Rubberduck` project is the COM-visible `Extension` class, which implements the `IDTExtensibility2` COM interface. Code at the entry point is kept to a minimum:
-
-    private readonly IKernel _kernel = new StandardKernel(new FuncModule());
-
-    public void OnConnection(object Application, ext_ConnectMode ConnectMode, object AddInInst, ref Array custom)
+The entry point of the `Rubberduck` project is the COM-visible `_Extension` class, which implements the `IDTExtensibility2` COM interface. Code at the entry point is kept to a minimum:
+```csharp
+private void Startup()
+{
+    try
     {
-        try
-        {
-            _kernel.Load(new RubberduckModule(_kernel, (VBE)Application, (AddIn)AddInInst));
-            _kernel.Load(new UI.SourceControl.SourceControlBindings());
-            _kernel.Load(new CommandBarsModule(_kernel));
+        var currentDomain = AppDomain.CurrentDomain;
+        currentDomain.UnhandledException += HandlAppDomainException;
+        currentDomain.AssemblyResolve += LoadFromSameFolder;
 
-            var app = _kernel.Get<App>();
-            app.Startup();
-        }
-        catch (Exception exception)
-        {
-            System.Windows.Forms.MessageBox.Show(exception.ToString(), RubberduckUI.RubberduckLoadFailure, MessageBoxButtons.OK, MessageBoxIcon.Error);
-        }
+        _container = new WindsorContainer().Install(new RubberduckIoCInstaller(_vbe, _addin, _initialSettings));
+        
+        _app = _container.Resolve<App>();
+        _app.Startup();
+
+        _isInitialized = true;
     }
+    catch (Exception e)
+    {
+        _logger.Log(LogLevel.Fatal, e, "Startup sequence threw an unexpected exception.");
+#if DEBUG
+        throw;
+#else
+        throw new Exception("Rubberduck's startup sequence threw an unexpected exception. Please check the Rubberduck logs for more information and report an issue if necessary");
+#endif
+    }
+}
+```
+This is the application's *composition root*, where our [IoC container](https://github.com/rubberduck-vba/Rubberduck/wiki/IoC-Container) resolves the dependencies of every class involved in creating an instance of the `App` class. There shouldn't be much reasons to ever modify this code.
 
-This is the application's *composition root*, where Ninject resolves the dependencies of every class involved in creating an instance of the `App` class. There shouldn't be much reasons to ever modify this code, unless new `NinjectModule` classes need to be loaded.
+The preferred approach for a class in Rubberduck to take dependencies is by constructor injection, i.e. through parameters in the constructor. In production, these get automatically resolved by the IoC container. Note that injecting base types like `string` requires special registration in the container.
 
-The `RubberduckModule` defines a number of conventions that automate a number of trivial things:
-
- - Interface `ISomething` will automatically bind to concrete type `Something`: no Ninject configuration code is needed for constructor-injecting types that follow this simple naming convention.
- - Simple abstract factories don't need a concrete type; simply name the interface `ISomethingFactory` and Ninject will generate a proxy concrete implementation, in singleton scope.
- - Code inspections must be derived from `InspectionBase`. These types are discovered using reflection, and automatically multi-bind to `IInspection`, in singleton scope.
+For dependencies that need to get created later than the object using them, a factory should get constructor injected to provide the object later.
 
 ---
 
@@ -36,18 +41,18 @@ Every feature eventually requires some way for the user to get them to run. Some
 ### Commands ###
 
 Implementing a command is easy: derive a new class from `CommandBase` and override the `Execute` method. In its simplest form, a command could look like this:
-
-    public class AboutCommand : CommandBase
+```csharp
+public class AboutCommand : CommandBase
+{
+    public override void Execute(object parameter)
     {
-        public override void Execute(object parameter)
+        using (var window = new AboutWindow())
         {
-            using (var window = new AboutWindow())
-            {
-                window.ShowDialog();
-            }
+            window.ShowDialog();
         }
     }
-
+}
+```
 The base implementation for `CanExecute` simply returns `true`; override it to provide the logic that determines whether a command should be enabled or not - the WPF/XAML UI will use this logic to enable/disable the corresponding UI elements.
 
 A command that has dependencies, should receive them as abstractions in its constructor - Ninject automatically takes care of injecting the concrete implementations.
@@ -55,73 +60,111 @@ A command that has dependencies, should receive them as abstractions in its cons
 ### Refactoring commands ###
 
 The refactorings have common behavior and dependencies that have been abstracted into a `RefactorCommandBase` base class that refactoring commands should derive from:
+```csharp
+public abstract class RefactorCommandBase : CommandBase
+{
+    protected readonly IVBE Vbe;
 
-    public abstract class RefactorCommandBase : CommandBase
+    protected RefactorCommandBase(IVBE vbe)
+        : base (LogManager.GetCurrentClassLogger())
     {
-        protected readonly IActiveCodePaneEditor Editor;
-        protected readonly VBE Vbe;
-
-        protected RefactorCommandBase(VBE vbe, IActiveCodePaneEditor editor)
-        {
-            Vbe = vbe;
-            Editor = editor;
-        }
-
-        protected void HandleInvalidSelection(object sender, EventArgs e)
-        {
-            System.Windows.Forms.MessageBox.Show(RubberduckUI.ExtractMethod_InvalidSelectionMessage, RubberduckUI.ExtractMethod_Caption, MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
-        }
+        Vbe = vbe;
     }
 
-Hence, refactoring commands should take at least a `VBE` and `IActiveCodePaneEditor` dependencies:
-
-    public class RefactorExtractMethodCommand : RefactorCommandBase
+    protected void HandleInvalidSelection(object sender, EventArgs e)
     {
-        private readonly RubberduckParserState _state;
+        System.Windows.Forms.MessageBox.Show(RubberduckUI.ExtractMethod_InvalidSelectionMessage, RubberduckUI.ExtractMethod_Caption, MessageBoxButtons.OK, MessageBoxIcon.Exclamation);
+    }
+}
+}
+```
+Hence, refactoring commands should take at least a `VBE` dependency:
+```csharp
+public class RefactorImplementInterfaceCommand : RefactorCommandBase
+{
+    private readonly RubberduckParserState _state;
+    private readonly IRewritingManager _rewritingManager;
+    private readonly IMessageBox _msgBox;
 
-        public RefactorExtractMethodCommand(VBE vbe, RubberduckParserState state, IActiveCodePaneEditor editor)
-            : base (vbe, editor)
-        {
-            _state = state;
-        }
-
-        public override void Execute(object parameter)
-        {
-            var factory = new ExtractMethodPresenterFactory(Editor, _state.AllDeclarations);
-            var refactoring = new ExtractMethodRefactoring(factory, Editor);
-            refactoring.InvalidSelection += HandleInvalidSelection;
-            refactoring.Refactor();
-        }
+    public RefactorImplementInterfaceCommand(IVBE vbe, RubberduckParserState state, IMessageBox msgBox, IRewritingManager rewritingManager)
+        : base(vbe)
+    {
+        _state = state;
+        _rewritingManager = rewritingManager;
+        _msgBox = msgBox;
     }
 
-Parser state is also a common dependency, since it exposes the processed VBA code. See the [**RubberduckParserState**](https://github.com/rubberduck-vba/Rubberduck/wiki/RubberduckParserState) page for more information about this specific class.
+    protected override bool EvaluateCanExecute(object parameter)
+    {
+        
+        var selection = Vbe.GetActiveSelection();        
+
+        if (!selection.HasValue)
+        {
+            return false;
+        }
+
+        var targetInterface = _state.DeclarationFinder.FindInterface(selection.Value);
+        
+        var targetClass = _state.DeclarationFinder.Members(selection.Value.QualifiedName)
+            .SingleOrDefault(declaration => declaration.DeclarationType == DeclarationType.ClassModule);
+
+        return targetInterface != null && targetClass != null
+            && !_state.IsNewOrModified(targetInterface.QualifiedModuleName)
+            && !_state.IsNewOrModified(targetClass.QualifiedModuleName);
+        
+    }
+
+    protected override void OnExecute(object parameter)
+    {
+        using (var pane = Vbe.ActiveCodePane)
+        {
+            if (pane.IsWrappingNullReference)
+            {
+                return;
+            }
+        }
+        var refactoring = new ImplementInterfaceRefactoring(Vbe, _state, _msgBox, _rewritingManager);
+        refactoring.Refactor();
+    }
+}
+```
+
+The parser state is also a common dependency, since it exposes the processed VBA code. See the [**RubberduckParserState**](https://github.com/rubberduck-vba/Rubberduck/wiki/RubberduckParserState) page for more information about this specific class.
+
+Another dependency common to the refactorings is the `IRewritingManager`, which allows to check out `IRewriteSessions`, in which the the actual application of the refactoring to the code happens. 
 
 ---
 
 ## Menus ##
 
-One way of executing commands, is to associate them with menu items. The easiest way to implement this, is to derive a new class from the `CommandMenuItemBase` abstract class, and pass an `ICommand` to the base constructor - here's the simple `AboutCommandMenuItem` implementation:
-
-    public class AboutCommandMenuItem : CommandMenuItemBase
+One way of executing commands, is to associate them with menu items. The easiest way to implement this, is to derive a new class from the `CommandMenuItemBase` abstract class, and pass the concrete command type to the base constructor - here's the simple `AboutCommandMenuItem` implementation:
+```csharp
+public class AboutCommandMenuItem : CommandMenuItemBase
+{
+    public AboutCommandMenuItem(AboutCommand command) : base(command)
     {
-        public AboutCommandMenuItem(ICommand command) : base(command)
-        {
-        }
-
-        public override string Key { get { return "RubberduckMenu_About"; } }
-        public override bool BeginGroup { get { return true; } }
-        public override int DisplayOrder { get { return (int)RubberduckMenuItemDisplayOrder.About; } }
     }
 
+    public override string Key => "RubberduckMenu_About";
+    public override bool BeginGroup => true;
+    public override int DisplayOrder => (int)RubberduckMenuItemDisplayOrder.About;
+
+    public override bool EvaluateCanExecute(RubberduckParserState state)
+    {
+        return true;
+    }
+}
+```
 The name of the type isn't a coincidence that it looks very much like the name of the corresponding command class.
 
 > ### Naming Convention for CommandMenuItemBase implementations ###
 
-> The `ICommand` binding is automatically created using reflection, so as long as the naming convention is preserved, there is no additional Ninject configuration required to make it work.
->
-> The convention is, formally, as follows:
+> The naming convention for command menu items is as follows:
 >
 >      [CommandClassName]MenuItem
+>
+> This convention used to be employed to guide the component registration by convention in the IoC container, but is only a convention to enhance readability, now.
 
 Classes derived from `CommandMenuItemBase` simply need to override base members to alter behavior.
 
@@ -152,102 +195,85 @@ Classes derived from `CommandMenuItemBase` simply need to override base members 
 Menus can have sub-items, which can have sub-items themselves: the "parent" items have no command associated to them, so they're not derived from `CommandMenuItemBase`. Instead, they are subclasses of the `ParentMenuItemBase` abstract class.
 
 Here's the `RefactoringsParentMenu` implementation:
-
-    public class RefactoringsParentMenu : ParentMenuItemBase
+```csharp
+public class RefactoringsParentMenu : ParentMenuItemBase
+{
+    public RefactoringsParentMenu(IEnumerable<IMenuItem> items)
+        : base("RubberduckMenu_Refactor", items)
     {
-        public RefactoringsParentMenu(IEnumerable<IMenuItem> items)
-            : base("RubberduckMenu_Refactor", items)
-        {
-        }
-
-        public override int DisplayOrder { get { return (int)RubberduckMenuItemDisplayOrder.Refactorings; } }
     }
 
+    public override int DisplayOrder => (int)RubberduckMenuItemDisplayOrder.Refactorings;
+}
+```
 There's pretty much no code, in every single implementation: only the `DisplayOrder` and `BeginGroup` properties can be overridden, and the `Key` is passed to the base constructor along with the child items.
 
-Every parent menu must receive an `IEnumerable<IMenuItem>` constructor parameter that contains its child items: Ninject needs to be told exactly what items to inject in each menu - for now, this is done in the `CommandBarsModule` class:
-
-        private IEnumerable<IMenuItem> GetRubberduckMenuItems()
-        {
-            return new IMenuItem[]
-            {
-                _kernel.Get<AboutCommandMenuItem>(),
-                _kernel.Get<OptionsCommandMenuItem>(),
-                _kernel.Get<RunCodeInspectionsCommandMenuItem>(),
-                _kernel.Get<ShowSourceControlPanelCommandMenuItem>(),
-                GetUnitTestingParentMenu(),
-                GetSmartIndenterParentMenu(),
-                GetRefactoringsParentMenu(),
-                GetNavigateParentMenu(),
-            };
-        }
-
-        private IMenuItem GetUnitTestingParentMenu()
-        {
-            var items = new IMenuItem[]
-            {
-                _kernel.Get<RunAllTestsCommandMenuItem>(),
-                _kernel.Get<TestExplorerCommandMenuItem>(),
-                _kernel.Get<AddTestModuleCommandMenuItem>(),
-                _kernel.Get<AddTestMethodCommandMenuItem>(),
-                _kernel.Get<AddTestMethodExpectedErrorCommandMenuItem>(),
-            };
-            return new UnitTestingParentMenu(items);
-        }
-
+Every parent menu must receive an `IEnumerable<IMenuItem>` constructor parameter that contains its child items. To be able to exactly specify which submenues and commands are available on each menu, corresponding functions exist in the IoC registration class `RubberduckIoCInstaller`:
+```csharp
+private Type[] NavigateMenuItems()
+{
+    return new[]
+    {
+        typeof(CodeExplorerCommandMenuItem),
+        typeof(RegexSearchReplaceCommandMenuItem),               
+        typeof(FindSymbolCommandMenuItem),
+        typeof(FindAllReferencesCommandMenuItem),
+        typeof(FindAllImplementationsCommandMenuItem)
+    };
+}
+```
 These methods determine what goes where. The order of the items in this code does not impact the actual order of menu items in the rendered menus - that's controlled by the `DisplayOrder` value of each item.
 
 ---
 
 # Inspections #
 
-All code inspections derive from the `InspectionBase` class. By convention, their names end with `Inspection`, and their `GetInspectionResults` implementation return objects whose name is the same as the inspection class, ending with `InspectionResult`.
+All code inspections derive from the `InspectionBase` class or its derived class `ParseTreeInspectionBase`. By convention, their names end with `Inspection`, and their `GetInspectionResults` implementation return objects whose name is the same as the inspection class, ending with `InspectionResult`.
 
-Here's the `VariableNotUsedInspection` implementation:
+Here is the `VariableNotUsedInspection` implementation:
+```csharp
+public sealed class VariableNotUsedInspection : InspectionBase
+{
+    public VariableNotUsedInspection(RubberduckParserState state) : base(state) { }
 
-    public sealed class VariableNotUsedInspection : InspectionBase
+    protected override IEnumerable<IInspectionResult> DoGetInspectionResults()
     {
-        public VariableNotUsedInspection(RubberduckParserState state)
-            : base(state)
-        {
-            Severity = CodeInspectionSeverity.Warning;
-        }
-
-        public override string Description { get { return RubberduckUI.VariableNotUsed_; } }
-        public override CodeInspectionType InspectionType { get { return CodeInspectionType.CodeQualityIssues; } }
-
-        public override IEnumerable<CodeInspectionResultBase> GetInspectionResults()
-        {
-            var declarations = UserDeclarations.Where(declaration =>
+        var declarations = State.DeclarationFinder.UserDeclarations(DeclarationType.Variable)
+            .Where(declaration =>
                 !declaration.IsWithEvents
-                && declaration.DeclarationType == DeclarationType.Variable
-                && declaration.References.All(reference => reference.IsAssignment));
+                && !IsIgnoringInspectionResultFor(declaration, AnnotationName)
+                && !declaration.References.Any());
 
-            return declarations.Select(issue => 
-                new IdentifierNotUsedInspectionResult(this, issue, ((dynamic)issue.Context).ambiguousIdentifier(), issue.QualifiedName.QualifiedModuleName));
-        }
+        return declarations.Select(issue => 
+            new DeclarationInspectionResult(this,
+                                 string.Format(InspectionResults.IdentifierNotUsedInspection, issue.DeclarationType.ToLocalizedString(), issue.IdentifierName),
+                                 issue,
+                                 new QualifiedContext<ParserRuleContext>(issue.QualifiedName.QualifiedModuleName, ((dynamic)issue.Context).identifier())));
     }
-
+}
+```
 All inspections should be `sealed` classes derived from `InspectionBase`, passing the `RubberduckParserState` into the base constructor.
 
-A noteworthy exception are Inspections that have to work on the `IParseTree` produced by the ANTLR parser instead of the resulting `Declaration`s. They should derive from `IParseTreeInspection` instead, which enables passing the `ParseTreeResults` generated in the `Inspector` for further analysis. The actual inspection work for these inspections is performed in the `Inspector` where the `IParseTree` in the `ParserState` is rewalked **once** for all `IParseTreeInspections` (to improve performance).
+A noteworthy exception are Inspections that have to work on the `IParseTree` produced by the ANTLR parser instead of the resulting `Declaration`s. They should derive from `ParseTreeInspectionBase` instead, which enables passing the `ParseTreeResults` generated in the `Inspector` for further analysis. The actual inspection work for these inspections is performed in the `Inspector` where the `IParseTree` in the `ParserState` is rewalked **once** for all `IParseTreeInspections` (to improve performance).
 
 The `Description` property returns a **format string** that is used for all inspection results as a description - for example, the description for `VariableNotUsedInspection` returns a localized string similar to `"Variable '{0}' is not used."`.
 
 The `InspectionType` property determines the type of inspection - this can be any of the `CodeInspectionType` enum values:
-
-    public enum CodeInspectionType
-    {
-        LanguageOpportunities,
-        MaintainabilityAndReadabilityIssues,
-        CodeQualityIssues
-    }
-
+```csharp
+public enum CodeInspectionType
+{
+    RubberduckOpportunities,
+    LanguageOpportunities,
+    MaintainabilityAndReadabilityIssues,
+    CodeQualityIssues,
+    Performance,
+}
+```
 The constructor must assign the default `Severity` level. Most inspections should default to `Warning`.
 
 > ### Guidelines for default severity level ###
 
->  - **Don't** use `DoNotShow`. That level effectively *disables* an inspection, and that should be done by the user.
+> - **Don't** use `DoNotShow`. That level effectively *disables* an inspection, and that should be done by the user. The exception is when implementing opposit pairs of inspections. Then the one we do not want to promote can default to `DoNotShow`.
 > - **Don't** use `Hint` level either. Leave that level for the user to use for inspections deemed of lower priority, but that they don't want to disable.
 > - **Do** use `Warning` if you're unsure.
 > - **Only** default an inspection to `Error` severity for inspections that can detect bugs and runtime errors. For example, an object variable is assigned without the `Set` keyword.
