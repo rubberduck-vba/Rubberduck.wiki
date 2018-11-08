@@ -115,16 +115,31 @@ The extend of property injection is governed by the `RubberduckPropertiesInspect
 
 All components have to be registered to the CW IoC container via an `IWindsorInstaller`. The `RubberduckIoCInstaller` in `Rubberduck.Main.Root` is our implementation of this interface. Here, you can find all component registrations for RD.
 
-To understand the registration it is helpful to consult [CW's documentation](https://github.com/castleproject/Windsor/blob/master/docs/README.md), in particular the part concerbing the [registration API](https://github.com/castleproject/Windsor/blob/master/docs/fluent-registration-api.md). Nonetheless, some guidance regarding constructs used in the `RubberduckIoCInstaller` is provided below.
+To understand the registration it is helpful to consult [CW's documentation](https://github.com/castleproject/Windsor/blob/master/docs/README.md), in particular the part concerning the [registration API](https://github.com/castleproject/Windsor/blob/master/docs/fluent-registration-api.md). Nonetheless, some guidance regarding constructs used in the `RubberduckIoCInstaller` is provided below.
 
 ## General Behaviour and Restrictions ##
+
+
+### Scopes/Lifestyles ###
+
+
+### There can Only be One Registration ###
+
+
+### Multi-Registration and Who Wins ###
 
 
 
 ## Individual Registration ##
 
 
+### Providing Specific Dependencies ### 
+
+
 ## Registration by Convention ##
+
+
+### Restricting Conventions ### 
 
 
 ## Factory Registration ##
