@@ -4,7 +4,7 @@ This page provides a high-level, non-exhaustive overview of the Rubberduck add-i
 
 ---
 
-### Code Explorer ###
+### [Code Explorer](https://github.com/rubberduck-vba/Rubberduck/wiki/Code-Explorer) ###
 
 A full-blown replacement for the VBE's *Project Explorer*; drill down to individual module members, see method signatures, `Const` declarations, enum & UDT members, and more.
 
