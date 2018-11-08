@@ -20,21 +20,21 @@
 
  * [Contributing](https://github.com/rubberduck-vba/Rubberduck/wiki/Contributing)
  * [Build process](https://github.com/rubberduck-vba/Rubberduck/wiki/Build-process)
- * [Internal Codebase Analysis](https://github.com/rubberduck-vba/Rubberduck/wiki/Internal-Codebase-Analysis)
- * [Strategies for managing COM object lifetime and release](https://github.com/rubberduck-vba/Rubberduck/wiki/Strategies-for-managing-COM-object-lifetime-and-release)
- * [COM Registration](https://github.com/rubberduck-vba/Rubberduck/wiki/COM-Registration)
- * [.NET to COM conversion documentation](https://github.com/rubberduck-vba/Rubberduck/wiki/.NET-to-COM-Conversion-Documentation)
- * [Projects & Workflow](https://github.com/rubberduck-vba/Rubberduck/wiki/Projects-%26-Workflow)
- * [Adding other Host Applications](https://github.com/rubberduck-vba/Rubberduck/wiki/Adding-a-new-Host-Application-to-Rubberduck)
  * [Architecture Overview](https://github.com/rubberduck-vba/Rubberduck/wiki/Architecture-Overview)
     - [Commands & Menus](https://github.com/rubberduck-vba/Rubberduck/wiki/Architecture-Overview#commands-and-menus)
     - [Code Inspections](https://github.com/rubberduck-vba/Rubberduck/wiki/Architecture-Overview#inspections)
+ * [IoC Container](https://github.com/rubberduck-vba/Rubberduck/wiki/IoC-Container)
  * [Parser State](https://github.com/rubberduck-vba/Rubberduck/wiki/RubberduckParserState)
     - [Declarations](https://github.com/rubberduck-vba/Rubberduck/wiki/RubberduckParserState#declarations)
     - [Refreshing the parser state](https://github.com/rubberduck-vba/Rubberduck/wiki/RubberduckParserState#refreshing-the-parser-state)
  * [The Parsing Process](https://github.com/rubberduck-vba/Rubberduck/wiki/The-Parsing-Process)
  * [How to view parse tree](https://github.com/rubberduck-vba/Rubberduck/wiki/Viewing-a-live-preview-of-parse-tree)
  * [UI Design Guidelines](https://github.com/rubberduck-vba/Rubberduck/wiki/UI-Design-Guidelines)  
+ * [Strategies for managing COM object lifetime and release](https://github.com/rubberduck-vba/Rubberduck/wiki/Strategies-for-managing-COM-object-lifetime-and-release)
+ * [COM Registration](https://github.com/rubberduck-vba/Rubberduck/wiki/COM-Registration)
+ * [Internal Codebase Analysis](https://github.com/rubberduck-vba/Rubberduck/wiki/Internal-Codebase-Analysis)
+ * [Projects & Workflow](https://github.com/rubberduck-vba/Rubberduck/wiki/Projects-%26-Workflow)
+ * [Adding other Host Applications](https://github.com/rubberduck-vba/Rubberduck/wiki/Adding-a-new-Host-Application-to-Rubberduck)
 
 ### Research ###
  * VBE Events
@@ -43,6 +43,7 @@
  * [ExtractMethod](https://github.com/rubberduck-vba/Rubberduck/wiki/Extract-Method-Refactoring-%3A-Workings---Determining-what-params-to-move)
 
  * [VB, VBA and VBE References](https://github.com/rubberduck-vba/Rubberduck/wiki/VB%2C-VBA-and-VBE-References)
+ * [.NET to COM conversion documentation](https://github.com/rubberduck-vba/Rubberduck/wiki/.NET-to-COM-Conversion-Documentation)
  * [Books on Programming](https://github.com/rubberduck-vba/Rubberduck/wiki/Books-on-Programming)
 
 ### Meta ###
