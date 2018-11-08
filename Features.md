@@ -40,6 +40,6 @@ Like in any modern IDE, refactorings help you clean up code by extracting method
 
 Customize indentation rules as needed, and then easily apply them to the current procedure, module, or project, in a single click. If you have the legacy 32-bit *Smart Indenter* installed, you will be prompted whether to import your indenter settings on first load.
 
-### AutoCompletion ###
+### [AutoCompletion](https://github.com/rubberduck-vba/Rubberduck/wiki/Autocompletion) ###
 
 Enhancements to the VBE's auto-completion completely change what typing in the editor feels like: suddenly autocompletion in VBA/VB6 is on par with Visual Studio and VB.NET!
