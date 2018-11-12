@@ -119,28 +119,177 @@ To understand the registration it is helpful to consult [CW's documentation](htt
 
 ## General Behaviour and Restrictions ##
 
+Before providing examples what the actual setup code in CW looks like, there are some general concepts and behaviours that need explaining. 
 
 ### Scopes/Lifestyles ###
+
+In CW, component registrations can have different _lifestyles_, in other IoC containers often called _scopes_. These determine how many instances are generated for a registration. There are quite a few lifestyles, but for RD, only two are really relevant.
+
+For registrations in transient lifestyle, each request gets its own instance of the concrete clas registered to the interface requested. For interfaces resolved by factories, this is usually the right scope. Generally, this lifestyle should be chosen if each user needs a separate set of data on its instance.
+
+For registrations in singleton scope, each request gets the sane instance of the concrete clas registered to the interface requested. There are two main reasons to use this lifestyle. First, objects that form a global repository or function as a global hub for specific interactions like the `RubberduckParserState` or the `IRewritingManager` require this lifestyle to ensure that everybody uses the same data and the same access point to specific functionality. Second, this scope can ease the memory burdon for concrete classes without state. However, any dependency of the object will remain in memory until the container gets disposed.
+
+In contrast to most other IoC containers, in CW singleton is the default lifestyle. Since this is not obvious, in RD it is preferred to always state the lifestyle explicitly.  
 
 
 ### There can Only be One Registration ###
 
+In CW, registrations belong to the implementing (concrete) type, not the interface. This is important to realize because CW does not support multiple registrations of the same (implementing) type. If you add a second registration, CW will issue an error at runtime. (This is one of the rasons you should always test whether RD actually loads after changing registrations.) 
+
+Generally, CW will not complain if a registration by convention covers an implementing type already registered; it simply ignores it in the convention. However, should a convention pick up an implementing type that gets registered via an individual registration later, the later registration will throw. Consequently, registrations by convention should come after individual registrations.
+
 
 ### Multi-Registration and Who Wins ###
 
+With CW, you can register as many implementing types with an interface as you want. This will result in a multi-registration. With the setup we use in RD, requesting and `IEnumerable<IInterface>` will yield a enumerable of all the concrete types in the (multi-)registration for `IInterface`.
+
+In the presence of a multi-registrations, it is still possible to request a single instance of the interface. In this case, the implementing type registered _first_ will be returned. This is different to a number of other IoC containers that return the one registered last. 
 
 
 ## Individual Registration ##
 
+A typical individual registration will consist of a call to `For<TInterface>` to specify the type(s) to be implemented, one to `ImplementedBy<TClass>` to specify the implementation and one specification of the lifestyle.
+
+```csharp
+container.Register(Component.For<RubberduckParserState, IParseTreeProvider, IDeclarationFinderProvider, IParseManager>()
+    .ImplementedBy<RubberduckParserState>()
+    .LifestyleSingleton());
+```
+
+The registration above showcases that up to five interfaces can be registered at the same time using the generic syntax.
+
 
 ### Providing Specific Dependencies ### 
 
+Sometimes, the concrete class implementing an interface either has a constructor parameter of a concrete type or has to use a different concrete implementation than the default registration for the parameter type. In these cases, one can use `DependsOn` to specify the dependency.
+
+The dependencies can be specified in different ways using the methods of the `Dependency` class.
+
+To specify a fixed value, you can use `OnValue<T>`:
+
+```csharp
+container.Register(Component.For<VBAPredefinedCompilationConstants>()
+    .ImplementedBy<VBAPredefinedCompilationConstants>()
+    .DependsOn(Dependency.OnValue<double>(double.Parse(_vbe.Version, CultureInfo.InvariantCulture)))
+    .LifestyleSingleton());
+```
+
+To overwrite the registration for a type in this registration, you can use `OnComponent<TInterface, TImplementing>`:
+
+```csharp
+container.Register(Component.For<VBAPreprocessorParser>()
+    .ImplementedBy<VBAPreprocessorParser>()
+    .DependsOn(Dependency.OnComponent<IParsePassErrorListenerFactory, PreprocessingParseErrorListenerFactory>())
+    .LifestyleSingleton());
+```
+
+To override the the resitration for specific constructor prarmeters by name, you can use `OnComponent(string paramName, Type implementingType)`: 
+
+```csharp
+container.Register(Component.For<IModuleParser>()
+    .ImplementedBy<ModuleParser>()
+    .DependsOn(Dependency.OnComponent("codePaneSourceCodeProvider", typeof(CodePaneSourceCodeHandler)),
+        Dependency.OnComponent("attributesSourceCodeProvider", typeof(SourceFileHandlerSourceCodeHandlerAdapter)))
+    .LifestyleSingleton());
+```
+
+
+## Registration of Already Existing Instances ##
+
+The CW IoC container allows to register already existing instances as implementations of a type. These will always act as registerd in singleton scope, no matter which lifestyle gets specified. (It is always the concrete instance you provided that gets returned.)
+
+```csharp
+container.Register(Component.For<IVBE>().Instance(_vbe));
+```  
+
+We only use this kind of registration to register the top-level COM objects handed to us on startup or immediately accuired from these. These cannot be generated by CW. 
 
 ## Registration by Convention ##
 
+Registering all types in RD individually would be rather cumbersome, so we use CW's capability to register components by convention. 
 
-### Restricting Conventions ### 
+```csharp
+container.Register(Classes.FromAssembly(assembly)
+    .IncludeNonPublicTypes()
+    .Where(type => type.Namespace != null
+            && !type.Namespace.StartsWith("Rubberduck.VBEditor.SafeComWrappers")
+            && !type.Name.Equals(nameof(SelectionChangeService))
+            && !type.Name.Equals(nameof(AutoCompleteService))
+            && !type.Name.EndsWith("Factory")
+            && !type.Name.EndsWith("ConfigProvider")
+            && !type.Name.EndsWith("FakesProvider")
+            && !type.GetInterfaces().Contains(typeof(IInspection))
+            && type.NotDisabledOrExperimental(_initialSettings))
+    .WithService.DefaultInterfaces()
+    .LifestyleTransient()
+```
+
+### Specifying the Implementing Types ###
+
+A registration by convention always starts with a specification of the implementing types for which to add a registration. Usually we use `Classes.FromAssembly(assembly)` or `Types.FromAssembly(assembly)` since we have multiple assemblies to load from. The difference between the version with `Classes` and with `Types` is that the formare only considers concrete classes wherease the latter also considers interfaces and abstract classes.
+
+We always add `IncludeNonPublicTypes` to enable registration of internal types in other assemblies. This allows us to make interfaces only used inside one project internal to remove any posible usage from outside.
+
+Next follows a restirction of the implementing types to register. We use two variants, the one using a prdicate via the `Where` method and one using `BasedOn<TInterface>`. The latter filters for implementations of the interface. 
+
+It is important to note that applying both `Where` and `BasedOn<T>` yields a _union_ of the filter results and _not the intersection_ of the results. In order to specify further a registration using `BasedOn<TInterface>` one has to use either `If` of `Unless`, which have the implied meaning.  
+
+```csharp
+container.Register(Classes.FromAssembly(assembly)
+    .IncludeNonPublicTypes()
+    .BasedOn<IInspection>()
+    .If(type => type.NotDisabledOrExperimental(_initialSettings))
+    .WithService.Base()
+    .LifestyleTransient());
+```
+
+### Specifying the Types to be Implemented ###
+
+The next part of convention is the type to be implemented, the _service_. There are several possibilities, two of which can be seen in the examples above. The version with `Base()` registers to the generic type in the call to `BasedOn<T>`, which has to be present for this to make sense. The version with `DefaultInterfaces()` registers a concrete implmentaton `ConcreteName` for all interfaces `IInterfaceName` such that the name `ConcreteName` contains `InterfaceName`. (Note the missing _I_.)
+
+It is also possible to specify the types to be implmented explicitely using `Select(Type[] types)`.
+```csharp
+container.Register(Classes.FromAssembly(assembly)
+    .IncludeNonPublicTypes()
+    .BasedOn<IParseTreeInspection>()
+    .If(type => type.NotDisabledOrExperimental(_initialSettings))
+    .WithService.Select(new[] { typeof(IInspection) })
+    .LifestyleTransient());
+```
+
+Further service specifications are `AllInterfaces()` and `Self()`, which do the obvious thing.   
+
+### Specifying Futher Configuaration ###
+
+Usually, the convention ends with the specification of the lifestyle of the registrations. However, there are two further clauses we use to modify the convention, `OnCreate` and `Configure`.
+
+The `OnCreate` method allows to perform actions right after createion of the implementing object. This can be used to perfor property injection. 
+```csharp
+container.Register(Component.For<IParentMenuItem>()
+    .ImplementedBy<TMenu>()
+    .LifestyleTransient()
+    .DependsOn(
+        Dependency.OnValue<int>(beforeIndex),
+        Dependency.OnComponentCollection<IEnumerable<IMenuItem>>(nonExperimentalMenuItems))
+    .OnCreate((kernel, item) => item.Parent = controls));
+```
+
+The `Configure` method allows to perform specifications like `DependsOn` on all registered components. We will see an example in the next section. 
+
+There are also versions `ConfigureFor<T>` and `ConfigureIf` that restrict the configuration to certain types, but we do not use them in RD.
 
 
 ## Factory Registration ##
 
+We register all our factory interfaces for the automagic factories by convention. This is done by simply adding the configuration `AsFactory()`.
+```csharp
+container.Register(Types.FromAssembly(assembly)
+    .IncludeNonPublicTypes()
+    .Where(type => type.IsInterface 
+                   && type.Name.EndsWith("Factory") 
+                   && !type.Name.Equals("IFakesFactory")
+                   && type.NotDisabledOrExperimental(_initialSettings))
+    .WithService.Self()
+    .Configure(c => c.AsFactory())
+    .LifestyleSingleton());
+```
