@@ -16,12 +16,12 @@ With a registration by convention, concrete classes get registered to interfaces
  - Code inspections must implement `IInspection` or `IParseInspection` depending on the nature of the inspection. In both cases, they automatically multi-register to `IInspection`, in transient scope. This means that resolving an `IEnumerable<IInspection>` will yield an enumerable containing all inspections.
  - Quickfixes have to implement `IQuickFix` and are automatically multi-registered to this interface in singleton scope, i.e. each requestor will get the same object.
  - Auto complete handlers must derive from `AutoCompleteHandlerBase` and are multi-registered to this class in transient scope.
- - Code metric providers must derive from 'CodeMetric` and are multi-registered to this class in singleton scope.
+ - Code metric providers must derive from `CodeMetric` and are multi-registered to this class in singleton scope.
  - All interfaces whose names end in `Factory` get registered as automatic factories implemented by the IoC container (see below) in singleton scope.
 
 ## Automagic Factories ##
 
-Our IoC container allows a special kind of registration factory interfaces that makes the container provide the implementation. More precisely, when registering an interface like
+Our IoC container allows a special kind of registration for factory interfaces that makes the container provide the implementation. More precisely, when registering an interface like
 ```csharp
 public interface ISomeFactory : IDisposable
 {
@@ -37,7 +37,7 @@ Note that such automagic factories should generally only be used with interfaces
 
 In the factory interface, multiple create methods of nearly any name can be mixed; `Create` is not a special name. CW only considers the method's signature in determining which is a creation method and which is a release method. The only restriction is that the IoC container must be able to resolve the return type using the parameters provided. If the parameters should come from CW itself, it can be omitted as CW will resolve that. But if the parameter itself is not resolvable using CW, you may get a runtime error failing to create the object. 
 
-For the create methods, there is one special naming convention: a create method of the form `GetSoemthing` uses a named registration `Something` to resolve the return type. So, be cautious not to start the methods with `Get` unless you know what you are doing.  
+For the create methods, there is one special naming convention: a create method of the form `GetSomething` uses a named registration `Something` to resolve the return type. So, be cautious not to start the methods with `Get` unless you know what you are doing.  
 
 Note that each automagic factory will keep a reference to all objects it has resolved in order to be able to dispose them when the IoC container gets disposed. This means that without further action the lifetime of the resolved objects is at least as long as that of the factory. To tackle this problem, each `void` method on the interface gets implemented as a release method, i.e. resolved components passed to these methods get released from the container and disposed if they implement `IDisposable`. Here, the names of the methods are irrelevant, with the exception of `Dispose`.
 
@@ -111,7 +111,7 @@ public class Foo : IDisposable
 
 ## Property Injection ##
 
-Our IoC container allows us to inject values into settable properties upon resolution. In general, this causes more problems than it solves, because there are a lot of classes with settable properties not intended to be filled upon construction. Consequently, we limit the scope of property injection. More precisely, properties only get injected into classes deriving from `ViewModelBase` and `CommandBase`. 
+Our IoC container allows us to inject values into settable properties upon resolution. In general, this causes more problems than it solves, because there are a lot of classes with settable properties not intended to be filled upon construction. Consequently, we limit the scope of property injection. More precisely, only properties of deriving from `CommandBase` get injected and only into classes deriving from `ViewModelBase`. 
 
 The scope of property injection is governed by the `RubberduckPropertiesInspector`.
 
@@ -128,11 +128,11 @@ Before providing examples what the actual setup code in CW looks like, there are
 
 ### Scopes/Lifestyles ###
 
-In CW, component registrations can have different _lifestyles_. Note that in other IoC containers, those are often called _scopes_. These determine how many instances are generated for a registration. There are quite a few lifestyles, but for RD, only two are really relevant.
+In CW, component registrations can have different _lifestyles_. Note that in other IoC containers, those are often called _scopes_. These determine how many instances are generated for a registration. There are quite a few lifestyles, but for RD, only two are really relevant: transient and singleton.
 
 For registrations in transient lifestyle, each request gets its own instance of the concrete class registered to the interface requested. For interfaces resolved by factories, this is usually the right scope. Generally, this lifestyle should be chosen if each user needs a separate set of data on its instance.
 
-For registrations in singleton scope, each request gets the sane instance of the concrete class registered to the interface requested. There are two main reasons to use this lifestyle. First, objects that form a global repository or function as a global hub for specific interactions like the `RubberduckParserState` or the `IRewritingManager` require this lifestyle to ensure that everybody uses the same data and the same access point to specific functionality. Second, this scope can ease the memory burden for concrete classes without state. However, any dependency of the object will remain in memory until the container gets disposed.
+For registrations in singleton scope, each request gets the same instance of the concrete class registered to the interface requested. There are two main reasons to use this lifestyle. First, objects that form a global repository or function as a global hub for specific interactions like the `RubberduckParserState` or the `IRewritingManager` require this lifestyle to ensure that everybody uses the same data and the same access point to specific functionality. Second, this scope can ease the memory burden for concrete classes without state. However, any dependency of the object will remain in memory until the container gets disposed.
 
 In contrast to most other IoC containers, in CW singleton is the default lifestyle. Since this is not obvious, in RD it is preferred to always state the lifestyle explicitly.  
 
@@ -146,7 +146,7 @@ Generally, CW will not complain if a registration by convention covers an implem
 
 ### Multi-Registration and Who Wins ###
 
-With CW, you can register as many implementing types with an interface as you want. This will result in a multi-registration. With the setup we use in RD, requesting and `IEnumerable<IInterface>` will yield a enumerable of all the concrete types in the (multi-)registration for `IInterface`.
+With CW, you can register as many implementing types with an interface as you want. This will result in a multi-registration. With the setup we use in RD, requesting an `IEnumerable<IInterface>` will yield an enumerable of all the concrete types in the (multi-)registration for `IInterface`.
 
 In the presence of a multi-registrations, it is still possible to request a single instance of the interface. In this case, the implementing type registered _first_ will be returned. This is different to a number of other IoC containers that return the one registered last. 
 
@@ -235,7 +235,7 @@ A registration by convention always starts with a specification of the implement
 
 We always add `IncludeNonPublicTypes` to enable registration of internal types in other assemblies. This allows us to make interfaces only used inside one project internal to remove any possible usage from outside the solution.
 
-Next follows a restriction of the implementing types to register. We use two variants, the one using a predicate via the `Where` method and one using `BasedOn<TInterface>`. The latter filters for implementations of the interface. 
+Next follows a restriction of the implementing types to register. We use two variants, one using a predicate via the `Where` method and one using `BasedOn<TInterface>`. The latter filters for implementations of the interface. 
 
 It is important to note that applying both `Where` and `BasedOn<T>` yields a _union_ of the filter results and _not the intersection_ of the results. In order to specify further a registration using `BasedOn<TInterface>` one has to use either `If` or `Unless`, which have the implied meaning.  
 
@@ -250,7 +250,7 @@ container.Register(Classes.FromAssembly(assembly)
 
 ### Specifying the Types to be Implemented ###
 
-The next part of convention is the type to be implemented, the _service_. There are several possibilities, two of which can be seen in the examples above. The version with `Base()` registers to the generic type in the call to `BasedOn<T>`, which has to be present for this to make sense. The version with `DefaultInterfaces()` registers interfaces to concrete types based on the names -- if the interface is named `IFoo`, it will connect to any concrete types named `Foo`, and that will be returned.
+The next part of convention is the type to be implemented, the _service_. There are several possibilities, two of which can be seen in the examples above. The version with `Base()` registers to the generic type in the call to `BasedOn<T>`, which has to be present for this to make sense. The version with `DefaultInterfaces()` registers interfaces to concrete types based on the names -- if the interface is named `IFoo`, it will connect to any concrete types containing `Foo` in its name, and that will be returned.
 
 It is also possible to specify the types to be implemented explicitly using `Select(Type[] types)`.
 ```csharp
@@ -299,4 +299,4 @@ container.Register(Types.FromAssembly(assembly)
     .LifestyleSingleton());
 ```
 
-As noted previously; those should be interfaces without a corresponding implementation. CW will provide the implementation. In case where we use concrete factories, those should be explicitly registered as an ordinary object without the `AsFactory()`. 
+As noted previously; those should be interfaces without a corresponding implementation. CW will provide the implementation. In cases where we use concrete factories, those should be explicitly registered as an ordinary object without the `AsFactory()`. 
