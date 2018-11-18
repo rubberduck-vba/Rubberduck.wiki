@@ -188,7 +188,7 @@ container.Register(Component.For<VBAPreprocessorParser>()
     .LifestyleSingleton());
 ```
 
-If you need to use a specific constructor for the type, you can use `OnComponent(string paramName, Type implementingType)`: 
+If you need to use different implementations for different constructor arguments of the same type, you can use `OnComponent(string paramName, Type implementingType)`: 
 
 ```csharp
 container.Register(Component.For<IModuleParser>()
