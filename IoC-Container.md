@@ -111,7 +111,7 @@ public class Foo : IDisposable
 
 ## Property Injection ##
 
-Our IoC container allows us to inject values into settable properties upon resolution. In general, this causes more problems than it solves, because there are a lot of classes with settable properties not intended to be filled upon construction. Consequently, we limit the scope of property injection. More precisely, only properties of deriving from `CommandBase` get injected and only into classes deriving from `ViewModelBase`. 
+Our IoC container allows us to inject values into settable properties upon resolution. In general, this causes more problems than it solves, because there are a lot of classes with settable properties not intended to be filled upon construction. Consequently, we limit the scope of property injection. More precisely, we only use it on classes deriving from `ViewModelBase` class and only for its properties deriving from `CommandBase` class. 
 
 The scope of property injection is governed by the `RubberduckPropertiesInspector`.
 
