@@ -8,6 +8,9 @@ The [VBA language Specification](http://interoperability.blob.core.windows.net/f
 ### Office VBA File Format Structure ###
 The [Office VBA File Format Structure](http://interoperability.blob.core.windows.net/files/MS-OVBA/[MS-OVBA].pdf) (PDF) from Microsoft.
 
+### Articles by Tony Jollans (former Word MVP) on VBA storage and decompression ###
+[Structured Storage](http://wordarticles.com/Articles/Formats/StructuredStorage.php) and [part 2](http://wordarticles.com/Articles/Formats/VBAStorage.php) and [Stream Decompression](http://wordarticles.com/Articles/Formats/StreamCompression.php).
+
 ## VBA SDK / APC ##
 
 ### Integrating VBA into your application ###
@@ -52,6 +55,8 @@ An [amusing article](http://www.desaware.com/tech/ipersiststream.aspx) about con
 The _The Unofficial TypeLib Format Specification_ is available for download from [TheirCorp](http://theircorp.byethost11.com/index.php?vw=TypeLib)
 
 ## VBA Project and Legacy Office File Format: OLE Structured Storage / Compound Binary File Format ##
+
+See the first 2 articles by Tony Jollans referred to earlier in this document.
 
 ### [MS-CFB]: Compound File Binary File Format ###
 Microsoft's official documentation for the [Compound Binary File Format](https://msdn.microsoft.com/en-us/library/dd942138.aspx)
