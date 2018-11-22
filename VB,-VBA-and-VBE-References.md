@@ -11,6 +11,9 @@ The [Office VBA File Format Structure](http://interoperability.blob.core.windows
 ### Articles by Tony Jollans (former Word MVP) on VBA storage and decompression ###
 [Structured Storage](http://wordarticles.com/Articles/Formats/StructuredStorage.php) and [part 2](http://wordarticles.com/Articles/Formats/VBAStorage.php) and [Stream Decompression](http://wordarticles.com/Articles/Formats/StreamCompression.php).
 
+### P-Code, ExCode and VBA ###
+A nice overview in PCodeDmp's [ReadMe.md](https://github.com/bontchev/pcodedmp/blob/master/README.md) file that describes the p-code storage and decoding of a module.
+
 ## VBA SDK / APC ##
 
 ### Integrating VBA into your application ###
