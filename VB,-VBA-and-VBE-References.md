@@ -8,6 +8,11 @@ The [VBA language Specification](http://interoperability.blob.core.windows.net/f
 ### Office VBA File Format Structure ###
 The [Office VBA File Format Structure](http://interoperability.blob.core.windows.net/files/MS-OVBA/[MS-OVBA].pdf) (PDF) from Microsoft.
 
+## VBA SDK / APC ##
+
+### Integrating VBA into your application ###
+A Tech Ed 2000 [presentation](http://archive.adaic.com/ase/ase02_01/bookcase/sprpts/microsoft_reports/tech_ed_2000/talks/4-307.ppt) giving an overview of the VBA SDK and APC.
+
 ## Office VBA ##
 
 ### Offline Office VBA Help Files ###
