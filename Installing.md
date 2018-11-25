@@ -15,6 +15,7 @@ If you want to contribute to the project, please see the [Contributing](https://
 Rubberduck is "officially" supported in the following VBE hosts:
 
  - Microsoft Office 2007 or higher
+ - Microsoft Visual Basic 6 SP6
 
 The add-in has been reported to work in Office 2000/2003 as well as a number of other non-Office hosts and we try to not restrict the add-in to any particular host. That said, we regularly test and develop against one of those host application:
 
