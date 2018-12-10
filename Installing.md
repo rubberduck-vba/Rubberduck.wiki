@@ -53,6 +53,13 @@ This is now included in the release as a shortcut in the start menu folder or at
 
 ---
 
+### Troubleshooting: High-DPI displays
+
+VB6 and some older VBA hosts may have difficulty displaying High-DPI settings above 125%. This is because these hosts are not DPI-aware, but Windows Presentation Foundation (as used by Rubberduck) is DPI-aware. This can lead to corrupted displays where the host elements are not scaled correctly once Rubberduck loads.
+
+To solve this under Windows 8.1 or 10, go to the Rubberduck general settings, tick the "Set DPI unaware" option and restart the host. For earlier Windows versions, use the "Windows XP scaling mode" under Advanced options when setting the system DPI.
+
+
 ### Troubleshooting: Rubberduck Add-In could not be loaded
 
 There's the odd chance that, despite following all of the above steps, you bring up the VBE and see this after installing:
