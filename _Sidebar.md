@@ -20,6 +20,7 @@
 
  * [Contributing](https://github.com/rubberduck-vba/Rubberduck/wiki/Contributing)
  * [Build process](https://github.com/rubberduck-vba/Rubberduck/wiki/Build-process)
+ * [Version bump](https://github.com/rubberduck-vba/Rubberduck/wiki/Version-bump)
  * [Architecture Overview](https://github.com/rubberduck-vba/Rubberduck/wiki/Architecture-Overview)
     - [Commands & Menus](https://github.com/rubberduck-vba/Rubberduck/wiki/Architecture-Overview#commands-and-menus)
     - [Code Inspections](https://github.com/rubberduck-vba/Rubberduck/wiki/Architecture-Overview#inspections)
