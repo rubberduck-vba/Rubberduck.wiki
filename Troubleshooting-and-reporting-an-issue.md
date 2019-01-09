@@ -59,7 +59,7 @@ If you find that loading Rubberduck results in a crash, one thing you can try to
 
 ## VBE & Rubberduck crashes, no config file exists
 
-Note that if the `rubberduck.config` file is missing, this is a serious error and should be reported. However, you can do some additional troubleshooting by creating the file manually. Here is a minimal working example you can use to get Rubberduck to load. Note this does not include additional sections; only the `GeneralSettings` which are required for Rubberduck to function.
+Note that if the `rubberduck.config` file is missing, this is normal since the `rubberduck.config` file is only created if the configuration is customized in some way. However, you can do some additional troubleshooting by creating the file manually. Here is a minimal working example you can use to get Rubberduck to load. Note this does not include additional sections; only the `GeneralSettings` which are required for Rubberduck to function.
 
 ```
 <?xml version="1.0" encoding="utf-8"?>
