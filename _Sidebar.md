@@ -2,7 +2,8 @@
 
 - [**Home**](https://github.com/rubberduck-vba/Rubberduck/wiki#toc)
 - [**Installing**](https://github.com/rubberduck-vba/Rubberduck/wiki/Installing)
-- [**Troubleshooting and reporting an issue**](https://github.com/rubberduck-vba/Rubberduck/wiki/Troubleshooting-and-reporting-an-issue)- [**User Interface**](https://github.com/rubberduck-vba/Rubberduck/wiki/User-Interface)
+- [**Troubleshooting and reporting an issue**](https://github.com/rubberduck-vba/Rubberduck/wiki/Troubleshooting-and-reporting-an-issue)
+- [**User Interface**](https://github.com/rubberduck-vba/Rubberduck/wiki/User-Interface)
 - [**Features**](https://github.com/rubberduck-vba/Rubberduck/wiki/Features)
  * [Code Explorer](https://github.com/rubberduck-vba/Rubberduck/wiki/Code-Explorer)
  * [Refactorings](https://github.com/rubberduck-vba/Rubberduck/wiki/Refactorings)
