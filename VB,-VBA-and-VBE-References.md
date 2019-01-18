@@ -57,6 +57,9 @@ An [amusing article](http://www.desaware.com/tech/ipersiststream.aspx) about con
 ### The Unofficial TypeLib Format Specification by Theircorp ###
 The _The Unofficial TypeLib Format Specification_ is available for download from [TheirCorp](http://theircorp.byethost11.com/index.php?vw=TypeLib)
 
+### Inside COM+: Base Services by Guy Eddon and Henry Eddon ###
+This is available in an HTML edition [at this link](https://thrysoee.dk/InsideCOM+/).
+
 ## VBA Project and Legacy Office File Format: OLE Structured Storage / Compound Binary File Format ##
 
 See the first 2 articles by Tony Jollans referred to earlier in this document.
