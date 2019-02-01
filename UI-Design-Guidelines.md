@@ -73,16 +73,21 @@ All toolwindows that require parser state should include a toolbar that contains
 
 ## Dialogs ##
 
-Modal dialogs should be implemented as a WinForms form containing only a single control which is a WPF `ElementHost`. It is not possible to expose dialogs as a WPF window in a VBA Addin. Thus, they need to be wrapped in a WinForms dialog. Due to that requirement, the project must implement two-layered approach for managing the UI. The WinForms dialog should use the MVP pattern while the WPF XAML contained within the `ElementHost` control should use the MVVM pattern. Thus, to implement a dialog for a feature `xxx` that is invoked by a menu command, we require those classes:
+Modal dialogs should be implemented as a WinForms form containing only a single control which is a WPF `ElementHost`. It is not possible to expose dialogs as a WPF window in a VBA Addin. Thus, they need to be wrapped in a WinForms dialog. The WinForms dialog should use the MVP pattern while the WPF XAML contained within the `ElementHost` control should use the MVVM pattern.
+
+Due to that requirement, the project must implement two-layered approach for managing the UI. We make use of generic classes to help abstract out the common tasks and setups, enabling us to focus on the custom behaviors for each refactoring. Thus, to implement a dialog for a feature `xxx` that is invoked by a menu command, we require those classes:
 
 * `xxxCommand.cs` == Implements `ICommand` interface
-* `xxxDialog.cs` == WinForms dialog itself, the V of the WinForms MVP pattern
 * `xxxView.xaml` == XAML form for WPF, used in the WinForm's `ElementHost` and is the V of WPF's MVVM pattern
-* `xxxPresenter.cs` == The (P)resenter for the WinForm's MVP pattern
-* `xxxViewModel.cs` == The ViewModel (VM) for the WPF's MVVM pattern; should contain all of UI logic specific to the feature
+* `xxxPresenter.cs` == The (P)resenter for the WinForm's MVP pattern, should derive from `RefactoringPresenterBase` class
+* `xxxViewModel.cs` == The ViewModel (VM) for the WPF's MVVM pattern; should contain all of UI logic specific to the feature and must derive from `RefactoringViewModelBase` class.
 * `xxxModel.cs` == The (M)odel containing only data for both WinForms' MVP and WPF's MVVM pattern. Note that the WinForms dialog shouldn't use the model directly; it should be simply passed through to the WPF.
 
-WinForms' presenter should be the starting point, created from a factory. The model and other dependencies such as parser state or indenter should be then passed to the factory's `Create` method. The presenter should in turn pass in the model to the WPF's MVVM pattern so that it has the data and instantiate the ViewModel for the contained WPF `ElementHost` control. Furthermore, the presenter should listen for the dialog's Close event so that it can then return the DialogResult which should be used by the invoking `Command` class to decide whether to proceed with the refactoring. The ViewModel should be the one responsible for performing the validation of data in the model and dictating what actions are allowable. Thus, the WinForms dialog should be simply a container to the WPF UI and pass through the model and returning the result from the WPF. 
+Note that normally you do not need to create a WinForms dialog yourself. The `RefactoringPresenterBase` will use the generic `RefactoringDialogBase` which is generally suitable for all purposes, allowing you to focus mainly on the WPF layer. The presenter also should provide the static `DialogData`, which includes customizations for the dialog's caption, the initial/minimum sizes allowed for the dialog. 
+
+The ViewModel must derive from the `RefactoringViewModelBase` so that the `RefactoringPresenterBase` and `RefactoringDialogBase` will be able to use the view model in their internal operations. 
+
+WinForms' presenter should be the starting point, created from a factory. The model should be created by the `Refactoring` class and then provided to the presenter. The presenter should in turn pass in the model to the WPF's MVVM pattern so that it has the data and instantiate the ViewModel for the contained WPF `ElementHost` control. Furthermore, the presenter will listen for the dialog's Close event so that it can then return the `DialogResult` which should be used by the invoking `Refactoring` class to decide whether to proceed with the refactoring. The ViewModel should be the one responsible for performing the validation of data in the model and dictating what actions are allowable. Thus, the WinForms dialog should be simply a container to the WPF UI and pass through the model and returning the result from the WPF. 
 
 Note that most dialogs are typically a refactoring, so we usually also implement a `xxxRefactoring` class which is then invoked by the `xxxCommand` class, calling the `Refactor` method when there is a valid result from the dialog.
 
