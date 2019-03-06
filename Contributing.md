@@ -2,6 +2,8 @@
 
 Thank you for forking our project! Before you can submit a pull request, there are a number of steps that need to be completed.
 
+For a smooth setup, have your local clone in a path without special characters, e.g. `C:\Dev\GitHub\Rubberduck`. Some build components (`heat.exe`) have been reported to throw errors given special characters in the path, e.g. `C:\Dev\C#\Rubberduck`.
+
 ### Building
 
 Because we have custom build system and some dependencies, it is best to build the whole solution. The debug release will be based on the `Rubberduck.Deployment` project and because that project depends on several other projects it is almost the last to build. Though the actual files used for addin come from other projects (e.g. `Rubberduck.Core`), the registration will be done using the `Rubberduck.Deployment`'s path. The project additionally will do some configurations, including executing powershell scripts and editing the registry to maintain the COM registration automatically. We try to make that project automated as much as contributors should not have to tweak it to get building. For those interested, refer to [Build Process](https://github.com/rubberduck-vba/Rubberduck/wiki/Build-process) for details within the `Rubberduck.Deployment` project.
