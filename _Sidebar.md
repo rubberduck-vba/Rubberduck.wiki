@@ -50,6 +50,7 @@
 ### Meta ###
  * [Road Map](https://github.com/rubberduck-vba/Rubberduck/wiki/Roadmap)
  * [Tag Wiki](https://github.com/rubberduck-vba/Rubberduck/wiki/Tag-Wiki)
+ * [Release Process](https://github.com/rubberduck-vba/Rubberduck/wiki/Releasing-Rubberduck)
 
 - [**ReadMe**](https://github.com/rubberduck-vba/Rubberduck/blob/master/README.md)
 - [**rubberduckvba.com**](http://www.rubberduckvba.com/)
