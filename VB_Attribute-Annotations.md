@@ -18,7 +18,7 @@ When synchronizing attributes, this will add or update the module's `VB_Descript
 
 Class modules have more attributes that control their visibility and usage:
 
- - 'VB_PredeclaredId` is normally `False` (`True` for UserForm modules). Use the `'@PredeclaredId` annotation to make it `True`. Classes with a predeclared ID have a global-scope instance that's named after the class. While we do not recommend using this default instance for global state, this is extremely useful for creating and exposing *factory methods* and *pure functions*, among other things.
+ - `VB_PredeclaredId` is normally `False` (`True` for UserForm modules). Use the `'@PredeclaredId` annotation to make it `True`. Classes with a predeclared ID have a global-scope instance that's named after the class. While we do not recommend using this default instance for global state, this is extremely useful for creating and exposing *factory methods* and *pure functions*, among other things.
  - `VB_Exposed` is normally `False`. Use the `'@Exposed` annotation to make it `True`. Exposed classes can be accessed/consumed from other VBA projects. This attribute is also modifiable by editing the *Instancing* property of the class.
 
 Fields can have a description too:
@@ -37,5 +37,5 @@ Members can also have attributes. For `Property` procedures, the attribute is ty
 
 Class module members can have more attributes:
 
- - 'VB_UserMemId` with a value of `0`, makes a member the class' *default member*. Use the `'@DefaultMember` annotation to control this specific attribute value - note that only one member of the class can be the default member. For collection classes, by convention this member is an indexed `Property Get` procedure named `Item`. The default member of an object can be invoked implicitly - use judiciously, since this is very much double-edged.
+ - `VB_UserMemId` with a value of `0`, makes a member the class' *default member*. Use the `'@DefaultMember` annotation to control this specific attribute value - note that only one member of the class can be the default member. For collection classes, by convention this member is an indexed `Property Get` procedure named `Item`. The default member of an object can be invoked implicitly - use judiciously, since this is very much double-edged.
  - `VB_UserMemId` with a value of `-4`, marks a member as the enum provider function for a collection class that can be iterated with a `For Each` loop. This member is typically a `Function` or `Property Get` procedure named `NewEnum`, that returns an `IUnknown`, wrapping an internal collection's own hidden `[_NewEnum]` member. Use the `'@Enumerator` annotation to identify that member in code.
