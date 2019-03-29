@@ -14,7 +14,7 @@
     - [Quick Start](https://github.com/rubberduck-vba/Rubberduck/wiki/Unit-Testing#quickstart)
     - [AssertClass](https://github.com/rubberduck-vba/Rubberduck/wiki/Unit-Testing#the-assert-class)
     - [Example](https://github.com/rubberduck-vba/Rubberduck/wiki/Unit-Testing#example)
-
+ * [Controlling VB_Attribute values with annotation comments](https://github.com/rubberduck-vba/Rubberduck/wiki/VB_Attribute-Annotations)
 
 ### Developer Documentation ###
 
