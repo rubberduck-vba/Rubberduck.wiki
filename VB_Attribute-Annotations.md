@@ -25,6 +25,8 @@ Fields can have a description too:
 
  - `VB_VarDescription` attributes control the description string of module fields. Use the `'@VariableDescription` annotation on the line immediately above a field's declaration, to specify a description string for that variable.
 
+## Member Annotations
+
 Members can also have attributes. For `Property` procedures, the attribute is typically added to the `Get` member. Member attributes use a similar syntax as module attributes, but the member name needs to qualify the attribute. For example:
 
     Sub DoSomething
