@@ -31,7 +31,7 @@ The release process for a green release is the following:
  0. Get a release date and put in the work :)
  1. Open a PullRequest from `next` to `master`
  2. Write a release note draft
- 3. Prepare a "Version Bump" PullRequest (into `next`) that adjusts the version specification (e.g. #4873)
+ 3. Prepare a "Version Bump" PullRequest (into `next`) that adjusts the version specification (e.g. #4873, see ["Version Bump"](https://github.com/rubberduck-vba/Rubberduck/wiki/Version-bump))
  4. Do the actual releasing:
 
       - Merge the release PullRequest
