@@ -26,8 +26,6 @@ That said, Rubberduck aims to be compatible with any Visual Basic host that supp
 
 There are many more hosts out there, too many to test against. If you do find an issue, by all means, please [share on GitHub](https://github.com/rubberduck-vba/Rubberduck/issues)! We will do our best to reproduce and resolve it.
 
----
-
 ## Installing for non-admin users
 
 NOTE: Not all VBA hosts may support per-user installation. This has been tested on most VBA hosts but there are at least one known case where this doesn't work and requires an admin install (Sage in this case). However, Office hosts should work. VB6 generally expects admin rights, so if you want to use Rubberduck in VB6 it's recommended to install for all users.
@@ -51,14 +49,11 @@ If you want to create a login script and use it as a company-wide policy, the fo
 
 This is now included in the release as a shortcut in the start menu folder or at `C:\ProgramData\Rubberduck\Rubberduck.RegisterAddIn.bat`
 
----
-
 ### Troubleshooting: High-DPI displays
 
 VB6 and some older VBA hosts may have difficulty displaying High-DPI settings above 125%. This is because these hosts are not DPI-aware, but Windows Presentation Foundation (as used by Rubberduck) is DPI-aware. This can lead to corrupted displays where the host elements are not scaled correctly once Rubberduck loads.
 
 To solve this under Windows 8.1 or 10, go to the Rubberduck general settings, tick the "Set DPI unaware" option and restart the host. For earlier Windows versions, use the "Windows XP scaling mode" under Advanced options when setting the system DPI.
-
 
 ### Troubleshooting: Rubberduck Add-In could not be loaded
 
@@ -96,7 +91,6 @@ You should see these output messages:
 > assembly a strong name and re-register it.
 >
 > **Types registered successfully**
----
 
 ### Troubleshooting: Rubberduck settings in Registry 
 
