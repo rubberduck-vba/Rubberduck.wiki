@@ -14,17 +14,15 @@ If you want to contribute to the project, please see the [Contributing](https://
 
 Rubberduck is "officially" supported in the following VBE hosts:
 
- - Microsoft Office 2007 or higher
+ - Microsoft Office 2000 or higher
  - Microsoft Visual Basic 6 SP6
 
-The add-in has been reported to work in Office 2000/XP/2003 as well as a number of other non-Office hosts and we try to not restrict the add-in to any particular host. That said, we regularly test and develop against one of those host application:
+Rubberduck aims to be compatible with any Visual Basic host that supports the [IDTExtensibility2](https://docs.microsoft.com/en-us/dotnet/api/extensibility.idtextensibility2?view=visualstudiosdk-2017) interface. The development team regularly test against the following hosts:
 
- - Microsoft Office Excel
- - Microsoft Office Access
- - Microsoft Office Word
- - Microsoft Office PowerPoint
+ - Microsoft Office 2010 onwards (32 and 62 bit)
+ - Microsoft Visual Basic 6 SP6
 
-For that reason, we can't guarantee 100% compatibility with all hosts. If you do find an issue, by all means, please [share on GitHub](https://github.com/rubberduck-vba/Rubberduck/issues)!
+There are many more hosts out there, too many to test against. If you do find an issue, by all means, please [share on GitHub](https://github.com/rubberduck-vba/Rubberduck/issues)! We will do our best to reproduce and resolve it.
 
 ---
 
