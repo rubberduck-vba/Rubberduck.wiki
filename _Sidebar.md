@@ -2,7 +2,7 @@
 
 - [**Home**](https://github.com/rubberduck-vba/Rubberduck/wiki#toc)
 - [**Installing**](https://github.com/rubberduck-vba/Rubberduck/wiki/Installing)
- * [Supported Hosts] (https://github.com/rubberduck-vba/Rubberduck/wiki/#Installing#supported-hosts)
+  - [Supported Hosts] (https://github.com/rubberduck-vba/Rubberduck/wiki/Installing#supported-hosts)
 - [**Troubleshooting and reporting an issue**](https://github.com/rubberduck-vba/Rubberduck/wiki/Troubleshooting-and-reporting-an-issue)
 - [**User Interface**](https://github.com/rubberduck-vba/Rubberduck/wiki/User-Interface)
 - [**Features**](https://github.com/rubberduck-vba/Rubberduck/wiki/Features)
