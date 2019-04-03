@@ -12,6 +12,8 @@ If you want to contribute to the project, please see the [Contributing](https://
    - Windows Vista RTM, Windows Vista SP1 and Windows 7 RTM are not supported
    - Windows prior to Windows 10 may require installation of the .NET framework
 
+## Supported Hosts
+
 Rubberduck is "officially" supported in the following VBE hosts:
 
  - Microsoft Office 2000 or higher
