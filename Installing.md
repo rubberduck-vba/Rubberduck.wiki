@@ -17,7 +17,7 @@ Rubberduck is "officially" supported in the following VBE hosts:
  - Microsoft Office 2000 or higher
  - Microsoft Visual Basic 6 SP6
 
-Rubberduck aims to be compatible with any Visual Basic host that supports the [IDTExtensibility2](https://docs.microsoft.com/en-us/dotnet/api/extensibility.idtextensibility2?view=visualstudiosdk-2017) interface. The development team regularly test against the following hosts:
+That said, Rubberduck aims to be compatible with any Visual Basic host that supports the [IDTExtensibility2](https://docs.microsoft.com/en-us/dotnet/api/extensibility.idtextensibility2?view=visualstudiosdk-2017) interface. The development team regularly test against the following hosts:
 
  - Microsoft Office 2010 onwards (32 and 64 bit)
  - Microsoft Visual Basic 6 SP6
