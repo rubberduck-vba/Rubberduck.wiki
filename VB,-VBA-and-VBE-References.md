@@ -73,6 +73,9 @@ An nice overview of [structured storage (PDF)](https://www.openoffice.org/sc/com
 ### Persistence of Data Whitepaper by Dan Appleman ###
 An overview [whitepaper](http://www.desaware.com/tech/persist.aspx) on persistence/serialization formats, with an emphasis on OLE Structured Storage, by Dan Appleman
 
+### Classic COM and .NET interop comparison ###
+
+Provides [a detailed explanation](https://www.codeproject.com/Articles/990/Understanding-Classic-COM-Interoperability-With-NE) on how things are done in classic COM and then show how it is done in the interop for .NET.
 ## WordBasic ##
 
 ### The WordBasic Help file ##
