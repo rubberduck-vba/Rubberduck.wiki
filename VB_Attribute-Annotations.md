@@ -34,7 +34,7 @@ Members can also have attributes. For `Property` procedures, the attribute is ty
     Attribute DoSomething.VB_Description = "Does something"
     End Sub
 
- - `VB_Description` controls the description string of the procedure.
+ - `VB_Description` controls the description string of the procedure; use the `@Description` annotation to determine its value.
 
 Class module members can have more attributes:
 
