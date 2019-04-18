@@ -29,8 +29,9 @@ Fields can have a description too:
 
 Members can also have attributes. For `Property` procedures, the attribute is typically added to the `Get` member. Member attributes use a similar syntax as module attributes, but the member name needs to qualify the attribute. For example:
 
+    '@Description("Does something")
     Sub DoSomething
-    Attribute DoSomething.Description = "Does something"
+    Attribute DoSomething.VB_Description = "Does something"
     End Sub
 
  - `VB_Description` controls the description string of the procedure.
