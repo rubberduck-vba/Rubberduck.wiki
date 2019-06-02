@@ -6,7 +6,7 @@
 
 This inspection finds functions that are implicitly returning a `Variant` value.
 
-###Example:
+### Example:
 
 Function `GetFoo` is returning an implicit `Variant` value:
 
@@ -17,7 +17,7 @@ Function `GetFoo` is returning an implicit `Variant` value:
 
 ---
 
-###QuickFixes
+### QuickFixes
 
 **QuickFix:** *Return explicit Variant*
 
