@@ -6,7 +6,7 @@
 
 This inspection finds procedure calls made using the obsolete `Call` keyword.
 
-###Example:
+### Example:
 
 Call to procedure `DoSomething` is using an obsolete language syntax:
 
@@ -16,7 +16,7 @@ The `Call` keyword exists in modern-day VBA only for backward compatibility. New
 
 ---
 
-###QuickFixes
+### QuickFixes
 
 **QuickFix:** *Remove obsolete statement*
 
