@@ -6,7 +6,7 @@
 
 This inspection finds instructions that declare multiple identifiers.
 
-###Example:
+### Example:
 
 This instruction declares multiple identifiers:
 
@@ -16,7 +16,7 @@ Although it's allowed by the language, declaring multiple identifiers on the sam
 
 ---
 
-###QuickFixes
+### QuickFixes
 
 **QuickFix:** *Separate multiple declarations into multiple instructions*
 
