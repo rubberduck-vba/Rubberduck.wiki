@@ -6,7 +6,7 @@
 
 This inspection finds public fields declared with the obsolete `Global` access modifier.
 
-###Example:
+### Example:
 
 Field `foo` is declared with the obsolete `Global` access modifier:
 
@@ -16,7 +16,7 @@ Field `foo` is declared with the obsolete `Global` access modifier:
 
 ---
 
-###QuickFixes
+### QuickFixes
 
 **QuickFix:** *Replace 'Global' access modifier with 'Public'*
 
