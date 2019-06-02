@@ -6,7 +6,7 @@
 
 This inspection finds procedure parameters that are passed by reference, but never assigned to.
 
-###Example:
+### Example:
 
 Parameter `foo` is passed `ByRef`, but is never assigned to - passing it `ByVal` would be more appropriate:
 
@@ -18,7 +18,7 @@ A `ByRef` parameter can technically be reassigned by the called procedure, and t
 
 ---
 
-###QuickFixes
+### QuickFixes
 
 **QuickFix:** *Pass parameter by value*
 
