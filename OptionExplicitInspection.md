@@ -6,7 +6,7 @@
 
 This inspection finds modules that do not specify `Option Explicit`
 
-###Example:
+### Example:
 
 This module does not specify `Option Explicit`
 
@@ -20,7 +20,7 @@ VBA will happily compile and run this code, even though `bar` isn't declared any
 
 ---
 
-###QuickFixes
+### QuickFixes
 
 **QuickFix:** *Specify Option Explicit*
 
