@@ -6,7 +6,7 @@
 
 This inspection finds code modules that specify `Option Base 1`.
 
-###Example:
+### Example:
 
     Option Base 1
 
@@ -14,7 +14,7 @@ This code is potentially confusing, because arrays typically have a base index o
 
 ---
 
-###QuickFixes
+### QuickFixes
 
 This inspection does not have any quickfix implemented in version 1.2; future versions may include one.
 
