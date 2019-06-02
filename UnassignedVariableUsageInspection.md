@@ -1,4 +1,4 @@
-###(disabled)
+### (disabled)
 
 **Description:** *Use of unassigned variable*
 
@@ -8,7 +8,7 @@
 
 This inspection finds all usages of unassigned variables.
 
-###Example:
+### Example:
 
 Field `foo` is referenced, but it's never assigned.
 
@@ -22,7 +22,7 @@ When a variable is used, but never assigned, it's unlikely that the code is doin
 
 ---
 
-###QuickFixes
+### QuickFixes
 
 **QuickFix:** *Remove usage (breaks code)*
 
