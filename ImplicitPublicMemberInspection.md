@@ -6,7 +6,7 @@
 
 This inspection finds procedure members (`Sub`, `Function` and `Property`) that are implicitly public.
 
-###Example:
+### Example:
 
 Function `GetFoo` is implicitly public:
 
@@ -17,7 +17,7 @@ If an access modifier isn't specified, a procedure member is `Public` by default
 
 ---
 
-###QuickFixes
+### QuickFixes
 
 **QuickFix:** *Specify Public access modifier explicitly*
 
