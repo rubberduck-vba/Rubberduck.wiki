@@ -6,7 +6,7 @@
 
 This inspection finds comments that are marked by a `Rem` instruction.
 
-###Example:
+### Example:
 
 Parameter `foo` is implicitly passed `ByRef` in this method signature:
 
@@ -17,7 +17,7 @@ The `Rem` instruction exists in VBA only for backward compatibility reasons. New
 
 ---
 
-###QuickFixes
+### QuickFixes
 
 **QuickFix:** *Replace 'Rem' usage with a single-quote comment marker*
 
