@@ -6,7 +6,7 @@
 
 This inspection finds function procedures that don't assign their return value.
 
-###Example:
+### Example:
 
 Function `DoSomething` below seems to return an `Integer`, but because it is never assigned, it will always return `0`:
 
@@ -20,7 +20,7 @@ This code is confusing, because a maintainer would expect `DoSomething` to retur
 
 ---
 
-###QuickFixes
+### QuickFixes
 
 **QuickFix:** *Convert function to procedure*
 
