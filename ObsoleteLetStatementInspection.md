@@ -6,7 +6,7 @@
 
 This inspection finds assignments made using the obsolete `Let` keyword.
 
-###Example:
+### Example:
 
 Parameter `foo` is assigned using the obsolete `Let` keyword.
 
@@ -17,7 +17,7 @@ In older version of the language, the `Let` keyword was required for value assig
 
 ---
 
-###QuickFixes
+### QuickFixes
 
 **QuickFix:** *Remove obsolete statement*
 
