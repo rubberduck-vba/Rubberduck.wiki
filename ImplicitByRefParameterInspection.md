@@ -6,7 +6,7 @@
 
 This inspection finds procedure parameters that are implicitly passed by reference.
 
-###Example:
+### Example:
 
 Parameter `foo` is implicitly passed `ByRef` in this method signature:
 
@@ -17,7 +17,7 @@ This code is potentially confusing, because it assumes the maintainer knows VBA 
 
 ---
 
-###QuickFixes
+### QuickFixes
 
 **QuickFix:** *Pass parameter by reference explicitly*
 
