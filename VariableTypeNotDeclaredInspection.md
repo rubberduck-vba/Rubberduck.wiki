@@ -6,7 +6,7 @@
 
 This inspection finds declarations without an explicit `As` type declared, and without a *type hint*.
 
-###Example:
+### Example:
 
 `foo` is an implicit `Variant` in the below fairly common beginner mistake:
 
@@ -14,7 +14,7 @@ This inspection finds declarations without an explicit `As` type declared, and w
 
 ---
 
-###QuickFixes
+### QuickFixes
 
 **QuickFix:** *Declare as explicit Variant*
 
