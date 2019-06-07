@@ -1,2 +1,3 @@
-[rubberduckvba.com](http://www.rubberduckvba.com) | [![Twitter](http://i.stack.imgur.com/8McaC.png) @rubberduckvba](https://twitter.com/rubberduckvba) | ![image](https://cloud.githubusercontent.com/assets/5751684/16168855/a7ed52ca-34e5-11e6-9194-37da32cbdcb4.png)
- contact@rubberduckvba.com
+<a href="http://www.rubberduckvba.com"><img src="https://user-images.githubusercontent.com/5751684/59075925-3746a680-88a1-11e9-8788-57e737375642.png" width=16 /></a> [rubberduckvba.com](http://www.rubberduckvba.com) | <a href="https://twitter.com/rubberduckvba"><img src="https://user-images.githubusercontent.com/5751684/59075510-f9488300-889e-11e9-9950-ef9848e61ef8.png" width="16" /></a> <a href="https://twitter.com/rubberduckvba">@rubberduckvba</a> | ![email](https://cloud.githubusercontent.com/assets/5751684/16168855/a7ed52ca-34e5-11e6-9194-37da32cbdcb4.png)
+ contact@rubberduckvba.com  
+<sub>&copy; 2019 Rubberduck Project Contributors</sub>  
