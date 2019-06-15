@@ -39,6 +39,7 @@
  * [Internal Codebase Analysis](https://github.com/rubberduck-vba/Rubberduck/wiki/Internal-Codebase-Analysis)
  * [Projects & Workflow](https://github.com/rubberduck-vba/Rubberduck/wiki/Projects-%26-Workflow)
  * [Adding other Host Applications](https://github.com/rubberduck-vba/Rubberduck/wiki/Adding-a-new-Host-Application-to-Rubberduck)
+ * [Inspections XML-Doc](https://github.com/rubberduck-vba/Rubberduck/wiki/Inspections-xml-doc)
 
 ### Research ###
  * VBE Events
