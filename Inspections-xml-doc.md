@@ -7,28 +7,28 @@ The project's website is now downloading this xml file to extract the documentat
 In order for this to work, xml documentation for inspection classes must follow a number of rather strict rules:
 
  - **Rubberduck's parser must be able to parse the VBA code examples**; keep in mind that precompiler directives (e.g. `#If`, `#Const`, etc.) are handled in a separate parser - the website does not "pre-process" the code samples, so precompiler directives are not allowed.
- - Not all inspections need examples, but when they do, the first example must be an example of code that triggers the inspection.
- - If more examples are provided, they must be examples of code that do **NOT** trigger the inspection.
+ - Not all inspections need or even *can* have examples, and that's fine.
  - Website does not honor any html formatting present in the xml documentation.
 
 The structure of an inspection's xml-doc comment must be as follows:
 
 ```xml
-    <summary>
+    <summary hidden="false">
     short, single-sentence description of the inspection that comfortably reads in IntelliSense.
     </summary>
     <why>
     a paragraph that describes the reasoning of the inspection in details.
     </why>
     <reference name="RequiredLibrary" />
-    <example>
+    <hostapp name="EXCEL.EXE" />
+    <example hasResults="true">
     <![CDATA[
     Public Sub CodeExample()
         'code example 
     End Sub
     ]]>
     </example>
-    <example>
+    <example hasResults="false">
     <![CDATA[
     Public Sub CodeExample()
         'code example 
@@ -37,4 +37,21 @@ The structure of an inspection's xml-doc comment must be as follows:
     </example>
 ```
 
-The `<reference>` tag is needed when the inspection has a `[RequiredLibrary("LibraryName")]` attribute; the website uses this information to indicate that the inspection will only run when the specified library is referenced.
+The `<summary>` tag can have a `hidden` attribute; if the value is `"true"`, the inspection will not appear on the website. This attribute should be reserved for Easter Egg inspections.
+
+The `<reference>` tag is needed when the inspection has a `[RequiredLibrary("LibraryName")]` attribute; the website uses this information to indicate that the inspection will only run when the specified library is referenced. Hence, there should be a `<reference>` tag for each `RequiredLibraryAttribute` decorating an inspection type.
+
+If an inspection has a `[RequiredHost("HOST.EXE")]` attribute, it should have a `<hostapp name="HOST.EXE" />` tag.
+
+`<example>` tags must have a `hasResults` attribute with a value of `"true"` or `"false"`, and must contain nothing other than a `<![CDATA[{code block}]]>` tag that begins and ends on a new line:
+
+```xml
+<example hasResults="true">
+<![CDATA[
+Public Sub DoSomething()
+End Sub
+]]>
+</example>
+```
+
+`<remarks>` tags are also picked up when present.
