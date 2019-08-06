@@ -29,6 +29,9 @@ The official [GitHub repo](https://github.com/OfficeDev/VBA-content) for *all* O
 
 ## The Component Object Model (COM) and Type Libraries ##
 
+### Online COM Guide ###
+[docs.microsoft.com](https://docs.microsoft.com/en-us/windows/win32/com/guide) has a handy guide that covers several stuff about COM and extra you wish you didn't know. In case the URL doesn't work, here's the ([Wayback machine URL](https://web.archive.org/web/20190806032122/https://docs.microsoft.com/en-us/windows/win32/com/guide))
+
 ### The Component Object Model Specification ###
 Long since taken down by Microsoft, a cached copy of _The Component Object Model Specification_ can be found [here](http://www.daimi.au.dk/~datpete/COT/COM_SPEC/pdf/com_spec.pdf)
 
