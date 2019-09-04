@@ -19,19 +19,6 @@ Determines whether Rubberduck handles the <kbd>ENTER</kbd> key when the caret is
 - **Concatenate 'vbNewLine' on Ctrl+Enter**  
  Determines whether Rubberduck handles the <kbd>CTRL</kbd>+<kbd>ENTER</kbd> key combination when the caret is inside a string literal.
 
-**Enable block completion**  
-Determines whether Rubberduck captures a set of specific block-starting tokens when the <kbd>SPACE</kbd> key is pressed after typing them. Once captured, any keypress other than <kbd>ENTER</kbd> or <kbd>TAB</kbd> (as configured) cancels block completion.
-
-One or both of the following settings must be enabled:
-
-- **Autocomplete blocks on ENTER**  
- Makes the <kbd>ENTER</kbd> key trigger block completion given a captured block-starting token.
-
-- **Autocomplete blocks on TAB**  
- Makes the <kbd>TAB</kbd> key trigger block completion given a captured block-starting token.
-
-
-
 ---
 
 ## Self-Closing Pairs
@@ -236,4 +223,4 @@ MsgBox "Lorem ipsum dolor sit amet, |"
 
 ## Block Completion
 
-[coming soon]
+[coming soon...ish]
