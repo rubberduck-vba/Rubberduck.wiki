@@ -25,16 +25,33 @@ Fields can have a description too:
 
  - `VB_VarDescription` attributes control the description string of module fields. Use the `'@VariableDescription` annotation on the line immediately above a field's declaration, to specify a description string for that variable.
 
+        '@VariableDescription("It's a thing")
+        Private thing As Something
+
 ## Member Annotations
 
 Members can also have attributes. For `Property` procedures, the attribute is typically added to the `Get` member. Member attributes use a similar syntax as module attributes, but the member name needs to qualify the attribute. For example:
 
-    '@Description("Does something")
-    Sub DoSomething
+    Public Sub DoSomething()
     Attribute DoSomething.VB_Description = "Does something"
     End Sub
 
- - `VB_Description` controls the description string of the procedure; use the `@Description` annotation to determine its value.
+Rubberduck annotations handles the following member attributes in standard modules:
+
+ - `VB_Description` controls the description string of the procedure; use the `@Description` annotation to determine its value;
+
+        '@Description("Does something")
+        Public Sub DoSomething()
+        End Sub
+ 
+ - `VB_ProcData.VB_Invoke_Func` is used in Excel to assign hotkeys; use the `@ExcelHotkey` annotation to specify a hotkey to invoke a macro:
+
+        '@ExcelHotkey("D")
+        Public Sub DoSomething()
+        End Sub
+
+     The annotation argument is expected to be a 1-character string; given a lowercase `"d"`, the hotkey is <kbd>Ctrl</kbd>+<kbd>D</kbd>; given an uppercase `"D"`, the hotkey is <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>D</kbd>
+
 
 Class module members can have more attributes:
 
