@@ -21,14 +21,14 @@ The structure of an inspection's xml-doc comment must be as follows:
     </why>
     <reference name="RequiredLibrary" />
     <hostapp name="EXCEL.EXE" />
-    <example hasresults="true">
+    <example hasresult="true">
     <![CDATA[
     Public Sub CodeExample()
         'code example 
     End Sub
     ]]>
     </example>
-    <example hasresults="false">
+    <example hasresult="false">
     <![CDATA[
     Public Sub CodeExample()
         'code example 
@@ -43,10 +43,10 @@ The `<reference>` tag is needed when the inspection has a `[RequiredLibrary("Lib
 
 If an inspection has a `[RequiredHost("HOST.EXE")]` attribute, it should have a `<hostapp name="HOST.EXE" />` tag.
 
-`<example>` tags must have a `hasResults` attribute with a value of `"true"` or `"false"`, and must contain nothing other than a `<![CDATA[{code block}]]>` tag that begins and ends on a new line:
+`<example>` tags must have a `hasResult` attribute with a value of `"true"` or `"false"`, and must contain nothing other than a `<![CDATA[{code block}]]>` tag that begins and ends on a new line:
 
 ```xml
-<example hasResults="true">
+<example hasResult="true">
 <![CDATA[
 Public Sub DoSomething()
 End Sub
