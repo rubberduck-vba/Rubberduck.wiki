@@ -22,11 +22,20 @@ The structure of an inspection's xml-doc comment must be as follows:
     <reference name="RequiredLibrary" />
     <hostapp name="EXCEL.EXE" />
     <example hasresult="true">
+    <module name="Class1" type="Class Module"
     <![CDATA[
     Public Sub CodeExample()
         'code example 
     End Sub
     ]]>
+    </module>
+    <module name="Module1" type="Standard Module"
+    <![CDATA[
+    Public Sub DoSomething()
+        'code example 
+    End Sub
+    ]]>
+    </module>
     </example>
     <example hasresult="false">
     <![CDATA[
@@ -43,7 +52,10 @@ The `<reference>` tag is needed when the inspection has a `[RequiredLibrary("Lib
 
 If an inspection has a `[RequiredHost("HOST.EXE")]` attribute, it should have a `<hostapp name="HOST.EXE" />` tag.
 
-`<example>` tags must have a `hasResult` attribute with a value of `"true"` or `"false"`, and must contain nothing other than a `<![CDATA[{code block}]]>` tag that begins and ends on a new line:
+`<example>` tags must have a `hasResult` attribute with a value of `"true"` or `"false"`, and may contain either:
+ 
+ - one or more `<module>` tags that contain `<![CDATA[{code block}]]>` tag that begins and ends on a new line;
+ - nothing other than a `<![CDATA[{code block}]]>` tag that begins and ends on a new line:
 
 ```xml
 <example hasResult="true">
@@ -53,5 +65,9 @@ End Sub
 ]]>
 </example>
 ```
+
+If a `<module>` tag is used for one example, use it in all examples for that inspection. You may use a `name` attribute to label the module block. If the module type is relevant, specify a `type` attribute value.
+
+Only one `<![CDATA[{code block}]]>` block may appear under any given `<example>` tag, unless it's wrapped in a `<module>` tag.
 
 `<remarks>` tags are also picked up when present.
