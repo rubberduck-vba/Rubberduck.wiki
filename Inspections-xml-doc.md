@@ -22,14 +22,14 @@ The structure of an inspection's xml-doc comment must be as follows:
     <reference name="RequiredLibrary" />
     <hostapp name="EXCEL.EXE" />
     <example hasresult="true">
-    <module name="Class1" type="Class Module"
+    <module name="Class1" type="Class Module">
     <![CDATA[
     Public Sub CodeExample()
         'code example 
     End Sub
     ]]>
     </module>
-    <module name="Module1" type="Standard Module"
+    <module name="Module1" type="Standard Module">
     <![CDATA[
     Public Sub DoSomething()
         'code example 
