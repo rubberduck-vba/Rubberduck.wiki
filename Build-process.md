@@ -1,12 +1,12 @@
-Rubberduck uses a customized build process, which is designed to target both the debug and release builds and it must maintain compatibility with AppVeyor when building the release builds. To make those customization possible, a whole project is dedicated to it, the `Ruberduck.Deployment` project. In addition to the DLLs it generated, it also uses powershell scripts run in both Pre and Post build events which processes the registration and other configuration. Note that in both cases, those are invoked with `-ExecutionPolicy Bypass`, which should not require any manual configuration to the powershell in order to execute those scripts. In unlikely event you have an issue, you can configure the powershell manually using [the following instructions](https://github.com/rubberduck-vba/Rubberduck/wiki/Powershell-Configuration).
+Rubberduck uses a customized build process, which is designed to target both the debug and release builds and it must maintain compatibility with AppVeyor when building the release builds. To make those customization possible, a whole project is dedicated to it, the `Rubberduck.Deployment` and `Rubberduck.Deployment.Build` projects. In addition to the DLLs generated from other projects, the `Rubberduck.Deployment` also uses custom MSBuild tasks run in both Pre and Post build events which processes the registration and other configuration. The build tasks are defined in the meta-project `Rubberduck.Deployment.Build`.
 
-When using COM interop, a common approach to make COM components visible on the machine is to execute the `regasm.exe`. In fact, Ruberduck's original installer basically does this at the install time. However, this has a host of problems and actually goes against the recommended approach when developing COM components. The traditional recommendation is to write registry entries directly, which has the advantage that the install becomes more atomic and is easier to transact, without requiring arbitrary code execution. However, the traditional recommendation can be difficult to implement due to large amount of registry keys required to be created and the maintenance of them. 
+When using COM interop, a common approach to make COM components visible on the machine is to execute the `regasm.exe`. In fact, Rubberduck's original installer basically does this at the install time. However, this has a host of problems and actually goes against the recommended approach when developing COM components. The traditional recommendation is to write registry entries directly, which has the advantage that the install becomes more atomic and is easier to transact, without requiring arbitrary code execution. However, the traditional recommendation can be difficult to implement due to large amount of registry keys required to be created and the maintenance of them. 
 
 The whole purpose of the `Rubberduck.Deployment` project is to help manage the maintenance of the registry keys for COM registration plus few other installer-related aids such as maintaining the copyright dates.
 
 # High-level view of the build workflow
 
-The workflow will run for every build the developer or AppVeyor performs, as it is part of the build events of the project. It will run powershell scripts which acts as the coordinator. For COM registration, it will:
+The workflow will run for every build the developer or AppVeyor performs, as it is part of the build events of the project. It will run custom MSBuild tasks which acts as the coordinator. For COM registration, it will:
 
  If the C++ build tools are available then:
  - Convert the `Assembly` into `TypeLib` using .NET's `TypeLibConverter` class
@@ -19,9 +19,9 @@ The workflow will run for every build the developer or AppVeyor performs, as it 
  Subsequently:
  - Execute WiX's `heat.exe` tool to generate XML fils for the DLL and its 32-bit TLB. 
  - Invoke the builder to parse the XML files generated in the previous step
- - The builder will create a list of all registry entries based on the XML data and provide to the script
- - The script will then invoke the writer to generate file content as a string with the registry commands
- - The script will then write the returned string as a file to the specified location
+ - The builder will create a list of all registry entries based on the XML data and provide to the build task
+ - The build task will then invoke the writer to generate file content as a string with the registry commands
+ - The build task will then write the returned string as a file to the specified location
 
 ### IDL and MIDL compiler
 
@@ -33,7 +33,7 @@ For contributors who chose to not have C++ build tools installed as part of thei
 
 ### Wix Toolset
 
-The project contains the WiX toolset binaries within the folder `WixToolset. This is where the `heat.exe` is located and will be referenced in the script. Should an update to WiX toolset binaries be needed, simply download the binaries from WiX's github and replace the contents of the folder.
+The project contains the WiX toolset binaries within the folder `WixToolset. This is where the `heat.exe` is located and will be used in the build task. Should an update to WiX toolset binaries be needed, simply download the binaries from WiX's github and replace the contents of the folder.
 
 ### Why not just do the whole thing in WiX?
 
@@ -53,56 +53,78 @@ Yes, it does and it is woefully insufficient. It contains only the data for the 
 
 ## References
 
-The project should reference any other assemblies within the Rubberduck's solution where there is COM registration needing to be done. Referencing ensures that those assemblies' output are then copied to the `Rubberduck.Deployment`'s output directory, which in turn simplify the macros used to execute the powershell script. We'd rather not have to use path that reach across the projects as that makes for a fragile build process since renaming of project could then break the script. Thus, the references are used to avoid the problem. However, because referencing can import much more than just one assembly from another project, it is necessary to manually specify which assembly needs to be processed for COM registration, as described in the next section.
+The project should reference any other assemblies within the Rubberduck's solution where there is COM registration needing to be done. Referencing ensures that those assemblies' output are then copied to the `Rubberduck.Deployment`'s output directory, which in turn simplify the macros used to execute the build task. We'd rather not have to use path that reach across the projects as that makes for a fragile build process since renaming of project could then break the build. Thus, the references are used to avoid the problem. However, because referencing can import much more than just one assembly from another project, it is necessary to manually specify which assembly needs to be processed for COM registration, as described in the next section.
 
-## `BuildRegistryScript.ps1` Powershell script
+## Referencing custom build tasks
 
-The main file used at the build time is the powershell script, `BuildRegistryScript.ps1`. We invoke it via the Post-Build event, using Visual Studio macros to pass on all the context it needs to know about. Here's how it is setup:
+Within `Rubberduck.Deployment.csproj`, we indicate we want to use the build tasks from `Rubberduck.Deployment.Build` project with the following lines:
 
-```
-C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe 
-  -ExecutionPolicy Bypass
-  -command "$(ProjectDir)BuildRegistryScript.ps1 
-    -config '$(ConfigurationName)' 
-    -builderAssemblyPath '$(TargetPath)' 
-    -netToolsDir '$(FrameworkSDKDir)bin\NETFX 4.6.1 Tools\' 
-    -wixToolsDir '$(ProjectDir)WixToolset\' 
-    -sourceDir '$(TargetDir)' 
-    -targetDir '$(TargetDir)' 
-    -projectDir '$(ProjectDir)'
-    -includeDir '$(ProjectDir)InnoSetup\Includes\' 
-    -filesToExtract 'Rubberduck.dll'"
-```
+    <UsingTask TaskName="RubberduckPreBuildTask" AssemblyFile="..\Rubberduck.Deployment.Build\bin\Rubberduck.Deployment.Build.dll" />
+    <UsingTask TaskName="RubberduckPostBuildTask" AssemblyFile="..\Rubberduck.Deployment.Build\bin\Rubberduck.Deployment.Build.dll" />
 
-The main purpose of the parameters passed inside the `-command` is to allow the script to run off macros that is available only to the Visual Studio so we can at least avoid hard-coding the absolute path to various things, including the tools `tlbexp.exe` and `heat.exe` which are located outside of the `Rubberduck.Deployment`'s project directory. 
+We can then use the actual build task further down the same `.csproj` file:
 
-The `-builderAssemblyPath` should refer to the output DLL of the `Rubberduck.Deployment` which contains all the C# classes described later in the section.
+    <Target Name="PreBuildTask" BeforeTargets="PreBuildEvent">
+      <RubberduckPreBuildTask WorkingDir="$(ProjectDir)" OutputDir="$(TargetDir)" />
+      <Message Text="Ran Rubberduck prebuild task" Importance="normal" />
+    </Target>
 
-The `-netToolsDir` should refer to the directory where the `tlbexp.exe` is located since it is not in the `PATH` environment variable.
+Which references the [class of the same name](https://github.com/rubberduck-vba/Rubberduck/blob/2824b409d97e38cbae70abc2fba7bd067dd17d05/Rubberduck.Deployment.Build/RubberduckPreBuildTask.cs) and pass parameters in. Likewise for post build:
 
-The `-wixToolsDir` should refer to the directory where the WiX toolset is which is pulled by a nuget package and thus can be located within the package directory at the solution level.
+    <Target Name="PostBuildTask" AfterTargets="PostBuildEvent">
+      <GetFrameworkSdkPath>
+        <Output TaskParameter="Path" PropertyName="SdkPath" />
+      </GetFrameworkSdkPath>
+      <CreateProperty Value="$(ProjectDir)$(OutputPath)$(TargetFileName)">
+        <Output TaskParameter="Value" PropertyName="TargetAssembly" />
+      </CreateProperty>
+      <RubberduckPostBuildTask 
+          Config="$(ConfigurationName)" 
+          NetToolsDir="$(SdkPath)bin\NETFX 4.6.1 Tools\" 
+          WixToolsDir="$(ProjectDir)WixToolset\" 
+          SourceDir="$(TargetDir)" 
+          TargetDir="$(TargetDir)" 
+          ProjectDir="$(ProjectDir)" 
+          IncludeDir="$(ProjectDir)InnoSetup\Includes\" 
+          FilesToExtract="Rubberduck.dll" />
+      <Message Text="Ran Rubberduck postbuild task" Importance="normal" />
+    </Target>
 
-The `-sourceDir` and `-targetDir` represents input and output directory to be used by the script for processing. They can be same if we don't need to write to a different directory. Because we need other assemblies that aren't part of the COM registration, it simplifies thing to use the same directory. The TLB files generated as the result will be placed into the `-targetDir`.
+Which also links to [this build class](https://github.com/rubberduck-vba/Rubberduck/blob/2824b409d97e38cbae70abc2fba7bd067dd17d05/Rubberduck.Deployment.Build/RubberduckPostBuildTask.cs).
 
-The `-projectDir` refers to the root directory of the `Rubberduck.Deployment` to allow the script to locate subfolders that are not a part of the build. For example, we have `OleWoo` folder which contains a zip file for the `VSSetup` powershell module that is extracted only when necessary. 
+The main purpose of the parameters passed is to allow the build task to run off macros that is available only to the Visual Studio so we can at least avoid hard-coding the absolute path to various things, including the tools `tlbexp.exe` and `heat.exe` which are located outside of the `Rubberduck.Deployment`'s project directory. 
 
-The `-includeDir` refers to the `Includes` directory which is used by Inno Setup to pull in autogenerated `.iss` files so therefore is where the output of the `InnoSetupRegistryWriter` gets placed.
+The `NetToolsDir` parameter should refer to the directory where the `tlbexp.exe` is located since it is not in the `PATH` environment variable.
 
-The `-filesToExtract` accepts a `|`-delimited lists of assembly to be extracted, so multiple assemblies can be registered for COM registration, though at the time of writing, only one is. 
+The `WixToolsDir` parameter should refer to the directory where the WiX toolset is which is pulled by a nuget package and thus can be located within the package directory at the solution level.
 
-The script will then process each DLL through either the MIDL compiler or the `tlbexp.exe` tool located in the `netToolsDir` parameter twice, one for 32-bit and again for 64-bit. The preference is to use MIDL compiler if it's available. But on environments without C++ build tool, we will fall back to `tlbexp.exe`. It is similar to the `regasm.exe` except that it does not actually register the type library as the `regasm.exe` would have. 
+The `SourceDir` and `TargetDir` parameters represents input and output directory to be used by the build task for processing. They can be same if we don't need to write to a different directory. Because we need other assemblies that aren't part of the COM registration, it simplifies thing to use the same directory. The TLB files generated as the result will be placed into the `TargetDir`.
 
-The next step the script will perform is to generate XML files, one from the DLL and other from the 32-bit TLB file through WiX's `heat.exe` tool. We do not need to do this for the 64-bit TLB file because the output will be same as the 32-bit TLB anyway. The XML files contains all the information that we need to build the registry entries. The script will in turn invoke the builder to transform the data in the XML files into a list of `RegistryEntry` structs, so that we have a good abstraction of the registry entry we must create. The builder will return the list back to the script.
+The `ProjectDir` parameter refers to the root directory of the `Rubberduck.Deployment` to allow the build task to locate subfolders that are not a part of the build. For example, we have folders used to hold temporary registration files for debug builds as will be explained later.
 
-The script will then invoke a writer, providing the list from the builder. The writer will then generate a file that contains the registry entries in a format that is appropriate for its use. For example, `InnoSetupRegistryWriter` class will generate content that is a suitable for a `.iss` file containing registry commands for the Inno Setup installer to consume. The writer returns the appropriately formatted text to the script.
+The `IncludeDir` parameter refers to the `Includes` directory which is used by Inno Setup to pull in autogenerated `.iss` files so therefore is where the output of the `InnoSetupRegistryWriter` gets placed.
 
-The script will finally write the writer's resulting string as a file to the filesystem at the specified path. In the case of the output from the `InnoSetupRegistryWriter`, it would write the new `.iss` file to the `includesDir` so that it is available to be picked up by the Inno Setup when it compiles the install script.
+The `FilesToExtract` parameter accepts a `|`-delimited lists of assembly to be extracted, so multiple assemblies can be registered for COM registration, though at the time of writing, only one is. 
+
+The build task will then process each DLL through either the MIDL compiler or the `tlbexp.exe` tool located in the `NetToolsDir` parameter twice, one for 32-bit and again for 64-bit. The preference is to use MIDL compiler if it's available. But on environments without C++ build tool, we will fall back to `tlbexp.exe`. It is similar to the `regasm.exe` except that it does not actually register the type library as the `regasm.exe` would have. 
+
+The next step the build task will perform is to generate XML files, one from the DLL and other from the 32-bit TLB file through WiX's `heat.exe` tool. We do not need to do this for the 64-bit TLB file because the output will be same as the 32-bit TLB anyway. The XML files contains all the information that we need to build the registry entries. The build task will in turn invoke the builder to transform the data in the XML files into a list of `RegistryEntry` structs, so that we have a good abstraction of the registry entry we must create. The builder will return the list back to the build task.
+
+The build task will then invoke a writer, providing the list from the build task. The writer will then generate a file that contains the registry entries in a format that is appropriate for its use. For example, `InnoSetupRegistryWriter` class will generate content that is a suitable for a `.iss` file containing registry commands for the Inno Setup installer to consume. The writer returns the appropriately formatted text to the build task.
+
+The build task will finally write the writer's resulting string as a file to the filesystem at the specified path. In the case of the output from the `InnoSetupRegistryWriter`, it would write the new `.iss` file to the `IncludesDir` parameter so that it is available to be picked up by the Inno Setup when it compiles the install script.
 
 ## `RegistryEntryBuilder` class
 
-The class is built within the `Rubberduck.Deployment` assembly which is then used by the `BuildRegistryEntries.ps1` powershell script, with this command:
+The class is built within the `Rubberduck.Deployment.Build` assembly which is then used by the build task, with this command:
 
-```$entries = $builder.Parse($tlbXml, $dllXml);```
+```
+        private IOrderedEnumerable<RegistryEntry> BuildRegistryEntriesFromMetadata(DllFileParameters parameters)
+        {
+            var builder = new RegistryEntryBuilder();
+            return builder.Parse(parameters.TlbXml, parameters.DllXml);
+        }
+```
 
 Basically it passes in the XML files generated by the WiX's `heat.exe` tool to the builder's `Parse` method. Within the parse method, the class will load the XML files then generate various mapping for different type of COM registrations. The XML already contains all the necessary data, so builder mainly needs to transform them into a useful shape, which is the `RegistryEntry` struct. The builder will generate all `RegistryEntry` structs it needs to describe every single registry entry that must be created, for all sub-branches of the `Software\Class` branch. It will also collect information on whether 32-bit and 64-bit counterpart are needed as there are differences on what must be written to the 32-bit and 64-bit. For example, the `TypeLib` registry branch will have `win32` and `win64` subkey that should be generated with no respect to the registry virtualization. 
 
@@ -116,18 +138,22 @@ It is then the writer's responsibility to convert those placeholders into an app
 
 ## `IRegistryWriter` interface
 
-Once the script has gotten the list of `RegistryEntry`, it will invoke a writer which must implement the interface. At the time of writing, there are two implementations:
+Once the build task has gotten the list of `RegistryEntry`, it will invoke a writer which must implement the interface. At the time of writing, there are two implementations:
  - `InnoSetupRegistryWriter`
  - `LocalDebugRegistryWriter`
 
-The only method implemented is `Write` method, which takes the list of `RegistryEntry` and transform them into a string. It is up to the writer to generate a string that's appropriate for whatever will consume it. The powershell script will then create an actual physical file at a specified location using the output as shown:
+The only method implemented is `Write` method, which takes the list of `RegistryEntry` and transform them into a string. It is up to the writer to generate a string that's appropriate for whatever will consume it. The build task will then create an actual physical file at a specified location using the output as shown:
 
 ```
-$content = $writer.Write($entries);
-		 
-$regFile = ($includeDir + ($file -replace ".dll", ".reg.iss"))
-$encoding = New-Object System.Text.UTF8Encoding $False
-[System.IO.File]::WriteAllLines($regFile, $content, $encoding)
+        private void CreateInnoSetupRegistryFile(IOrderedEnumerable<RegistryEntry> entries, DllFileParameters parameters)
+        {
+            var writer = new InnoSetupRegistryWriter();
+            var content = writer.Write(entries, parameters.DllFile, parameters.Tlb32File, parameters.Tlb64File);
+            var regFile = Path.Combine(IncludeDir, parameters.DllFile.Replace(".dll", ".reg.iss"));
+            
+            // To use unicode with InnoSetup, encoding must be UTF8 BOM
+            File.WriteAllText(regFile, content, new UTF8Encoding(true));
+        }
 ```
 
 ### `InnoSetupRegistryWriter` class
@@ -173,14 +199,14 @@ Windows Registry Editor Version 5.00
 ...
 ```
 
-and that script is returned to the `BuildRegistryEntry.ps1` powershell. The file will be then stored in a different location, in `Rubberduck.Deployment\LocalRegistryEntries`. 
+and that registry script is returned to the build task. The file will be then stored in a different location, in `Rubberduck.Deployment\LocalRegistryEntries`. 
 
-Thus, when the next time the developer builds the solution, the `BuildRegistryEntry.ps1` script will check whether there is a previous script already saved into the folder, and if so, execute it. This has the effect of deleting all the keys from the previous build. That ensures that the developer is not left with stale registry keys as the developer makes changes to the COM visible components which may no longer exist in the next build. 
+Thus, when the next time the developer builds the solution, the build task will check whether there is a previous registry script already saved into the folder, and if so, execute it. This has the effect of deleting all the keys from the previous build. That ensures that the developer is not left with stale registry keys as the developer makes changes to the COM visible components which may no longer exist in the next build. 
 
-As the name implies, the writer is only executed only for a Debug build, which is why the `BuildRegistryEntry.ps1` takes the `$(Configuration)` macro as one of its parameters. 
+As the name implies, the writer is only executed only for a Debug build, which is why the build task takes the `$(Configuration)` macro as one of its parameters. 
 
-Note that at the time of writing, whenever a build runs and the powershell script has executed the deletion script, it will rename the script with a `imported_yyyyMMddhhmmss` suffix with UTC timestamp. That provides the developer with a history of what was deleted from the registry. Currently, those files will not be deleted and must be manually deleted.
+Note that at the time of writing, whenever a build runs and the build task has executed the deletion registry script, it will rename the registry script with a `imported_yyyyMMddhhmmss` suffix with UTC timestamp. That provides the developer with a history of what was deleted from the registry. Currently, those files will not be deleted and must be manually deleted.
 
-## `Licenses` folder & `PreInnoSetupConfiguration.ps1` script
+## `Licenses` folder & `RubberduckPreBuildTask` class
 
-The `Rubberduck.Deployment` project is also used to help perform maintenance. In this case, we have a license which contains a copyright. Every year, it'd "expire" and someone has to update it manually since Inno Setup does not allow parameterization of a license file. To allay that, the `Rubberduck.Deployment` will run the `PreInnoSetupConfiguration.ps1` which will use the template license. At the time of writing the `license.rtf` only has one parameter, `$(YEAR$)`, which the powershell script will replace with the current year at the build time. It then copies the file into the appropriate location for the Inno Setup installer script to pick up, thus ensuring that the new builds will reflect the current year they were made. 
+The `Rubberduck.Deployment` project is also used to help perform maintenance. In this case, we have a license which contains a copyright. Every year, it'd "expire" and someone has to update it manually since Inno Setup does not allow parameterization of a license file. To allay that, the `Rubberduck.Deployment` will run the build task which will use the template license. At the time of writing the `license.rtf` only has one parameter, `$(YEAR$)`, which the build task will replace with the current year at the build time. It then copies the file into the appropriate location for the Inno Setup installer script to pick up, thus ensuring that the new builds will reflect the current year they were made. 
