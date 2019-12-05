@@ -5,6 +5,17 @@ The easiest way to use Rubberduck is to download the latest installer from our r
 
 If you want to contribute to the project, please see the [Contributing](https://github.com/rubberduck-vba/Rubberduck/wiki/Contributing) page.
 
+Each release comes with a number of downloadable assets. The installer download is named `Rubberduck.Setup.{version}.exe`:
+
+![downloadable assets](https://user-images.githubusercontent.com/5751684/70254973-f8ac7e80-1753-11ea-915c-80e0629ca2f5.png)
+
+The `.hash` file is a SHA256 hash of the installer, provided as a convenience. The `Rubberduck.CodeAnalysis.xml` asset is downloaded by the website to generate the [inspections pages](http://rubberduckvba.com/inspections/list) off xml-doc in the source code. The other downloadable assets are compressed (.zip/.tar.gz) source code files, if you wish to download Rubberduck's source code and build the add-in yourself.
+
+Pre-release tags and their downloadable assets are generated automatically by our AppVeyor build server, as soon as a pull request is merged into the [next] branch. These tags include a link to the AppVeyor build, which links back to the merge commit of the pull request that was merged.
+
+Stable release tags (also dubbed "green release") include detailed release notes. You can get the latest "stable release" at https://github.com/rubberduck-vba/Rubberduck/releases/latest.
+
+
 ## System Requirements
 
  - Microsoft .NET Framework 4.6
