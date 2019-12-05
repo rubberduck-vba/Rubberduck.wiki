@@ -13,7 +13,7 @@ The `.hash` file is a SHA256 hash of the installer, provided as a convenience. T
 
 Pre-release tags and their downloadable assets are generated automatically by our AppVeyor build server, as soon as a pull request is merged into the [next] branch. These tags include a link to the AppVeyor build, which links back to the merge commit of the pull request that was merged.
 
-Stable release tags (also dubbed "green release") include detailed release notes. You can get the latest "stable release" at https://github.com/rubberduck-vba/Rubberduck/releases/latest.
+Stable release tags (also dubbed "green release") include detailed release notes, most of which would also have been covered in an announcement post on the project's blog.
 
 
 ## System Requirements
