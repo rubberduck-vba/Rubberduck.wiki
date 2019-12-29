@@ -30,7 +30,7 @@ Also known as "static code analysis", Rubberduck code inspections help you enfor
 
 ### Code Metrics ###
 
-Similar to *static code analysis*, this feature analyzes your code and issues *metrics*, such as the numer of lines of code, the cyclomatic complexity, or nesting levels. Useful for identifying potentially problematic areas in a code base.
+Similar to *static code analysis*, this feature analyzes your code and issues *metrics*, such as the number of lines of code, the cyclomatic complexity, or nesting levels. Useful for identifying potentially problematic areas in a code base.
 
 ### [Refactorings](https://github.com/rubberduck-vba/Rubberduck/wiki/Refactorings) ###
 
