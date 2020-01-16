@@ -4,28 +4,13 @@ Thank you for forking our project! Before you can submit a pull request, there a
 
 For a smooth setup, have your local clone in a path without special characters, e.g. `C:\Dev\GitHub\Rubberduck`. Some build components (`heat.exe`) have been reported to throw errors given special characters in the path, e.g. `C:\Dev\C#\Rubberduck`.
 
-Make sure you **uninstall any release build** of Rubberduck before you build a debug build.
+Make sure you **uninstall any release build** of Rubberduck before you build a debug build. 
 
 ### Building
 
 Because we have custom build system and some dependencies, it is best to build the whole solution. The debug release will be based on the `Rubberduck.Deployment` project and because that project depends on several other projects it is almost the last to build. Though the actual files used for addin come from other projects (e.g. `Rubberduck.Core`), the registration will be done using the `Rubberduck.Deployment`'s path. The project additionally will do some configurations, including executing powershell scripts and editing the registry to maintain the COM registration automatically. We try to make that project automated as much as contributors should not have to tweak it to get building. For those interested, refer to [Build Process](https://github.com/rubberduck-vba/Rubberduck/wiki/Build-process) for details within the `Rubberduck.Deployment` project.
 
-**If you have a release version installed, you need to uninstall it first.** The installer registers COM components against the release build, in the install folder. You'll manually re-register these COM components in a minute, but first you need a build.
-
-Building Rubberduck solution should automatically install the following Nuget packages (which may be changed as codebase develop):
-
- - Antlr4.4.6.4
- - Antlr4.CodeGenerator.4.6.4
- - Antlr4.Runtime.4.6.4
- - Castle.Core.4.1.1
- - Castle.Windsor.4.0.0
- - EasyHook.2.7.6578.1
- - Moq.4.2.1507.118
- - NLog.4.4.12
- - NLog.Schema.4.4.12
- - NUnit.3.9.0
- - NUnit3TestAdapter.3.9.0
- - System.ValueTuple.4.4.0
+### Debugging 
 
 **IMPORTANT**: If you want to debug Rubberduck by F5'ing, you might run Visual Studio in non-admin mode to avoid issues with Rubberduck registration. Because the registration will be in HKCU, running the VBE host as an administrator might prevent it from seeing the registration and thus give an error about being unable to locate the Rubberduck addin. If you must run Visual Studio as an administrator, consider attaching to the VBE host instead of F5'ing.
 
