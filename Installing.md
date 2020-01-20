@@ -15,7 +15,6 @@ Pre-release tags and their downloadable assets are generated automatically by ou
 
 Stable release tags (also dubbed "green release") include detailed release notes, most of which would also have been covered in an announcement post on the project's blog.
 
-
 ## System Requirements
 
  - Microsoft .NET Framework 4.6
@@ -59,6 +58,15 @@ If you want to create a login script and use it as a company-wide policy, the fo
     New-ItemProperty -Path 'HKCU:\Software\Microsoft\VBA\VBE\6.0\AddIns64\Rubberduck.Extension' -Name LoadBehavior -PropertyType DWord -Value 3
 
 This is now included in the release as a shortcut in the start menu folder or at `C:\ProgramData\Rubberduck\Rubberduck.RegisterAddIn.bat`
+
+## Troubleshooting
+
+### Troubleshooting: COM registration issues
+
+Not following [Microsoft instructions for installing and using different versions of Office on the same PC](https://support.office.com/en-us/article/install-and-use-different-versions-of-office-on-the-same-pc-6ebb44ce-18a3-43f9-a187-b78c513788bf) can (will) break COM registration of important components, causing `InvalidCastException` errors when Rubberduck tries to communicate with Office `CommandBar` objects in the VBE.
+
+- If you are installing Rubberduck to be hosted in **VB6**, Microsoft Office should have been installed **after** Visual Studio 6.0 (note that Rubberduck will not work in VB6 if Office isn't installed at all, see [#4192](https://github.com/rubberduck-vba/Rubberduck/issues/4192))
+- If you are running **multiple Office versions** side-by-side, note that side-by-side **Office 365** (non-MSI) installs is not a supported scenario. Make sure the side-by-side installations were made **in chronological order** (oldest first).
 
 ### Troubleshooting: High-DPI displays
 
