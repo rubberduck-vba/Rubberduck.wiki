@@ -1,4 +1,12 @@
-The ToDo Explorer will search your code for specific markers in comments, and display them for you to browse and navigate. Double-clicking on any item in the list will jump you to that line of code.
+The ToDo Explorer will search your code for specific markers in comments, and display them for you to browse and navigate. 
+
+To use the ToDo markers, just add the marker in at the start of a comment. For example:
+
+    Private Sub TestMethod1() 'TODO Rename test
+
+The ToDo Explorer is located in the Rubberduck tools menu.
+
+Double-clicking on any item in the list will jump you to that line of code.
 
 ![ToDo Explorer](http://i.stack.imgur.com/OCxpN.png)
 
@@ -15,6 +23,5 @@ ToDo markers can be added, modified, or removed through the Settings dialog by g
 <!-- ![OOOOOOLLLLD Todo List Settings Dialog](http://i.stack.imgur.com/wyHbk.png) -->
 ![ToDo Settings](http://i.stack.imgur.com/PUmQs.png)
 
-To use the ToDo markers, just add the marker in at the start of a comment.
 
 
