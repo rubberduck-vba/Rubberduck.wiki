@@ -1,4 +1,4 @@
-The _ToDo Explorer_ will find and list each marker (predefined key words) placed in a code comment. `TODO`, `BUG`, and `NOTE` are three markers that are setup in Rubberduck by default. However, you can add your own. Use the _ToDo Explorer_ to browse each marker, along with any associated messages, and to navigate that marker in your code.
+The _ToDo Explorer_ will find and list each marker (predefined key words) placed in comments throughout your code. `TODO`, `BUG`, and `NOTE` are three markers that are setup in Rubberduck by default. However, you can add your own. Use the _ToDo Explorer_ to browse each marker, along with any associated messages, and to navigate that marker in your code.
 
 ### Add a marker to your code
 Markers are not not case-sensitive. To use a marker, place it **at the start** of a comment. You can write a message after the marker. For example:
