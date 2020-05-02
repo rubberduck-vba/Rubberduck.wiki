@@ -47,7 +47,7 @@
 
  * [ExtractMethod](https://github.com/rubberduck-vba/Rubberduck/wiki/Extract-Method-Refactoring-%3A-Workings---Determining-what-params-to-move)
 
- * [VB, VBA and VBE References](https://github.com/rubberduck-vba/Rubberduck/wiki/VB%2C-VBA-and-VBE-References)
+ * [VB, VBA and VBE and COM References](https://github.com/rubberduck-vba/Rubberduck/wiki/VB,-VBA,-VBE-and-COM-References)
  * [.NET to COM conversion documentation](https://github.com/rubberduck-vba/Rubberduck/wiki/.NET-to-COM-Conversion-Documentation)
  * [Books on Programming](https://github.com/rubberduck-vba/Rubberduck/wiki/Books-on-Programming)
 
