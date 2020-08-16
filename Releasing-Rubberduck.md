@@ -61,3 +61,6 @@ o  [v..., Prerelease-v...] Merge Pull Request into master
 This kind of commit history vastly simplifies conflict resolution and "ancestry determination". 
 Note that each of the "Merge Pull Request <>" commits skips over the commits that it introduced into `next`. 
 *Ideally* these subsections of the commit graph look very similar to those outlined above.
+
+For green releases we additionally write basic release notes.  
+Data for these release notes is gathered as described in [this entry](https://github.com/rubberduck-vba/Rubberduck/wiki/Release-Notes-%E2%80%93-gathering-data)
