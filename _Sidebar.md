@@ -49,6 +49,7 @@
 
  * [VB, VBA and VBE and COM References](https://github.com/rubberduck-vba/Rubberduck/wiki/VB,-VBA,-VBE-and-COM-References)
  * [.NET to COM conversion documentation](https://github.com/rubberduck-vba/Rubberduck/wiki/.NET-to-COM-Conversion-Documentation)
+ * [COM in plain C](https://github.com/rubberduck-vba/Rubberduck/wiki/COM-in-plain-C)
  * [Books on Programming](https://github.com/rubberduck-vba/Rubberduck/wiki/Books-on-Programming)
 
 ### Meta ###
