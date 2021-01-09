@@ -61,7 +61,7 @@ Note: the inspection results toolwindow performs better with filtered results...
 
 ## More Info
 
-The website has a [list of all inspections](http://rubberduckvba.com/Inspections/List) that automatically updates itself as new inspections are merged into the repository. Inspections that have not yet been merged into the [master] branch, will appear with a "pre-release" marker. <!-- they currently don't, only because master doesn't have any xmldoc -->
+The website has a [list of all inspections](http://rubberduckvba.com/Inspections) that automatically updates itself as new inspections are merged into the repository. Inspections that have not yet been merged into the [master] branch, will appear with a "pre-release" marker. <!-- they currently don't, only because master doesn't have any xmldoc -->
 
 Each inspection's details page contains a short summary, a detailed description of the reasoning behind it, library references required in order for this inspection to run (if applicable), and code examples:
 
