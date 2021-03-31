@@ -23,4 +23,4 @@ The title of the pull request must state the new version, e.g.:
 The the following files must be in the diff of that pull request:
 
 - The [appveyor.yml](https://github.com/rubberduck-vba/Rubberduck/blob/next/appveyor.yml) configuration file determines the version used by the CI server. The [version number at line 1](https://github.com/rubberduck-vba/Rubberduck/blob/7e17257abc1848e34c0d69fa9137eeb8aff79610/appveyor.yml#L1) must be changed.
-- The [version number at line 23](https://github.com/rubberduck-vba/Rubberduck/blob/5e5e3a17a5eae3fc100940e1d7d6b8fad3db11a7/RubberduckBaseProject.csproj#L23) of [RubberduckBaseProject.csproj](https://github.com/rubberduck-vba/Rubberduck/blob/next/RubberduckBaseProject.csproj) must be incremented.
+- The [version number at line 23](https://github.com/rubberduck-vba/Rubberduck/blob/5e5e3a17a5eae3fc100940e1d7d6b8fad3db11a7/RubberduckBaseProject.csproj#L23) of [RubberduckBaseProject.csproj](https://github.com/rubberduck-vba/Rubberduck/blob/next/RubberduckBaseProject.csproj) must be adjusted.
