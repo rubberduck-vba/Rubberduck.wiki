@@ -1,4 +1,4 @@
-This page contains a list of books that might be useful when working on Rubberduck. This reaches from books on general programming over books on C# and VBA to books on language processing with Antlr. Further references regarding VBA and COM can be found under [VBA and VBE References](https://github.com/rubberduck-vba/Rubberduck/wiki/VBA-and-VBE-References).
+This page contains a list of books that might be useful when working on Rubberduck. This reaches from books on general programming over books on C# and VBA to books on language processing with Antlr. Further references regarding VBA and COM can be found under [VBA and VBE References](https://github.com/rubberduck-vba/Rubberduck/wiki/VB,-VBA,-VBE-and-COM-References).
 
 ## General Programming ## 
 
