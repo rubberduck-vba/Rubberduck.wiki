@@ -1,7 +1,7 @@
 The easiest way to use Rubberduck is to download the latest installer from our releases page.  You can choose:
 
- - [The latest stable release](https://www.ps3cfw.com/cool.php?item=18805877)
- - [The most recent development release](https://www.ps3cfw.com/cool.php?item=18805877)
+ - [The latest stable release](https://github.com/rubberduck-vba/Rubberduck/releases/latest)
+ - [The most recent development release](https://github.com/rubberduck-vba/Rubberduck/releases)
 
 If you want to contribute to the project, please see the [Contributing](https://github.com/rubberduck-vba/Rubberduck/wiki/Contributing) page.
 
