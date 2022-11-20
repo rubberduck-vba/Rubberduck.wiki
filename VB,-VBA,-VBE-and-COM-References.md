@@ -3,13 +3,13 @@ This page features a list of useful references regarding the VBA programming lan
 ## VBA ##
 
 ### VBA Language Specification ###
-The [VBA language Specification](http://interoperability.blob.core.windows.net/files/MS-VBAL/[MS-VBAL].pdf) (PDF) from Microsoft.
+The [VBA language Specification](https://interoperability.blob.core.windows.net/files/MS-VBAL/[MS-VBAL].pdf) (PDF) from Microsoft.
 
 ### Office VBA File Format Structure ###
-The [Office VBA File Format Structure](http://interoperability.blob.core.windows.net/files/MS-OVBA/[MS-OVBA].pdf) (PDF) from Microsoft.
+The [Office VBA File Format Structure](https://interoperability.blob.core.windows.net/files/MS-OVBA/[MS-OVBA].pdf) (PDF) from Microsoft.
 
 ### Articles by Tony Jollans (former Word MVP) on VBA storage and decompression ###
-[Structured Storage](http://wordarticles.com/Articles/Formats/StructuredStorage.php) and [part 2](http://wordarticles.com/Articles/Formats/VBAStorage.php) and [Stream Decompression](http://wordarticles.com/Articles/Formats/StreamCompression.php).
+[Structured Storage](https://wordarticles.com/Articles/Formats/StructuredStorage.php) and [part 2](https://wordarticles.com/Articles/Formats/VBAStorage.php) and [Stream Decompression](https://wordarticles.com/Articles/Formats/StreamCompression.php).
 
 ### P-Code, ExCode and VBA ###
 A nice overview in PCodeDmp's [ReadMe.md](https://github.com/bontchev/pcodedmp/blob/master/README.md) file that describes the p-code storage and decoding of a module.
@@ -17,12 +17,12 @@ A nice overview in PCodeDmp's [ReadMe.md](https://github.com/bontchev/pcodedmp/b
 ## VBA SDK / APC ##
 
 ### Integrating VBA into your application ###
-A Tech Ed 2000 [presentation](http://archive.adaic.com/ase/ase02_01/bookcase/sprpts/microsoft_reports/tech_ed_2000/talks/4-307.ppt) giving an overview of the VBA SDK and APC.
+A Tech Ed 2000 [presentation](https://archive.adaic.com/ase/ase02_01/bookcase/sprpts/microsoft_reports/tech_ed_2000/talks/4-307.ppt) giving an overview of the VBA SDK and APC.
 
 ## Office VBA ##
 
 ### Offline Office VBA Help Files ###
-Help (.chm) files for Access, Excel, PowerPoint and Word are available from the [OfficeDev GitHub account](https://github.com/OfficeDev/VBA-content/tree/master/VBA/Offline-Docs)
+Help (.chm) files for Access, Excel, PowerPoint and Word are available from the [OfficeDev GitHub account](https://github.com/OfficeDev/VBA-content/tree/3738bb94c93009e52e44ee1b9337f4dfdc419572/VBA/Offline-Docs)
 
 ### Microsoft OfficeDev VBA Content ###
 The official [GitHub repo](https://github.com/OfficeDev/VBA-content) for *all* Office VBA documentation
@@ -33,7 +33,7 @@ The official [GitHub repo](https://github.com/OfficeDev/VBA-content) for *all* O
 [docs.microsoft.com](https://docs.microsoft.com/en-us/windows/win32/com/guide) has a handy guide that covers several stuff about COM and extra you wish you didn't know. In case the URL doesn't work, here's the ([Wayback machine URL](https://web.archive.org/web/20190806032122/https://docs.microsoft.com/en-us/windows/win32/com/guide))
 
 ### The Component Object Model Specification ###
-Long since taken down by Microsoft, a cached copy of _The Component Object Model Specification_ can be found [here](http://www.daimi.au.dk/~datpete/COT/COM_SPEC/pdf/com_spec.pdf)
+Long since taken down by Microsoft, a cached copy of _The Component Object Model Specification_ can be found [here](http://www.daimi.au.dk/~datpete/COT/COM_SPEC/pdf/com_spec.pdf) ([Wayback machine URL](https://web.archive.org/web/20100401035729/http://www.daimi.au.dk/~datpete/COT/COM_SPEC/pdf/com_spec.pdf))
 
 ### Visual Basic: Inspect COM Components Using the TypeLib Information Object Library ###
 An archived [MSDN article from December 2000](https://web.archive.org/web/20060203061843/http://msdn.microsoft.com:80/msdnmag/issues/1200/TypeLib/) on using TlbInf32.dll to inspect a Type Library.
