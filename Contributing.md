@@ -47,7 +47,7 @@ To prevent this, tweak the debugger settings:
 Dependig on your Visual Studio Edition install the following features:
 
 * .Net Framework 4.6.2 [https://dotnet.microsoft.com/en-us/download/dotnet-framework/thank-you/net462-developer-pack-offline-installer](https://dotnet.microsoft.com/en-us/download/dotnet-framework/thank-you/net462-developer-pack-offline-installer)
-* in `Rubberduck.InteralAPI`  the nuget Package `NuGet\Install-Package System.IO.Abstractions.TestingHelpers -Version 12.1.1`
+* in `Rubberduck.InteralAPI`  the nuget Package `NuGet\Install-Package System.IO.Abstractions.TestingHelpers -Version 12.2.1`
 
 ---
 
