@@ -18,11 +18,36 @@ Once you've built the solution, make sure the `Rubberduck.Deployment` project is
 
 ![Project Properties / Debug / Start Action](http://i.stack.imgur.com/4fi6L.png)
 
+For Visual Studio 2022 go to the properties of `Rubberduck.Deployment`
+
+![Rubberduck.Deployment Properties / Debug ](https://user-images.githubusercontent.com/2772829/211464082-a098064a-08db-4941-bc5f-8804df8782a8.png)
+
+Open the debug launch profiles UI
+
+![Rubberduck.Deployment debug lauch profiles UI / Create new](https://user-images.githubusercontent.com/2772829/211466304-ae9b33f0-cd35-47e0-a89d-c352c814d126.png)
+
+
+Add a new executable profile and select your favorite VBE host on startup.
+
+![Rubberduck.Deployment debug lauch profiles UI / Start Action](https://user-images.githubusercontent.com/2772829/211464753-d69a3fc5-c187-49f8-a34d-a133fbb878b6.png)
+
+Select the desiered debug profile.
+
+![Rubberduck.Deployment / Select Debug Profile](https://user-images.githubusercontent.com/2772829/211473197-f0a32c07-38ee-422c-9078-fa31fd931654.png)
+
+
 If there were any build errors, it is possible that your debug session is loading the previous build of that assembly.
 
 To prevent this, tweak the debugger settings:
 
 ![Projects and Solutions > Build and Run](https://cloud.githubusercontent.com/assets/5751684/26233392/079d2bbc-3c2b-11e7-80bb-a4ceae90a0f9.png)
+
+---
+
+Dependig on your Visual Studio Edition install the following features:
+
+* .Net Framework 4.6.2 [https://dotnet.microsoft.com/en-us/download/dotnet-framework/thank-you/net462-developer-pack-offline-installer](https://dotnet.microsoft.com/en-us/download/dotnet-framework/thank-you/net462-developer-pack-offline-installer)
+* in `Rubberduck.InteralAPI`  the nuget Package `NuGet\Install-Package System.IO.Abstractions.TestingHelpers -Version 12.1.1`
 
 ---
 
