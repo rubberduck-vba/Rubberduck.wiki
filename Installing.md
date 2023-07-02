@@ -111,3 +111,7 @@ You should see these output messages:
 >
 > **Types registered successfully**
 
+
+## Uninstalling
+
+Rubberduck can be uninstalled using Windows' standard _add/remove programs_ control panel. Uninstalling will delete all Rubberduck registry keys, as well as the add-in software. User settings /configuration may persist under `%APPDATA%\Rubberduck`. If Rubberduck was installed for all users with an elevated/admin process, administrative privileges will be required to uninstall.
