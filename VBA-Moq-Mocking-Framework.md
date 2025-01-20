@@ -1,4 +1,4 @@
-Since [v2.5.92.6342](https://github.com/rubberduck-vba/Rubberduck/releases/tag/Prerelease-v2.5.92.6342), Rubberduck has a very unique new feature: the popular mocking framework **Moq** was essentially wrapped with a COM API that can be invoked from Rubberduck unit tests to create and configure mocks for any COM object (with some caveats).
+Since [v2.5.92.6342](https://github.com/rubberduck-vba/Rubberduck/releases/tag/Prerelease-v2.5.92.6342) (note: there more recent releases [here](https://github.com/rubberduck-vba/Rubberduck/releases)), Rubberduck has a very unique new feature: the popular mocking framework **Moq** was essentially wrapped with a COM API that can be invoked from Rubberduck unit tests to create and configure mocks for any COM object (with some caveats).
 
 Under the hood is [Moq](https://github.com/devlooped/moq) and, transitively, [Castle Windsor](https://www.castleproject.org/projects/windsor/). These two libraries fulfill a lot of the heavy lifting; where Rubberduck comes in, is that it leverages its unit testing COM library to expose quite a lot of the power of Moq through a COM API that your VBA code can consume.
 
