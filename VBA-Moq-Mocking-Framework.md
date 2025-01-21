@@ -183,9 +183,9 @@ Sub Setup(Name As String, [Args])
 ```
 Specifies a setup on the mocked type for a call to a method that does not return a value.
 
-Use this method to configure a member call on the mock, that does not return a value (so, a `Sub` or `Property Let`/`Set` procedure). This function returns the configured mock, so multiple setup calls can be chained in the same instruction.
+Use this method to configure a member call on the mock, that does not return a value (so, a `Sub` or `Property Let`/`Set` procedure).
 
-> **NOTE**
+> **NOTE**  
 > Use `MockProvider.It` to specify the `Args` of all `Setup` and `Verify` methods.
 
 ### ComMock.SetupChildMock
